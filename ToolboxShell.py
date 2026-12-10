@@ -11,6 +11,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from AppIcon import app_icon
 from AppIdentity import APP_NAME
 from ToolboxMascot import MASCOT_JPEG
 from ToolboxTheme import NAVY, theme_color
@@ -179,7 +180,11 @@ class ToolboxShell(QWidget):
     def _build_top_bar(self):
         bar = frame('topBar', shadow=True)
         row = box(bar, horizontal=True, margin=8)
-        row.addWidget(symbol(BRAND_ICON, 36))
+        brand = label()
+        brand.setFixedSize(36, 36)
+        brand.setAlignment(Qt.AlignCenter)
+        brand.setPixmap(app_icon().pixmap(34, 34))
+        row.addWidget(brand)
         row.addWidget(button(f'{APP_NAME}  v4.0', self.show_home, 'brand'))
         row.addStretch(1)
         self.top_links = {}

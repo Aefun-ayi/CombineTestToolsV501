@@ -109,7 +109,7 @@ def arrange_devices(page):
         combo.setMinimumContentsLength(12)
     row(devices, label('当前设备', 'muted'), ui.DevicesList, ui.DevicesRefresh)
     ui.DevicesList.setPlaceholderText('未连接设备')
-    tabs = QTabWidget()
+    tabs = FullWidthTabs()
     content.addWidget(tabs, 1)
 
     install = new_tab(tabs, '装包与应用')
@@ -167,7 +167,8 @@ def arrange_devices(page):
     for caption, value in ((ui.label_20, ui.gg_body), (ui.label_19, ui.debug_dev),
                            (ui.label_22, ui.fuck_door), (ui.label_2, ui.gg_time)):
         row(fingers, caption, value)
-    fingers.addWidget(ui.RefreshDeviceGoldfingeInfo, 0, Qt.AlignLeft)
+    ui.RefreshDeviceGoldfingeInfo.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+    fingers.addWidget(ui.RefreshDeviceGoldfingeInfo)
     control.addStretch(1)
 
     capture = new_tab(tabs, '录屏与日志')
@@ -185,7 +186,7 @@ def arrange_settings(page):
     while layout.count():
         layout.takeAt(0)
     layout.setContentsMargins(0, 0, 0, 0)
-    tabs = QTabWidget()
+    tabs = FullWidthTabs()
     layout.addWidget(tabs, 1)
 
     paths = new_tab(tabs, '路径设置')

@@ -21,11 +21,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QTabWidget" name="tabWidget_2">
-     <property name="styleSheet">
-      <string notr="true">QTabWidget::tab-bar {alignment: center;}
-QTabBar::tab{width:150px;}</string>
-     </property>
+    <widget class="FullWidthTabs" name="tabWidget_2">
      <property name="currentIndex">
       <number>0</number>
      </property>
@@ -559,6 +555,9 @@ font: 10pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_14">
              <item>
               <widget class="QLabel" name="label_11">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -591,6 +590,9 @@ p, li { white-space: pre-wrap; }
             <layout class="QVBoxLayout" name="verticalLayout_15">
              <item>
               <widget class="QLabel" name="label_12">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -616,6 +618,9 @@ font: 14pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_13">
              <item>
               <widget class="QLabel" name="label_10">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -641,6 +646,9 @@ font: 14pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_16">
              <item>
               <widget class="QLabel" name="label_13">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -673,6 +681,9 @@ font: 14pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_18">
              <item>
               <widget class="QLabel" name="label_15">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -698,6 +709,9 @@ font: 10pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_19">
              <item>
               <widget class="QLabel" name="label_16">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -723,6 +737,9 @@ font: 10pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_20">
              <item>
               <widget class="QLabel" name="label_17">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -748,6 +765,9 @@ font: 10pt &quot;微软雅黑&quot;;</string>
             <layout class="QVBoxLayout" name="verticalLayout_17">
              <item>
               <widget class="QLabel" name="label_14">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
                <property name="styleSheet">
                 <string notr="true">font: 14pt &quot;幼圆&quot;;</string>
                </property>
@@ -896,6 +916,14 @@ font: 14pt &quot;微软雅黑&quot;;</string>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FullWidthTabs</class>
+   <extends>QTabWidget</extends>
+   <header>ToolboxPages</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

@@ -6,14 +6,14 @@ import os
 import sys
 import traceback
 
-import qtawesome as qta
 from PyQt5.QtCore import QObject, QSettings, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
+from AppIcon import app_icon
 from AppIdentity import APP_NAME
 from ToolboxPages import prepare_page
 from ToolboxShell import MODULES, ToolboxShell
-from ToolboxTheme import apply_workbench_theme, theme_color
+from ToolboxTheme import apply_workbench_theme
 
 
 PAGE_IMPORTS = {
@@ -63,6 +63,7 @@ class MainWindow(QMainWindow):
         self.theme = 'dark' if saved_theme == 'dark' else 'light'
         apply_workbench_theme(QApplication.instance(), self.theme)
         self.setWindowTitle(f'{APP_NAME} v4.0')
+        self.setWindowIcon(app_icon())
         self.setMinimumSize(920, 560)
         self.resize(1280, 820)
         self.shell = ToolboxShell()
@@ -78,7 +79,6 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(0, self._start_module_preload)
 
     def _update_theme_controls(self):
-        self.setWindowIcon(qta.icon('fa5s.toolbox', color=theme_color('text', self.theme)))
         self.shell.update_theme(self.theme)
 
     def _toggle_theme(self):
@@ -237,6 +237,7 @@ if __name__ == '__main__':
     try:
         app = QApplication(sys.argv)
         app.setApplicationName(APP_NAME)
+        app.setWindowIcon(app_icon())
     except Exception:
         log_path = write_startup_error_log(traceback.format_exc())
         try:

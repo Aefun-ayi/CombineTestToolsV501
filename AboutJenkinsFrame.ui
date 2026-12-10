@@ -15,16 +15,12 @@
   </property>
   <layout class="QHBoxLayout" name="horizontalLayout">
    <item>
-    <widget class="QTabWidget" name="tabWidget_9">
+    <widget class="FullWidthTabs" name="tabWidget_9">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
        <horstretch>0</horstretch>
        <verstretch>0</verstretch>
       </sizepolicy>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QTabWidget::tab-bar {alignment: center;}
-QTabBar::tab{width:150px;}</string>
      </property>
      <property name="currentIndex">
       <number>0</number>
@@ -542,6 +538,14 @@ font: 14pt &quot;微软雅黑&quot;;</string>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FullWidthTabs</class>
+   <extends>QTabWidget</extends>
+   <header>ToolboxPages</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

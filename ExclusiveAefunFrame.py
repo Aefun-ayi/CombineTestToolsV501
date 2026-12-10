@@ -12,6 +12,8 @@
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 
+from ToolboxPages import FullWidthTabs
+
 
 class Ui_Form(object):
     """Ui_Form 的业务处理类。"""
@@ -21,14 +23,12 @@ class Ui_Form(object):
         Form.resize(611, 587)
         self.horizontalLayout = QtWidgets.QHBoxLayout(Form)
         self.horizontalLayout.setObjectName("horizontalLayout")
-        self.tabWidget_10 = QtWidgets.QTabWidget(Form)
+        self.tabWidget_10 = FullWidthTabs(Form)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Preferred)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.tabWidget_10.sizePolicy().hasHeightForWidth())
         self.tabWidget_10.setSizePolicy(sizePolicy)
-        self.tabWidget_10.setStyleSheet("QTabWidget::tab-bar {alignment: center;}\n"
-"QTabBar::tab{width:150px;}")
         self.tabWidget_10.setObjectName("tabWidget_10")
         self.tab_5 = QtWidgets.QWidget()
         self.tab_5.setObjectName("tab_5")

@@ -33,11 +33,7 @@
      </layout>
     </item>
     <item>
-    <widget class="QTabWidget" name="tabWidget">
-     <property name="styleSheet">
-      <string notr="true">QTabWidget::tab-bar {alignment: center;}
-QTabBar::tab{width:180px;}</string>
-     </property>
+    <widget class="FullWidthTabs" name="tabWidget">
      <property name="currentIndex">
       <number>0</number>
      </property>
@@ -225,6 +221,9 @@ font: 12pt &quot;幼圆&quot;;}</string>
            </item>
            <item>
             <widget class="QLabel" name="label_6">
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
              <property name="text">
               <string>输入明文需要转映射后的json或映射后需要转明文的json：</string>
              </property>
@@ -256,6 +255,9 @@ font: 12pt &quot;幼圆&quot;;}</string>
           <layout class="QVBoxLayout" name="verticalLayout_7">
            <item>
             <widget class="QLabel" name="label_7">
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
              <property name="text">
               <string>展示明文转映射后的json或映射后转明文的json：</string>
              </property>
@@ -567,6 +569,14 @@ font: 12pt &quot;幼圆&quot;;}</string>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FullWidthTabs</class>
+   <extends>QTabWidget</extends>
+   <header>ToolboxPages</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

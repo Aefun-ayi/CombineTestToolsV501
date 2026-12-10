@@ -12,6 +12,8 @@
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 
+from ToolboxPages import FullWidthTabs
+
 
 class Ui_Form(object):
     """Ui_Form 的业务处理类。"""
@@ -31,9 +33,7 @@ class Ui_Form(object):
         self.ParsingPid.setObjectName("ParsingPid")
         self.horizontalLayout_2.addWidget(self.ParsingPid)
         self.verticalLayout_9.addLayout(self.horizontalLayout_2)
-        self.tabWidget = QtWidgets.QTabWidget(Form)
-        self.tabWidget.setStyleSheet("QTabWidget::tab-bar {alignment: center;}\n"
-"QTabBar::tab{width:180px;}")
+        self.tabWidget = FullWidthTabs(Form)
         self.tabWidget.setObjectName("tabWidget")
         self.tab = QtWidgets.QWidget()
         self.tab.setObjectName("tab")
@@ -138,6 +138,7 @@ class Ui_Form(object):
         self.horizontalLayout_6.addWidget(self.MapRuleV2)
         self.verticalLayout_6.addLayout(self.horizontalLayout_6)
         self.label_6 = QtWidgets.QLabel(self.tab_3)
+        self.label_6.setWordWrap(True)
         self.label_6.setObjectName("label_6")
         self.verticalLayout_6.addWidget(self.label_6)
         self.InputText = QtWidgets.QTextEdit(self.tab_3)
@@ -155,6 +156,7 @@ class Ui_Form(object):
         self.verticalLayout_7 = QtWidgets.QVBoxLayout()
         self.verticalLayout_7.setObjectName("verticalLayout_7")
         self.label_7 = QtWidgets.QLabel(self.tab_3)
+        self.label_7.setWordWrap(True)
         self.label_7.setObjectName("label_7")
         self.verticalLayout_7.addWidget(self.label_7)
         self.mapSearchLayout = QtWidgets.QHBoxLayout()

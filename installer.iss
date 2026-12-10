@@ -1,4 +1,4 @@
-; Jenkins compiles this script from the checked-out source directory.
+﻿; Jenkins compiles this script from the checked-out source directory.
 #ifndef MyAppVersion
   #define MyAppVersion "4.0.0"
 #endif
@@ -18,6 +18,7 @@ ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir=..\installer
 OutputBaseFilename={#MyAppName} Setup
+SetupIconFile=工具箱.ico
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern

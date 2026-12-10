@@ -12,6 +12,8 @@
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 
+from ToolboxPages import FullWidthTabs
+
 
 class Ui_Form(object):
     """Ui_Form 的业务处理类。"""
@@ -26,9 +28,7 @@ class Ui_Form(object):
         Form.setSizePolicy(sizePolicy)
         self.verticalLayout = QtWidgets.QVBoxLayout(Form)
         self.verticalLayout.setObjectName("verticalLayout")
-        self.tabWidget_2 = QtWidgets.QTabWidget(Form)
-        self.tabWidget_2.setStyleSheet("QTabWidget::tab-bar {alignment: center;}\n"
-"QTabBar::tab{width:150px;}")
+        self.tabWidget_2 = FullWidthTabs(Form)
         self.tabWidget_2.setObjectName("tabWidget_2")
         self.tab = QtWidgets.QWidget()
         self.tab.setObjectName("tab")
@@ -346,6 +346,7 @@ class Ui_Form(object):
         self.label_11 = QtWidgets.QLabel(self.tab_11)
         self.label_11.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_11.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_11.setWordWrap(True)
         self.label_11.setObjectName("label_11")
         self.verticalLayout_14.addWidget(self.label_11)
         self.SplashCfgText = QtWidgets.QTextBrowser(self.tab_11)
@@ -359,6 +360,7 @@ class Ui_Form(object):
         self.label_12 = QtWidgets.QLabel(self.tab_11)
         self.label_12.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_12.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_12.setWordWrap(True)
         self.label_12.setObjectName("label_12")
         self.verticalLayout_15.addWidget(self.label_12)
         self.MsgCfgText = QtWidgets.QTextBrowser(self.tab_11)
@@ -372,6 +374,7 @@ class Ui_Form(object):
         self.label_10 = QtWidgets.QLabel(self.tab_11)
         self.label_10.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_10.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_10.setWordWrap(True)
         self.label_10.setObjectName("label_10")
         self.verticalLayout_13.addWidget(self.label_10)
         self.PlaqueCfgText = QtWidgets.QTextBrowser(self.tab_11)
@@ -385,6 +388,7 @@ class Ui_Form(object):
         self.label_13 = QtWidgets.QLabel(self.tab_11)
         self.label_13.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_13.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_13.setWordWrap(True)
         self.label_13.setObjectName("label_13")
         self.verticalLayout_16.addWidget(self.label_13)
         self.VideoCfgText = QtWidgets.QTextBrowser(self.tab_11)
@@ -403,6 +407,7 @@ class Ui_Form(object):
         self.label_15 = QtWidgets.QLabel(self.tab_12)
         self.label_15.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_15.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_15.setWordWrap(True)
         self.label_15.setObjectName("label_15")
         self.verticalLayout_18.addWidget(self.label_15)
         self.SplashSourceText = QtWidgets.QTextBrowser(self.tab_12)
@@ -416,6 +421,7 @@ class Ui_Form(object):
         self.label_16 = QtWidgets.QLabel(self.tab_12)
         self.label_16.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_16.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_16.setWordWrap(True)
         self.label_16.setObjectName("label_16")
         self.verticalLayout_19.addWidget(self.label_16)
         self.MsgSourceText = QtWidgets.QTextBrowser(self.tab_12)
@@ -429,6 +435,7 @@ class Ui_Form(object):
         self.label_17 = QtWidgets.QLabel(self.tab_12)
         self.label_17.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_17.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_17.setWordWrap(True)
         self.label_17.setObjectName("label_17")
         self.verticalLayout_20.addWidget(self.label_17)
         self.PlaqueSourceText = QtWidgets.QTextBrowser(self.tab_12)
@@ -442,6 +449,7 @@ class Ui_Form(object):
         self.label_14 = QtWidgets.QLabel(self.tab_12)
         self.label_14.setStyleSheet("font: 14pt \"幼圆\";")
         self.label_14.setAlignment(QtCore.Qt.AlignCenter)
+        self.label_14.setWordWrap(True)
         self.label_14.setObjectName("label_14")
         self.verticalLayout_17.addWidget(self.label_14)
         self.VideoSourceText = QtWidgets.QTextBrowser(self.tab_12)
