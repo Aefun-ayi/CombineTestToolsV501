@@ -316,3 +316,45 @@ def encrypt_str(json_data, key, iv):
     encrypted_data = crypto.encrypt(json_data)
 
     return encrypted_data
+
+# def main():
+#     # 输入数据
+#     seed_key = "41349"
+#     aes_key = "41349_google0000"
+#     aes_iv = "41349_google0000"
+#
+#     # 修复JSON字符串中的转义问题
+#     json_str = '''{"top_inside_time":"300","top_re_mode":"2","top_load_stg":"2","ol_adjust_active_init":"1","xm_tech2_enable":"1","top_bid_wait":"15","top_ul_intv":"60","top_act_report_pkg":"1111","track_auto_true":"1","top_finish_ad":"1","risk_adjust_timeout":"60","rk_key_secure_dy":"20","rk_app_black_list":"[\\"com.github.uiautomator\\"]","dd_st_adj_ogc_delay":"180","ol_datax_fail10":"10","rk_app_num_dy":"3","rk_ol_my_app_pkgs":"[\\"com.netflix.mediaclient\\"]","top_iaa_ta_intv":"30","nqdt":"0","top_out_true":"1","dd_st_enable":"1","dd_st_adj_empty_delay":"180","top_ta_enable":"1","rk_screen_recording_dy":"1200","top_iaa_ta_enable":"1","top_app_id":"8628780","track_init_delay":"60","ol_datax_fail3":"3","rk_install_origin_list":"{\\"transsion\\":[\\"com.transsnet.store\\"]}","ol_track_rate_tag":"1","top_ta_intv":"60","top_iaa_ad_pos":"eyJwbGF0Zm9ybXMiOlt7InBsYXRmb3JtX25hbWUiOiJtYXgiLCJhcHBpZCI6ImNvbS5maWxlLnJlY292ZXJ5LnNkaGF5LmFuZHJvaWQiLCJhayI6Ik9jY0dkN1I3YlRXNTNhaEVIZFUxSTE5Y3l6Q2VNNldtazcxTUZTVHJ4X3ctYWNEc0ZodFRpMTllLU1JTFNwNkJ4OFhBYjAwV194VlpYa1BvUEhLN0lVIn1dLCJleHQiOnsic3BhY2VfcmVxdWVzdF9pZCI6IjE3NTAyMTQ2ODQifSwic3BhY2VzIjpbeyJzcGFjZV9pZCI6IjIzMDAwMDE0IiwiYWRfdHlwZSI6InBsYXF1ZSIsInJpZCI6W3sicmlkX2lkIjoiZjlhNjY5NTE0MzJiZDkwMiJ9XX0seyJzcGFjZV9pZCI6IjIzMDAwMDE2IiwiYWRfdHlpeZSI6InBsYXF1ZSIsInRlZCI6W3sicmlkX2lkIjoiZjlhNjY5NTE0MzJiZDkwMiJ9XX0seyJzcGFjZV9pZCI6IjExMDAwMDA0IiwiYWRfdHlwZSI6InZpZGVvIiwicmlkIjpbeyJyaWRfaWQiOiIzOTI1MTljZTM5Y2Y1NzJmIn1dfV19==","top_in_true":"1","rk_usb_block":"0","top_ad_platform":"0","dd_st_delay":"60","ol_auto_delay":"30","top_click_limit":"65","top_ad_pos":"[ { \\"placeId\\": \\"982075453\\", \\"f\\": 1 ,\\"per\\": 0,\\"st\\": 6000} ,{ \\"placeId\\": \\"982075431\\", \\"f\\": 2 ,\\"per\\": 0,\\"st\\": 6000}]","top_play_cd_time":"10","top_revenue_day_set":"10,20","ol_auto_tag":"1","top_app_key":"adabe29ea37f07193a164605835c46e69","xm_force_new":"1","top_ul_enable":"1","top_ext_load":"1"}'''
+#
+#     # 映射处理
+#     mapped_json, key_mapping = map_json_keys(json_str, seed_key)
+#
+#     print("\n映射后的JSON:")
+#     print(json.dumps(mapped_json, indent=2, ensure_ascii=False))
+#
+#     # AES加密处理
+#     print("\n=== AES加密处理 ===")
+#     print(f"加密密钥: {aes_key}")
+#     print(f"初始化向量: {aes_iv}")
+#
+#     # 加密映射后的JSON数据
+#     encrypted_data = encrypt_json_data(mapped_json, aes_key, aes_iv)
+#
+#     print(f"\n加密后的数据 (base64):")
+#     print(encrypted_data)
+#
+#     # 解密验证
+#     print("\n=== 解密验证 ===")
+#     try:
+#         crypto = AESCrypto(aes_key, aes_iv)
+#         decrypted_data = crypto.decrypt(encrypted_data)
+#         decrypted_json = json.loads(decrypted_data)
+#         print(decrypted_json)
+#         print("解密成功！解密后的数据与原始数据一致。")
+#
+#     except Exception as e:
+#         print(f"解密失败: {e}")
+#
+#
+# if __name__ == "__main__":
+#     main()

@@ -2,7 +2,6 @@
 """Jenkins 平台交互模块，负责构建任务或产物相关操作。"""
 
 from urllib.parse import quote, unquote
-import os
 import requests
 from requests.auth import HTTPBasicAuth
 from UrlConfig import jenkins_ip
@@ -12,8 +11,8 @@ from FindPathForTools import find_JsonFilesTemp_path
 
 def get_jenkins_crumb():
     """执行 get_jenkins_crumb 对应的业务逻辑。"""
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
-    api_token = os.environ.get("JENKINS_API_TOKEN", "")
+    username = "aefun"
+    api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     url = f'{jenkins_ip}crumbIssuer/api/json'
     try:
         response = requests.get(url, auth=HTTPBasicAuth(username, api_token))
@@ -32,9 +31,9 @@ def get_jenkins_crumb():
 def get_all_project(base_url=jenkins_ip, api_token=None):
     """执行 get_all_project 对应的业务逻辑。"""
     url = f'{base_url.rstrip("/")}/api/json'
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
+    username = "aefun"
     if api_token is None:
-        api_token = os.environ.get("JENKINS_API_TOKEN", "")
+        api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     project_list = []
 
     res = requests.get(url, auth=HTTPBasicAuth(username, api_token))
@@ -48,8 +47,8 @@ def get_all_project(base_url=jenkins_ip, api_token=None):
 def for_api_token_get_params(build_type, build_name, build_id):
     """获取母包链接的所有参数"""
     url = f'{jenkins_ip}view/{build_type}/job/{build_name}/{build_id}/api/json'
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
-    api_token = os.environ.get("JENKINS_API_TOKEN", "")
+    username = "aefun"
+    api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     response = requests.get(url, auth=HTTPBasicAuth(username, api_token))
 
     res = response.json()['actions']
@@ -132,7 +131,7 @@ def build_jenkins_apk(build_type, build_name, build_id):
         params=form_data,
         headers=heads,
         files=files,
-        auth=HTTPBasicAuth(os.environ.get("JENKINS_API_USERNAME", 'aefun'), os.environ.get("JENKINS_API_TOKEN", ""))
+        auth=HTTPBasicAuth("aefun", "11cb1e57d98f8f89525e8f70720881bd4e")
     )
 
     return response.status_code
@@ -142,8 +141,8 @@ def build_jenkins_apk(build_type, build_name, build_id):
 def next_jenkins_apk_num(build_type, build_name):
     """获取最大值的母包编号"""
     url = f'{jenkins_ip}view/{build_type}/job/{build_name}/api/json'
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
-    api_token = os.environ.get("JENKINS_API_TOKEN", "")
+    username = "aefun"
+    api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     response = requests.get(url, auth=HTTPBasicAuth(username, api_token))
     next_build_number = response.json()['nextBuildNumber']
     return next_build_number
@@ -219,8 +218,8 @@ def upload_image_file(image_type, build_name, build_id):
 def image_type(build_type, build_name, build_id):
     """获取jenkins上传的图片文件的类型"""
     url = f'{jenkins_ip}view/{build_type}/job/{build_name}/{build_id}/api/json'
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
-    api_token = os.environ.get("JENKINS_API_TOKEN", "")
+    username = "aefun"
+    api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     response = requests.get(url, auth=HTTPBasicAuth(username, api_token))
     res = response.json()['actions']
     parameters = []
@@ -240,8 +239,8 @@ def image_type(build_type, build_name, build_id):
 def json_type(build_type, build_name, build_id):
     """获取jenkins上传的json文件的类型"""
     url = f'{jenkins_ip}view/{build_type}/job/{build_name}/{build_id}/api/json'
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
-    api_token = os.environ.get("JENKINS_API_TOKEN", "")
+    username = "aefun"
+    api_token = "11cb1e57d98f8f89525e8f70720881bd4e"
     response = requests.get(url, auth=HTTPBasicAuth(username, api_token))
     res = response.json()['actions']
     parameters = []

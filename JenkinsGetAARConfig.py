@@ -6,12 +6,12 @@ import requests
 from requests.auth import HTTPBasicAuth
 
 JENKINS_BASE_URL = "http://dnci2.redash.eu.org:18082/"
-JENKINS_API_TOKEN = os.environ.get("JENKINS_API_TOKEN", "")
+JENKINS_API_TOKEN = "1110e2aac1c669b91dee6f62bca2d02562"
 
 
 def get_jenkins_crumb():
     """执行 get_jenkins_crumb 对应的业务逻辑。"""
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
+    username = "aefun"
     api_token = JENKINS_API_TOKEN
     url = f'{JENKINS_BASE_URL}crumbIssuer/api/json'
     try:
@@ -34,7 +34,7 @@ def fetch_depend_aars(project, num):
     # resp = requests.get(url, timeout=30)
     ip = f"{JENKINS_BASE_URL}job/"
     url = f"{ip}{project}/{num}/consoleText"
-    username = os.environ.get("JENKINS_API_USERNAME", 'aefun')
+    username = "aefun"
     api_token = JENKINS_API_TOKEN
     resp = requests.get(url, auth=HTTPBasicAuth(username, api_token))
     resp.raise_for_status()

@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Jenkins 平台交互模块，负责构建任务或产物相关操作。"""
 
-import os
 import re
 import requests
 from UrlConfig import jenkins_ip
@@ -12,24 +11,14 @@ def get_session_cookies():
 
     url = f"{jenkins_ip}j_acegi_security_check"
 
-    username = os.environ.get("JENKINS_LOGIN_USERNAME")
-    password = os.environ.get("JENKINS_LOGIN_PASSWORD")
-    if not username or not password:
-        raise RuntimeError("Set JENKINS_LOGIN_USERNAME and JENKINS_LOGIN_PASSWORD before using Jenkins login.")
-
-    payload = {
-        "j_username": username,
-        "j_password": password,
-        'from': '/',
-        'Submit': '登录',
-        'remember_me': 'on',
-    }
+    payload = 'j_username=test&j_password=test402&from=%2F&Submit=%E7%99%BB%E5%BD%95&remember_me=on'
     headers = {
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
         'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6',
         'Cache-Control': 'max-age=0',
         'Connection': 'keep-alive',
         'Content-Type': 'application/x-www-form-urlencoded',
+        'Cookie': 'jenkins-timestamper-offset=-28800000; jenkins-timestamper=system; jenkins-timestamper-local=true; screenResolution=1920x1080; JSESSIONID.4c1a8041=node0y7vsbazydlgw1f66wssmdvc2i1600.node0; ACEGI_SECURITY_HASHED_REMEMBER_ME_COOKIE=dGVzdDoxNzMyMTg0MDE4NTE0OjBiNGQ4Nzc5MTc1NDRhZGU3MzE3N2Q0NDJiZWY1MmY0YzFjODZkZjJkZDY5NThkNjg2ZDA2Y2Y2MDA2NDFkODM=; JSESSIONID.4c1a8041=node0l2lwf2u6l9a71tj0yod91ri451603.node0',
         'Origin': f'{jenkins_ip}',
         'Referer': f'{jenkins_ip}loginError',
         'Upgrade-Insecure-Requests': '1',
@@ -37,10 +26,6 @@ def get_session_cookies():
     }
 
     # 禁用自动重定向以手动检查每个响应
-    login_cookie = os.environ.get("JENKINS_LOGIN_COOKIE")
-    if login_cookie:
-        headers["Cookie"] = login_cookie
-
     response = session.post(url, headers=headers, data=payload, allow_redirects=False)
     # print(response.status_code)
 

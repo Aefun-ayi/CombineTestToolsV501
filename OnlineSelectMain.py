@@ -33,7 +33,6 @@ from MultiPlatformAdConfig import OldVigame, get_new_server_info, get_ad_info, g
 import json
 import base64
 import time
-import os
 import requests
 
 
@@ -945,12 +944,10 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                 'sec-fetch-dest': 'empty',
                 'sec-fetch-mode': 'cors',
                 'sec-fetch-site': 'same-site',
+                'token': 'admin123',
                 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
                               '(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36',
             }
-            token = os.environ.get("GLOBAL_AD_API_TOKEN")
-            if token:
-                headers["token"] = token
             session = requests.Session()
             page_size = 20
             page = 1

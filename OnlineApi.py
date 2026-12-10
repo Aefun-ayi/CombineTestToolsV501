@@ -5,7 +5,6 @@ import base64
 import json
 
 import UrlConfig
-import os
 import requests
 import OnlineApiData
 import urllib.parse
@@ -308,10 +307,7 @@ if __name__ == "__main__":
     #         "open_quick_enable": "1",
     #         "quick_app_path": "hap://app/com.fyyd.rpk?book_id=1000123&QUICK_APP_ST_CHANNEL=vivo_39880&platform=vivo&adv_id=vivo&projectid=__PROJECT_ID__&promotionid=__PROMOTION_ID__&creativetype=__CTYPE__&clickid=__CLICKID__"
     #     }
-    a = Api_request(
-        pid=pid, appid=appid,
-        user=os.environ["ONLINE_API_USERNAME"], pwd=os.environ["ONLINE_API_PASSWORD"],
-    )
+    a = Api_request(pid=pid, appid=appid, user='panjianwei', pwd='panjianwei')
     #     print(a.custom_select_main())
     # print(a.custom_Overseas_refresh_main())
     # a.V2_lock()
