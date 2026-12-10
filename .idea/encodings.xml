@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/AdConfig.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/CombineTestToolsFrame.ui" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/DevicesInfo.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/EventHandler.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/ExtractSettingInfo.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/FindPathForTools.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/GoldFingeInfo.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/JenkinsCookies.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/JenkinsGetAAB.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/JenkinsGetApk.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/JenkinsObsApk.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/JenkinsReBuildProject.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoadingGifQrc.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoadingGifQrc.qrc" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoadingWindows.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoginFrame.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoginFrame.ui" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/LoginMain.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/OnlineApi.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/OnlineApiData.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/OnlineConfig.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/OnlineConfigOneself.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/Open_Scrcpy.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/PackageAcitivity.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/PhoneKeys.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/PushAaptForGetAllPackages.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/SaveDeviceLog.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/ScreenRecorder.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/ToastTips.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/UrlConfig.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerAABToAPKOld.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerAdSelect.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCheckProcess.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerClearApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCloseCharge.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCloseWifi.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCreateDirfile.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCustomApiAdd.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCustomApiDel.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerCustomCountDown.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerDebugApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerDebugInstall.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerDmoApiAdd.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerDmoApiDel.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerDmoCountDown.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerGBA.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerGetAppName.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerOnlineConfigOneself.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerOpenScrcpy.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerOpenWifi.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerPathForStartApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerPathForStopApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerPathForUninstallApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerStartApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerStopApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerTableInstallApk.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerTestToolsInstall.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerUninstallApp.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerV2ApiAdd.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerV2ApiDel.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/WorkerV2CountDown.py" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/loading.gif" charset="GBK" />
+  </component>
+</project>

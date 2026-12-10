@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1044</width>
+    <height>716</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget_9">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QTabWidget::tab-bar {alignment: center;}
+QTabBar::tab{width:150px;}</string>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_9">
+      <attribute name="title">
+       <string>aab转apk</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_34">
+       <item>
+        <widget class="QTabWidget" name="tabWidget_3">
+         <property name="currentIndex">
+          <number>1</number>
+         </property>
+         <widget class="QWidget" name="tab_14">
+          <attribute name="title">
+           <string>适配新中台</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_47">
+           <item>
+            <layout class="QVBoxLayout" name="verticalLayout_32" stretch="1,9">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_42" stretch="3,2,5">
+               <item>
+                <widget class="QComboBox" name="AABBuildProject">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true"/>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="AABBuildId">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="AABToApk">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+                 </property>
+                 <property name="text">
+                  <string>aab转apk</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_43" stretch="9,1">
+               <item>
+                <widget class="QTextBrowser" name="AABToApkInfo">
+                 <property name="styleSheet">
+                  <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="ClearAABtoAPKInfo">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Ignored">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+                 </property>
+                 <property name="text">
+                  <string>清
+空</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_17">
+          <attribute name="title">
+           <string>适配老中台</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_46">
+           <item>
+            <layout class="QVBoxLayout" name="verticalLayout_33" stretch="1,9">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_45" stretch="3,2,5">
+               <item>
+                <widget class="QComboBox" name="AABBuildProjectOld">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true"/>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="AABBuildIdOld">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="AABToApkOld">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+                 </property>
+                 <property name="text">
+                  <string>aab转apk</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_46" stretch="9,1">
+               <item>
+                <widget class="QTextBrowser" name="AABToApkInfoOld">
+                 <property name="styleSheet">
+                  <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="ClearAABtoAPKInfoOld">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Ignored">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+                 </property>
+                 <property name="text">
+                  <string>清
+空</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_7">
+      <attribute name="title">
+       <string>加固混淆</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_31" stretch="2,8">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_41" stretch="5,2,3">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <property name="sizeConstraint">
+          <enum>QLayout::SetDefaultConstraint</enum>
+         </property>
+         <item>
+          <widget class="QComboBox" name="BuildName">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="BuildId">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="ObsApk">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text">
+            <string>加固</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="ObsMsgs">
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_13">
+      <attribute name="title">
+       <string>一键重打</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_35" stretch="1,1,6">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_70" stretch="2,2,6">
+         <item>
+          <widget class="QComboBox" name="ReBuildType">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <item>
+            <property name="text">
+             <string>所有</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="ReBuildId">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="ReBuildStart">
+           <property name="styleSheet">
+            <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text">
+            <string>重打</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_69" stretch="5,1,4">
+         <item>
+          <widget class="QComboBox" name="ReBuildName">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="RefreshReBuildProjects">
+           <property name="minimumSize"><size><width>70</width><height>40</height></size></property>
+           <property name="styleSheet"><string notr="true">QPushButton { border-radius: 10px; font: 14pt &quot;幼圆&quot;; }</string></property>
+           <property name="text"><string>刷新</string></property>
+          </widget>
+         </item>         <item>
+          <widget class="QLineEdit" name="FilterReBuildName">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextBrowser" name="ReBuildMsgBox">
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 16pt &quot;微软雅黑&quot;;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab">
+      <attribute name="title">
+       <string>提取模块版本信息</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2" stretch="2,8">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="4,1,4,1">
+         <item>
+          <widget class="QComboBox" name="JenkinsGetAARInfoProject">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="RefreshAARProjects">
+           <property name="minimumSize"><size><width>70</width><height>40</height></size></property>
+           <property name="styleSheet"><string notr="true">QPushButton { border-radius: 10px; font: 14pt &quot;幼圆&quot;; }</string></property>
+           <property name="text"><string>刷新</string></property>
+          </widget>
+         </item>         <item>
+          <widget class="QLineEdit" name="JenkinsGetAARInfoNum">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 24pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="JenkinsGetAARInfoButton">
+           <property name="styleSheet">
+            <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text">
+            <string>提取</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="2,2,6,6">
+           <item>
+            <widget class="QLabel" name="label">
+             <property name="styleSheet">
+              <string notr="true">font: 18pt &quot;微软雅黑&quot;;</string>
+             </property>
+             <property name="text">
+              <string>提取到的依赖AAR版本：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="JenkinsCopyAARInfo">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>复制</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="JenkinsCleanAARInfo">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>清理</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="aarSearchLayout">
+           <item>
+            <widget class="QLineEdit" name="FindAARInfo">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="AARSearchCount">
+             <property name="minimumSize">
+              <size><width>54</width><height>0</height></size>
+             </property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+             <property name="text"><string>0/0</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTextBrowser" name="JenkinsAARInfoBox">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

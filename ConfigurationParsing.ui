@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>915</width>
+    <height>659</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_9">
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="QLabel" name="label_8">
+       <property name="text">
+        <string>项目id：</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="ParsingPid">
+       <property name="styleSheet">
+        <string notr="true">QLineEdit { color: #ffff00; selection-background-color: #ffff00; selection-color: #000000; border-radius: 20px; font: 14pt &quot;&#x5fae;&#x8f6f;&#x96c5;&#x9ed1;&quot;; }</string>
+       </property>
+      </widget>
+     </item>
+     </layout>
+    </item>
+    <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="styleSheet">
+      <string notr="true">QTabWidget::tab-bar {alignment: center;}
+QTabBar::tab{width:180px;}</string>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab">
+      <attribute name="title">
+       <string>生成firebase配置</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="horizontalLayout_8">
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QPushButton" name="GetCustomInfo">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>拉取配置</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_3">
+           <property name="text">
+            <string>自定义参数配置：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="customSearchLayout">
+           <item>
+            <widget class="QLineEdit" name="FindCustomInfo">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="CustomInfoSearchCount">
+             <property name="minimumSize">
+              <size><width>54</width><height>0</height></size>
+             </property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+             <property name="text"><string>0/0</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_3">
+           <item>
+            <widget class="QTextEdit" name="CustomInfo">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="CustomInfoForMapAndAes">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>转
+换
+映
+射
+与
+加
+密
+A
+E
+S</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>映射后json：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="MapJson">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_2">
+           <property name="text">
+            <string>AES密文：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="AesCode">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_3">
+      <attribute name="title">
+       <string>处理明文映射</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_8">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_7">
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_6">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_6">
+             <item>
+              <widget class="QPushButton" name="TextForMap">
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>明文转映射后</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="MapForText">
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>映射后转明文</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="MapRuleV1">
+               <property name="text">
+                <string>V1</string>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="MapRuleV2">
+               <property name="text">
+                <string>V2</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_6">
+             <property name="text">
+              <string>输入明文需要转映射后的json或映射后需要转明文的json：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTextEdit" name="InputText">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="FormatJsonForInputMap">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>格式化json</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_7">
+           <item>
+            <widget class="QLabel" name="label_7">
+             <property name="text">
+              <string>展示明文转映射后的json或映射后转明文的json：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="mapSearchLayout">
+             <item>
+              <widget class="QLineEdit" name="FindMapKey">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="MapSearchCount">
+               <property name="minimumSize"><size><width>54</width><height>0</height></size></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="text"><string>0/0</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTextEdit" name="ShowText">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="FormatJsonForShowMap">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>格式化json</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="MushTab">
+      <attribute name="title">
+       <string>MUSH解析</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="mushHorizontalLayout">
+       <item>
+        <layout class="QVBoxLayout" name="mushInputLayout">
+         <item>
+          <widget class="QLabel" name="mushInputLabel">
+           <property name="text">
+            <string>请输入Mush Base64：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="mushButtonLayout">
+           <item>
+            <widget class="QPushButton" name="MushEncode">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>加密</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="MushDecode">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>解密</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="MushRiskControl">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>风控配置</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="MushInput">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+        <item>
+         <widget class="QPushButton" name="MushFormatInputJson">
+          <property name="styleSheet">
+           <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+          </property>
+          <property name="text">
+           <string>格式化json</string>
+          </property>
+         </widget>
+        </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="mushOutputLayout">
+         <item>
+          <widget class="QLabel" name="mushOutputLabel">
+           <property name="text">
+            <string>解析结果：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="mushSearchLayout">
+           <item>
+            <widget class="QLineEdit" name="FindMush">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="MushSearchCount">
+             <property name="minimumSize">
+              <size>
+               <width>54</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="text">
+              <string>0/0</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="MushOutput">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="MushFormatJson">
+           <property name="styleSheet">
+            <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text">
+            <string>格式化json</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>处理aes加密解密</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_4">
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <item>
+              <widget class="QPushButton" name="aesEncode">
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>aes加密</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="aesDecode">
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>aes解密</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_4">
+             <property name="text">
+              <string>输入需要加密或解密的内容：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTextEdit" name="ToAesText">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="FormatJsonForAesEncode">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>格式化json</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <item>
+            <widget class="QLabel" name="label_5">
+             <property name="text">
+              <string>展示加密或解密的内容：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="aesSearchLayout">
+             <item>
+              <widget class="QLineEdit" name="FindAesKey">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="AesSearchCount">
+               <property name="minimumSize"><size><width>54</width><height>0</height></size></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="text"><string>0/0</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTextEdit" name="ForAesText">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="FormatJsonForAesDecode">
+             <property name="styleSheet">
+              <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+             </property>
+             <property name="text">
+              <string>格式化json</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

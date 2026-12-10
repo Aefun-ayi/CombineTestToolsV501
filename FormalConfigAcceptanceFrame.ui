@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>650</height></rect></property>
+  <property name="windowTitle"><string>正式配置验收</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="controlLayout">
+     <item><widget class="QPushButton" name="LoginButton"><property name="minimumSize"><size><width>150</width><height>42</height></size></property><property name="text"><string>登录</string></property></widget></item>
+     <item><widget class="QLabel" name="projectIdLabel"><property name="text"><string>项目id：</string></property></widget></item>
+     <item><widget class="QLineEdit" name="ProjectId"><property name="minimumSize"><size><width>180</width><height>42</height></size></property><property name="styleSheet"><string notr="true">border-radius: 10px;
+font: 12pt &quot;Microsoft YaHei&quot;;
+color: yellow;
+selection-background-color: yellow;
+selection-color: black;
+QLineEdit::placeholder { color: #919314; }</string></property><property name="placeholderText"><string>请输入项目id</string></property></widget></item>
+     <item><widget class="QPushButton" name="GetConfigButton"><property name="minimumSize"><size><width>150</width><height>42</height></size></property><property name="text"><string>获取配置</string></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="searchLayout">
+     <item><widget class="QLabel" name="searchLabel"><property name="text"><string>搜索：</string></property></widget></item>
+     <item><widget class="QLineEdit" name="SearchInput"><property name="minimumSize"><size><width>0</width><height>38</height></size></property><property name="styleSheet"><string notr="true">border-radius: 10px;
+font: 12pt &quot;Microsoft YaHei&quot;;
+color: yellow;
+selection-background-color: yellow;
+selection-color: black;
+QLineEdit::placeholder { color: #919314; }</string></property><property name="placeholderText"><string>输入关键字实时搜索...</string></property></widget></item>
+    </layout>
+   </item>
+   <item><widget class="QLabel" name="outputLabel"><property name="text"><string>正式配置输出：</string></property></widget></item>
+   <item><widget class="QTextEdit" name="ConfigOutput"><property name="placeholderText"><string>获取到的正式配置将展示在这里</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

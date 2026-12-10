@@ -1,0 +1,9 @@
+﻿# Python generated files
+__pycache__/
+*.py[cod]
+
+# PyCharm / IntelliJ local workspace files
+.idea/
+
+# Local Codex ACL reports
+.dsh-acl-report/

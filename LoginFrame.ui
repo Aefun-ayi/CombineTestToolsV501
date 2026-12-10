@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>334</width>
+    <height>181</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>登陆</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_2" stretch="1,2,1,2">
+   <item>
+    <widget class="QLabel" name="label_3">
+     <property name="text">
+      <string>使用老中台账号密码</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>账号：</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="UserName">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;
+color: rgb(170, 255, 127);</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,8,1">
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>密码：</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="PassWord">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;
+color: rgb(170, 255, 127);</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="EyeButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton { border: none; }</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="RememberCheckBox">
+     <property name="styleSheet">
+      <string notr="true">QCheckBox {
+    color: green; /* Text color */
+    font-size: 14px;
+    border: 2px solid #555; /* Border color */
+    padding: 5px;
+}
+
+QCheckBox::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #555;
+    border-radius: 5px;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #4CAF50; /* Green when checked */
+    border-color: #4CAF50;
+}
+
+QCheckBox::indicator:unchecked {
+    background-color: #000000; /* Black when unchecked */
+    border-color: #000000;
+}
+
+QCheckBox::indicator:checked:hover {
+    background-color: #45a049; /* Darker green on hover when checked */
+}
+
+QCheckBox::indicator:unchecked:hover {
+    background-color: #333333; /* Darker black on hover when unchecked */
+}
+</string>
+     </property>
+     <property name="text">
+      <string>记住账号密码</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="LoginPush">
+     <property name="text">
+      <string>登陆</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1035</width>
+    <height>713</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QPushButton" name="LoginButton">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+     </property>
+     <property name="text">
+      <string>未登录</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabWidget_8">
+     <property name="styleSheet">
+      <string notr="true">QTabWidget::tab-bar {alignment: center;}
+QTabBar::tab{width:180px;}</string>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_3">
+      <attribute name="title">
+       <string>在线配置新增</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_35">
+         <item>
+          <widget class="QLabel" name="label_29">
+           <property name="styleSheet">
+            <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+           </property>
+           <property name="text">
+            <string>项目id：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="TestApiPid">
+           <property name="styleSheet">
+            <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+selection-background-color: yellow;
+selection-color: black;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_28">
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;
+color: rgb(255, 0, 0);</string>
+         </property>
+         <property name="text">
+          <string>配置生效时间为设置弹窗配置时间，时间到删除配置，点击新增开始配置，点击删除则提前结束倒计时删除配置，遇程序崩溃则手动删除</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTabWidget" name="tabWidget_7">
+         <property name="currentIndex">
+          <number>2</number>
+         </property>
+         <widget class="QWidget" name="tab_21">
+          <attribute name="title">
+           <string>V2锁屏配置-测试配置</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_66" stretch="5,5">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_26" stretch="4,4,5">
+             <item>
+              <widget class="QPushButton" name="V2Add">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>新增</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="V2Del">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>删除</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLCDNumber" name="V2Time"/>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_25">
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_62" stretch="0,0,0,3,3,3,0">
+               <property name="sizeConstraint">
+                <enum>QLayout::SetDefaultConstraint</enum>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_27" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2FirstLock">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_34">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>首次触发时间</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_28" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2Nqdt">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_35">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>自然量延时</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_30" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2Tafd">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_36">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>定时弹窗首次触发延时</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2LockSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>锁屏新闻打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2UnlockSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>解锁后弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2Ulfas">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>解锁后广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_29" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2UnLockInterval">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>90</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_37">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>解锁后弹窗频次</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_63">
+               <item>
+                <widget class="QCheckBox" name="V2HomeSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>home键弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2Hfas">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>home弹窗广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_31" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2HomeInterval">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>60</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_38">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>home弹窗频次</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_32" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2HomeAuto">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>3</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="V2HomeAuto222">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>home弹窗自动点击间隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2DianliangSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>电量弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2Batfas">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>电量弹窗广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2ChongdianSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>充电弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_64">
+               <item>
+                <widget class="QCheckBox" name="V2Powerfas">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>充电弹窗广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2WifiSwitch">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>wifi弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2Wffas">
+                 <property name="tabletTracking">
+                  <bool>false</bool>
+                 </property>
+                 <property name="acceptDrops">
+                  <bool>false</bool>
+                 </property>
+                 <property name="autoFillBackground">
+                  <bool>false</bool>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>wifi弹窗广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                 <property name="tristate">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2TaSw">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>定时弹窗打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="V2Tafas">
+                 <property name="styleSheet">
+                  <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                 </property>
+                 <property name="text">
+                  <string>定时弹窗广告强弹打开</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_33" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2TaIt">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>120</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_41">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>定时弹窗频次</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_34" stretch="2,8">
+                 <item>
+                  <widget class="QLineEdit" name="V2TaAdIt">
+                   <property name="styleSheet">
+                    <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+                   </property>
+                   <property name="text">
+                    <string>10</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_42">
+                   <property name="styleSheet">
+                    <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+                   </property>
+                   <property name="text">
+                    <string>定时弹窗前的广告预请求</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_23">
+          <attribute name="title">
+           <string>D模式配置-测试配置</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_71">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_36">
+             <item>
+              <widget class="QPushButton" name="DmoAdd">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>新增</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="DmoDel">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>删除</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLCDNumber" name="DmoTime"/>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_50" stretch="1,6,1,6">
+             <item>
+              <widget class="QLineEdit" name="DmoRate">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+               </property>
+               <property name="text">
+                <string>100</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_58">
+               <property name="styleSheet">
+                <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+               </property>
+               <property name="text">
+                <string>D模配置激活比例</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="DmoAtTime">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+               </property>
+               <property name="text">
+                <string>10</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_57">
+               <property name="styleSheet">
+                <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+               </property>
+               <property name="text">
+                <string>D模配置自动激活延长时间</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_22">
+          <attribute name="title">
+           <string>自定义参数配置-测试配置</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_2">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_2">
+             <item>
+              <widget class="QLabel" name="label">
+               <property name="text">
+                <string>提取归因key参数：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="solar">
+               <property name="text">
+                <string>热力</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="appsflyer">
+               <property name="text">
+                <string>AF</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="adjust">
+               <property name="text">
+                <string>Adjust</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="CustomGuiyinKey">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="CustomGetGuiyinKey">
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 12pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>提取</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_37">
+             <item>
+              <widget class="QPushButton" name="CustomAdd">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>创建</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="CustomDel">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>80</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton
+{border-radius:10px;
+font: 30pt &quot;幼圆&quot;;}</string>
+               </property>
+               <property name="text">
+                <string>删除</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLCDNumber" name="CustomTime"/>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,4">
+             <item>
+              <widget class="QLabel" name="label_60">
+               <property name="styleSheet">
+                <string notr="true">font: 18pt &quot;幼圆&quot;;</string>
+               </property>
+               <property name="text">
+                <string>自定义参数（json格式）：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="CustomProject">
+               <property name="styleSheet">
+                <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="FindCountry">
+             <property name="styleSheet">
+              <string notr="true">border-radius: 20px;
+font: 14pt &quot;微软雅黑&quot;;
+
+</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTextEdit" name="CustomParams"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="createDdkTab">
+          <attribute name="title">
+           <string>创建ddk</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="createDdkLayout">
+           <item>
+            <layout class="QHBoxLayout" name="createDdkFormLayout">
+             <item>
+              <widget class="QLabel" name="ddkVersionLabel">
+               <property name="text">
+                <string>DDK版本：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="DdkVersionComboBox">
+               <property name="minimumSize">
+                <size><width>140</width><height>40</height></size>
+               </property>
+               <property name="currentIndex"><number>1</number></property>
+               <property name="styleSheet">
+                <string notr="true">QComboBox {
+ border-radius: 12px;
+ font: 12pt &quot;微软雅黑&quot;;
+}
+QComboBox QAbstractItemView {
+ selection-background-color: yellow;
+ selection-color: black;
+}
+QComboBox QAbstractItemView::item:hover {
+ background-color: yellow;
+ color: black;
+}
+QComboBox QAbstractItemView::item:selected {
+ background-color: yellow;
+ color: black;
+}</string>
+               </property>
+               <item><property name="text"><string>1.2.350</string></property></item>
+               <item><property name="text"><string>2.0</string></property></item>
+               <item><property name="text"><string>3.0</string></property></item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="QueryDdkButton">
+               <property name="minimumSize">
+                <size><width>120</width><height>40</height></size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton { border-radius: 10px; font: 14pt &quot;幼圆&quot;; }</string>
+               </property>
+               <property name="text">
+                <string>创建</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="ClearDdkButton">
+               <property name="minimumSize">
+                <size><width>120</width><height>40</height></size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton { border-radius: 10px; font: 14pt &quot;幼圆&quot;; }</string>
+               </property>
+               <property name="text">
+                <string>清空</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QWidget" name="DdkResultWidget">
+             <layout class="QGridLayout" name="ddkResultLayout">
+              <property name="horizontalSpacing"><number>12</number></property>
+              <property name="verticalSpacing"><number>10</number></property>
+              <item row="0" column="0"><widget class="QLabel" name="DdkAppNameLabel"><property name="text"><string>appName（外显名称）：</string></property></widget>
+              </item>
+              <item row="0" column="1" colspan="7"><widget class="QLineEdit" name="DdkAppName"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="0" column="8"><widget class="QPushButton" name="CopyDdkAppNameButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="1" column="0"><widget class="QLabel" name="DdkAppIdLabel"><property name="text"><string>appid（产品id）：</string></property></widget>
+              </item>
+              <item row="1" column="1" colspan="7"><widget class="QLineEdit" name="DdkAppId"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="1" column="8"><widget class="QPushButton" name="CopyDdkAppIdButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="2" column="0"><widget class="QLabel" name="DdkVersionResultLabel"><property name="text"><string>ddVersion（ddk版本）：</string></property></widget>
+              </item>
+              <item row="2" column="1" colspan="7"><widget class="QLineEdit" name="DdkVersionResult"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="2" column="8"><widget class="QPushButton" name="CopyDdkVersionButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="3" column="0"><widget class="QLabel" name="DdkPackageNameLabel"><property name="text"><string>packageName（包名）：</string></property></widget>
+              </item>
+              <item row="3" column="1" colspan="7"><widget class="QLineEdit" name="DdkPackageName"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="3" column="8"><widget class="QPushButton" name="CopyDdkPackageNameButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="4" column="0"><widget class="QLabel" name="DdkAliasLabel"><property name="text"><string>alias（别名）：</string></property></widget>
+              </item>
+              <item row="4" column="1" colspan="7"><widget class="QLineEdit" name="DdkAlias"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="4" column="8"><widget class="QPushButton" name="CopyDdkAliasButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="5" column="0"><widget class="QLabel" name="DdkKeypassLabel"><property name="text"><string>keypass（秘钥密码）：</string></property></widget>
+              </item>
+              <item row="5" column="1" colspan="7"><widget class="QLineEdit" name="DdkKeypass"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="5" column="8"><widget class="QPushButton" name="CopyDdkKeypassButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="6" column="0"><widget class="QLabel" name="DdkSha1Label"><property name="text"><string>sha1（散列算法1）：</string></property></widget>
+              </item>
+              <item row="6" column="1" colspan="7"><widget class="QLineEdit" name="DdkSha1"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="6" column="8"><widget class="QPushButton" name="CopyDdkSha1Button"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+              <item row="7" column="0"><widget class="QLabel" name="DdkSecretKeyLabel"><property name="text"><string>secretKey（ddk值）：</string></property></widget>
+              </item>
+              <item row="7" column="1" colspan="7"><widget class="QLineEdit" name="DdkSecretKey"><property name="readOnly"><bool>true</bool></property></widget>
+              </item>
+              <item row="7" column="8"><widget class="QPushButton" name="CopyDdkSecretKeyButton"><property name="minimumSize"><size><width>80</width><height>36</height></size></property><property name="text"><string>复制</string></property></widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

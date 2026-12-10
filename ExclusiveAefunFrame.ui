@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>611</width>
+    <height>587</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget_10">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QTabWidget::tab-bar {alignment: center;}
+QTabBar::tab{width:150px;}</string>
+     </property>
+     <property name="currentIndex">
+      <number>1</number>
+     </property>
+     <widget class="QWidget" name="tab_5">
+      <attribute name="title">
+       <string>创建目录-国内</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_11" stretch="7,1,1,1">
+       <item>
+        <widget class="QTextEdit" name="CreateDirText">
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="CreateDir">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>创建目录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="OpenKeepApkDir">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>打开目录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="CreateClear">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>清空文本</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab">
+      <attribute name="title">
+       <string>创建目录-海外</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout" stretch="7,1,1,1">
+       <item>
+        <widget class="QTextEdit" name="CreateDirTextOva">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border-radius: 20px;
+font: 12pt &quot;微软雅黑&quot;;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="CreateDirOva">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>创建目录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="OpenKeepApkDirOva">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>打开目录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="CreateClearOva">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton
+{border-radius:10px;
+font: 20pt &quot;幼圆&quot;;}</string>
+         </property>
+         <property name="text">
+          <string>清空文本</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_6">
+      <attribute name="title">
+       <string>文本比对</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_12">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_13">
+         <item>
+          <widget class="QPushButton" name="CompareText">
+           <property name="styleSheet">
+            <string notr="true">QPushButton{border-radius:10px;font: 20pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text"><string>对比</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="ClearText">
+           <property name="styleSheet">
+            <string notr="true">QPushButton{border-radius:10px;font: 20pt &quot;幼圆&quot;;}</string>
+           </property>
+           <property name="text"><string>清空</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_14">
+         <item><widget class="QLabel" name="label_21"><property name="text"><string>A文本</string></property></widget></item>
+         <item><widget class="QLabel" name="label_23"><property name="text"><string>B文本</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_18">
+         <item><widget class="QTextEdit" name="AText"><property name="styleSheet"><string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+         <item><widget class="QTextEdit" name="BText"><property name="styleSheet"><string notr="true">border-radius: 20px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="notificationConfigEncodingTab">
+      <attribute name="title">
+       <string>通知配置编码</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="notificationConfigEncodingLayout">
+       <item>
+        <layout class="QHBoxLayout" name="notificationConfigInputLayout">
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyB64ConfigColumnLayout">
+           <item><widget class="QLabel" name="olNotifyB64ConfigInputLabel"><property name="text"><string>ol_notify_b64_config</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyB64ConfigInput"><property name="placeholderText"><string>请输入 JSON</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyVideoCfgColumnLayout">
+           <item><widget class="QLabel" name="olNotifyVideoCfgInputLabel"><property name="text"><string>ol_notify_video_cfg</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyVideoCfgInput"><property name="placeholderText"><string>请输入 JSON</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyWebCfgColumnLayout">
+           <item><widget class="QLabel" name="olNotifyWebCfgInputLabel"><property name="text"><string>ol_notify_web_cfg</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyWebCfgInput"><property name="placeholderText"><string>请输入 JSON</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="notificationConfigButtonLayout">
+         <item>
+          <spacer name="notificationConfigButtonLeftSpacer">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="ProcessNotificationConfig">
+           <property name="minimumSize"><size><width>150</width><height>0</height></size></property>
+           <property name="styleSheet"><string notr="true">QPushButton{border-radius:10px;font: 20pt &quot;幼圆&quot;;}</string></property>
+           <property name="text"><string>处理</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="ClearNotificationConfig">
+           <property name="minimumSize"><size><width>150</width><height>0</height></size></property>
+           <property name="styleSheet"><string notr="true">QPushButton{border-radius:10px;font: 20pt &quot;幼圆&quot;;}</string></property>
+           <property name="text"><string>清空</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="notificationConfigButtonRightSpacer">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="notificationConfigOutputLayout">
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyB64ConfigOutputColumnLayout">
+           <item><widget class="QLabel" name="olNotifyB64ConfigOutputLabel"><property name="text"><string>ol_notify_b64_config 输出</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyB64ConfigOutput"><property name="placeholderText"><string>处理结果</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyVideoCfgOutputColumnLayout">
+           <item><widget class="QLabel" name="olNotifyVideoCfgOutputLabel"><property name="text"><string>ol_notify_video_cfg 输出</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyVideoCfgOutput"><property name="placeholderText"><string>处理结果</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="olNotifyWebCfgOutputColumnLayout">
+           <item><widget class="QLabel" name="olNotifyWebCfgOutputLabel"><property name="text"><string>ol_notify_web_cfg 输出</string></property></widget></item>
+           <item><widget class="QTextEdit" name="OlNotifyWebCfgOutput"><property name="placeholderText"><string>处理结果</string></property><property name="styleSheet"><string notr="true">border-radius: 12px;
+font: 10pt &quot;微软雅黑&quot;;</string></property></widget></item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

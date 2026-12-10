@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1119</width>
+    <height>714</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>测试工具箱 v4.0                -Ae</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_8">
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget"/>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">    QToolButton {
+        min-width: 20px;
+        min-height: 50px;
+        padding: 1px;
+	font: 8pt &quot;微软雅黑&quot;;
+    }
+</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>LeftToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="action_android"/>
+   <addaction name="action_online"/>
+   <addaction name="action_add_test_info"/>
+   <addaction name="action_jenkins"/>
+   <addaction name="action_encode"/>
+   <addaction name="action_formal_config_acceptance"/>
+   <addaction name="action_other"/>
+   <addaction name="separator"/>
+   <addaction name="action_setting"/>
+  </widget>
+  <action name="action_android">
+   <property name="text">
+    <string>安卓设备控制</string>
+   </property>
+  </action>
+  <action name="action_online">
+   <property name="text">
+    <string>在线配置查询</string>
+   </property>
+  </action>
+  <action name="action_add_test_info">
+   <property name="text">
+    <string>新增测试配置</string>
+   </property>
+  </action>
+  <action name="action_jenkins">
+   <property name="text">
+    <string>jenkins相关</string>
+   </property>
+  </action>
+  <action name="action_formal_config_acceptance">
+   <property name="text">
+    <string>正式配置验收</string>
+   </property>
+  </action>
+  <action name="action_other">
+   <property name="text">
+    <string>其他</string>
+   </property>
+  </action>
+  <action name="action_setting">
+   <property name="text">
+    <string>设置</string>
+   </property>
+  </action>
+  <action name="action_encode">
+   <property name="text">
+    <string>加密解密配置</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+"""配置处理模块，负责读取、转换或维护相关配置。"""
+
+ip = 'https://edc.vigame.cn:6115'
+new_ip = 'https://edc.vigame.cn:6116'
+v2 = '/clean/selectSuperLockNew'
+login = '/all/login'
+v3fk = '/superSafe/selectByCondition'
+audit = '/mobile/channelAllConfig/list'
+first = '/clean/selectSuperAdvanceConfigByCondition'
+custom ='/clean/selectSuperConfigParams'
+dmo = '/clean/selectApplicationAutoActivation'
+jh = '/clean/selectLcokAndDConfig'
+blackcfg = '/mobile/blackConfig/list'
+V2_add_or_del = '/clean/superLockNewHandle'
+Dmo_add_or_del = '/clean/ApplicationAutoActivationHandle'
+custom_add_or_del = '/clean/superConfigParamsHandle'
+refresh = '/clean/refreshCache'
+V2_refresh = 'https://app.superclear.cn/refresh/lock'
+Overseas_refresh = '/haiwai/clean/refreshCache'
+country_list = '/clean/globalCountry/list'
+jenkins_ip = 'http://192.168.7.254:18081/'
+jenkins_ip_new = 'http://dnci2.redash.eu.org:18082/'
