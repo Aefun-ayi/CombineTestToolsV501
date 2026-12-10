@@ -6,11 +6,13 @@ import os
 import sys
 import winreg
 
+from AppIdentity import APP_REGISTRY_KEY
+
 
 def find_adb_path():
     """执行 find_adb_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "AdbPath")
         winreg.CloseKey(reg_key)
         adb_path = os.path.join(install_path, 'adb.exe')
@@ -24,7 +26,7 @@ def find_logs_path():
     """执行 find_logs_path 对应的业务逻辑。"""
 
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "InstallPath")
         winreg.CloseKey(reg_key)
         adb_path = os.path.join(install_path, 'logs.txt')
@@ -37,7 +39,7 @@ def find_logs_path():
 def find_scrcpy_path():
     """执行 find_scrcpy_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'scrcpy.exe')
@@ -50,7 +52,7 @@ def find_scrcpy_path():
 def find_devices_info_path():
     """执行 find_devices_info_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'device_info.json')
@@ -63,7 +65,7 @@ def find_devices_info_path():
 def find_aapt_path():
     """执行 find_aapt_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'aapt.exe')
@@ -76,7 +78,7 @@ def find_aapt_path():
 def find_aapt_arm_pie_path():
     """执行 find_aapt_arm_pie_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'aapt_arm_pie')
@@ -89,7 +91,7 @@ def find_aapt_arm_pie_path():
 def find_settinginfo_path():
     """执行 find_settinginfo_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'setting_info.json')
@@ -103,7 +105,7 @@ def find_settinginfo_path():
 def find_java_path():
     """执行 find_java_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "JavaPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, r'jdk-11\bin\java.exe')
@@ -117,7 +119,7 @@ def find_java_path():
 def find_bundletool_path():
     """执行 find_bundletool_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "BundletoolPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'bundletool.jar')
@@ -130,7 +132,7 @@ def find_bundletool_path():
 def find_aab_to_apk_outFloder_path():
     """执行 find_aab_to_apk_outFloder_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "AabToApkOutFloderPath")
         # print(install_path)
         winreg.CloseKey(reg_key)
@@ -144,7 +146,7 @@ def find_aab_to_apk_outFloder_path():
 def find_disposeRes_path():
     """执行 find_disposeRes_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "DisposeRes")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path)
@@ -157,7 +159,7 @@ def find_disposeRes_path():
 def find_aab_file_path():
     """执行 find_aab_file_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "AabFilePath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'aab_file')
@@ -171,7 +173,7 @@ def find_aab_file_path():
 def find_JsonFilesTemp_path():
     """执行 find_JsonFilesTemp_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "JsonFilesTemp")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path)
@@ -184,7 +186,7 @@ def find_JsonFilesTemp_path():
 def find_custom_json_path():
     """执行 find_custom_json_path 对应的业务逻辑。"""
     try:
-        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\CombinTestInfo")
+        reg_key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, APP_REGISTRY_KEY)
         install_path, _ = winreg.QueryValueEx(reg_key, "ScrcpyPath")
         winreg.CloseKey(reg_key)
         scrcpy_path = os.path.join(install_path, 'custom_info.json')

@@ -11,6 +11,7 @@ from PyQt5.QtCore import QObject, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
 import ExtractSettingInfo
+from AppIdentity import APP_NAME
 from FindPathForTools import find_settinginfo_path
 from GetThemeColor import get_primary_color_from_theme
 from ToolboxPages import prepare_page
@@ -59,7 +60,7 @@ class MainWindow(QMainWindow):
         self.closing = False
 
         self._apply_theme()
-        self.setWindowTitle('测试工具箱 v4.0')
+        self.setWindowTitle(f'{APP_NAME} v4.0')
         self.setWindowIcon(qta.icon('fa5s.toolbox', color=NAVY))
         self.setMinimumSize(920, 560)
         self.resize(1280, 820)
@@ -210,7 +211,7 @@ class MainWindow(QMainWindow):
 def write_startup_error_log(error_text):
     """执行 write_startup_error_log 对应的业务逻辑。"""
     log_dir = os.path.join(
-        os.environ.get('LOCALAPPDATA', os.getcwd()), 'CombineTestTools'
+        os.environ.get('LOCALAPPDATA', os.getcwd()), APP_NAME
     )
     os.makedirs(log_dir, exist_ok=True)
     log_path = os.path.join(log_dir, 'startup_error.log')
@@ -233,6 +234,7 @@ if __name__ == '__main__':
     sys.excepthook = handle_uncaught_exception
     try:
         app = QApplication(sys.argv)
+        app.setApplicationName(APP_NAME)
     except Exception:
         log_path = write_startup_error_log(traceback.format_exc())
         try:

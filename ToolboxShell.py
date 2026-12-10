@@ -11,6 +11,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from AppIdentity import APP_NAME
 from ToolboxMascot import MASCOT_JPEG
 from ToolboxTheme import NAVY
 
@@ -179,7 +180,7 @@ class ToolboxShell(QWidget):
         bar = frame('topBar', shadow=True)
         row = box(bar, horizontal=True, margin=8)
         row.addWidget(symbol(BRAND_ICON, 36))
-        row.addWidget(button('测试工具箱  v4.0', self.show_home, 'brand'))
+        row.addWidget(button(f'{APP_NAME}  v4.0', self.show_home, 'brand'))
         row.addStretch(1)
         self.top_links = {}
         destinations = [(-1, '首页', self.show_home), (-2, '功能画廊', self.show_gallery)]

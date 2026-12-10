@@ -12,6 +12,8 @@ import json
 import UrlConfig
 from PyQt5.QtCore import QSettings
 
+from AppIdentity import APP_NAME
+
 
 class LoginWindow(QWidget):
     """LoginWindow 的业务处理类。"""
@@ -79,13 +81,13 @@ class LoginWindow(QWidget):
     def save_credentials(self, username, password):
         """执行 save_credentials 对应的业务逻辑。"""
         # Using QSettings to save credentials
-        settings = QSettings("MyApp", "LoginSettings")
+        settings = QSettings(APP_NAME, "LoginSettings")
         settings.setValue("username", username)
         settings.setValue("password", password)
 
     def load_saved_credentials(self):
         """执行 load_saved_credentials 对应的业务逻辑。"""
-        settings = QSettings("MyApp", "LoginSettings")
+        settings = QSettings(APP_NAME, "LoginSettings")
         saved_username = settings.value("username", "")
         saved_password = settings.value("password", "")
 
