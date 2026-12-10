@@ -62,7 +62,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
         color = ExtractSettingInfo.extract_settings(f'{find_settinginfo_path()}')['checkbox_info'].info
         colors = color['color']
         style_color = get_primary_color_from_theme(f'{colors}.xml')
-        self.primary_style_color = style_color
         lineedit_style = f"""
                                 QLineEdit {{
                                     border-radius: 10px;
@@ -427,18 +426,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             return
 
         label_style = 'font: 12pt "幼圆";'
-        style_color = getattr(self, "primary_style_color", "#4d6a99")
-        field_style = f"""
-                    QLineEdit {{
-                        border-radius: 10px;
-                        font: 10pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
-                        border: 2px solid #d8e3f2;
-                        padding: 2px 4px;
-                    }}
-                    QLineEdit:focus {{ border: 2px solid {style_color}; }}
-                """
         for record in records:
             raw_param_json = record.get("param_json") or {}
             try:
@@ -490,7 +477,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     field = QLineEdit(row_frame)
                     field.setReadOnly(True)
                     field.setText(str(platform.get(key) or ""))
-                    field.setStyleSheet(field_style)
                     field.setFixedHeight(28)
                     field.setMinimumWidth(0)
                     fields_layout.addWidget(field, row, column)
@@ -503,7 +489,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                 field = QLineEdit(row_frame)
                 field.setReadOnly(True)
                 field.setText(str(value or ""))
-                field.setStyleSheet(field_style)
                 field.setMinimumHeight(28)
                 field.setMinimumWidth(0)
                 field.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
@@ -519,7 +504,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                 text_edit = QTextEdit(row_frame)
                 text_edit.setReadOnly(True)
                 text_edit.setLineWrapMode(QTextEdit.NoWrap)
-                text_edit.setStyleSheet(self.multi_textedit_style)
                 text_edit.setFixedHeight(120)
                 text_edit.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
                 text_edit.setPlainText("\n".join(space_ids[key]) if space_ids[key] else "暂无配置")
@@ -535,7 +519,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             return
         compact_ad_height = 90
         compact_json_height = 125
-        style_color = getattr(self, "primary_style_color", "#4d6a99")
         v4_combo_style = f"""
                     QComboBox {{
                         border-radius: 20px;
@@ -635,19 +618,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
         if not layout:
             return
         label_style = 'font: 12pt "幼圆";'
-        field_style = f"""
-                    QLineEdit {{
-                        border-radius: 10px;
-                        font: 10pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
-                        border: 2px solid #d8e3f2;
-                        padding: 2px 4px;
-                    }}
-                    QLineEdit:focus {{
-                        border: 2px solid {getattr(self, "primary_style_color", "#4d6a99")};
-                    }}
-                """
         self._clear_layout(layout)
         if not platforms:
             placeholder = QLabel("暂无平台信息", self.mp_v4_controls.get("platform_panel"))
@@ -684,7 +654,6 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                 field = QLineEdit(item_widget)
                 field.setReadOnly(True)
                 field.setText(value or "")
-                field.setStyleSheet(field_style)
                 field.setMinimumHeight(28)
                 field.setMaximumHeight(28)
                 item_layout.addWidget(column_label)

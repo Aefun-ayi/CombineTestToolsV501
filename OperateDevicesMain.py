@@ -374,13 +374,16 @@ class OperateDevicesController(QWidget):
             """执行 set_status 对应的业务逻辑。"""
             if enabled:
                 widget.setText('已开启')
-                widget.setStyleSheet('color: #2b624e')
+                widget.setProperty('deviceStatus', 'enabled')
             elif partial:
                 widget.setText('未完全开启')
-                widget.setStyleSheet('color: #8d5b12')
+                widget.setProperty('deviceStatus', 'partial')
             else:
                 widget.setText('未开启')
-                widget.setStyleSheet('color: #ad3535')
+                widget.setProperty('deviceStatus', 'disabled')
+            widget.style().unpolish(widget)
+            widget.style().polish(widget)
+            widget.update()
 
         set_status(self.ui_components.fuck_door, text.get('debug.privacy', False))
         set_status(self.ui_components.gg_body, text.get('debug.gg', False))

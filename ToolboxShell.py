@@ -13,7 +13,7 @@ from PyQt5.QtWidgets import (
 
 from AppIdentity import APP_NAME
 from ToolboxMascot import MASCOT_JPEG
-from ToolboxTheme import NAVY
+from ToolboxTheme import NAVY, theme_color
 
 
 class Module(NamedTuple):
@@ -36,7 +36,7 @@ MODULES = {
     2: Module('新增测试配置', 2, 'fa5s.sliders-h', 'tape', '临时配置',
               '管理 V2 锁屏、D 模式和自定义参数，支持定时清理。', 'V2 锁屏　D 模式　自定义参数', '配置测试'),
     3: Module('Jenkins 相关', 3, 'fa5s.box', 'pink', '构建产物',
-              '转换 AAB、处理加固混淆、发起重打并核对 AAR 版本。', 'AAB 转 APK　一键重打　AAR 版本', '处理构建'),
+              '按母包编号提取模块版本信息，核对新旧中台的 AAR 版本。', '母包编号　AAR 版本', '查询模块版本'),
     5: Module('正式配置验收', 2, 'fa5s.shield-alt', 'blue', '正式配置',
               '按项目 ID 获取正式参数，搜索关键字段并逐项核对。', '项目查询　关键词高亮', '查看正式配置'),
     4: Module('加密解密配置', 4, 'fa5s.key', 'tape', '配置解析',
@@ -69,7 +69,7 @@ def button(text, activate=None, look='', icon=None):
     widget.setProperty('look', look)
     widget.setCursor(Qt.PointingHandCursor)
     if icon:
-        widget.setIcon(qta.icon(icon, color=NAVY))
+        widget.setProperty('symbolName', icon)
     if activate:
         widget.clicked.connect(activate)
     return widget
@@ -100,7 +100,7 @@ def symbol(icon, size=42):
     widget = label(look='icon')
     widget.setFixedSize(size, size)
     widget.setAlignment(Qt.AlignCenter)
-    widget.setPixmap(qta.icon(icon, color=NAVY).pixmap(size // 2, size // 2))
+    widget.setProperty('symbolName', icon)
     return widget
 
 
@@ -195,7 +195,24 @@ class ToolboxShell(QWidget):
             self.top_group.addButton(item)
             self.top_links[index] = item
             row.addWidget(item)
+        self.theme_toggle = button('切换暗色', look='nav')
+        self.theme_toggle.setToolTip('切换界面主题')
+        row.addWidget(self.theme_toggle)
         return bar
+
+    def update_theme(self, mode):
+        self.theme = mode
+        self.theme_toggle.setText('切换亮色' if mode == 'dark' else '切换暗色')
+        for widget in self.findChildren(QWidget):
+            if widget.property('symbolName'):
+                self._update_icon(widget)
+
+    def _update_icon(self, widget):
+        icon = qta.icon(widget.property('symbolName'), color=theme_color('text', self.theme))
+        if isinstance(widget, QLabel):
+            widget.setPixmap(icon.pixmap(widget.width() // 2, widget.height() // 2))
+        else:
+            widget.setIcon(icon)
 
     def _route(self, index, tab=-1):
         return lambda: self.open_module.emit(index, tab)
@@ -405,7 +422,8 @@ class ToolboxShell(QWidget):
 
     def show_module(self, index):
         module = MODULES[index]
-        self.page_icon.setPixmap(qta.icon(module.icon, color=NAVY).pixmap(23, 23))
+        self.page_icon.setProperty('symbolName', module.icon)
+        self._update_icon(self.page_icon)
         self.page_title.setText(module.name)
         self.page_description.setText(module.description)
         self.rail_group.button(index).setChecked(True)

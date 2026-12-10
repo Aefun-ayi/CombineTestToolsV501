@@ -10,11 +10,10 @@ from Crypto.Util.Padding import pad as _crypto_pad, unpad as _crypto_unpad
 from PyQt5.QtCore import Qt, QTimer, QStringListModel
 import ExtractSettingInfo
 from FindPathForTools import find_settinginfo_path, find_custom_json_path
-from GetThemeColor import get_primary_color_from_theme
 from ShowMsgBox import show_message_box
-from PyQt5.QtGui import QCursor, QColor, QFont, QPainter
+from PyQt5.QtGui import QCursor, QFont, QPalette
 from PyQt5.QtWidgets import (
-    QApplication, QWidget, QLineEdit, QListView, QCompleter, QButtonGroup,
+    QApplication, QWidget, QListView, QCompleter, QButtonGroup,
     QStyledItemDelegate, QStyle,
 )
 from AddOnlineConfigFrame import Ui_Form
@@ -55,8 +54,8 @@ class DdkVersionDelegate(QStyledItemDelegate):
         painter.save()
         rect = option.rect
         selected = bool(option.state & (QStyle.State_Selected | QStyle.State_MouseOver))
-        painter.fillRect(rect, QColor('#FFFF00') if selected else QColor('#000000'))
-        painter.setPen(QColor('#000000') if selected else QColor('#FFFF00'))
+        painter.fillRect(rect, option.palette.brush(QPalette.Highlight if selected else QPalette.Base))
+        painter.setPen(option.palette.color(QPalette.HighlightedText if selected else QPalette.Text))
         font = QFont(option.font)
         font.setPointSize(12)
         painter.setFont(font)
@@ -84,140 +83,11 @@ class AddOnlineConfigController(QWidget):
         """Load settings from config file"""
         settings_path = find_settinginfo_path()
         self.test_online_time = ExtractSettingInfo.extract_settings(settings_path)
-        color_info = self.test_online_time['checkbox_info'].info
-        self.style_color = get_primary_color_from_theme(f"{color_info['color']}.xml")
 
     def setup_styles(self):
-        """Setup styles for line edit widgets"""
         self.ui_components.CustomProject.setView(QListView())
-        ddk_combo_style = f"""
-            QComboBox {{
-                border-radius: 12px;
-                font: 12pt "Microsoft YaHei";
-                color: {self.style_color};
-                background-color: #333333;
-                border: 2px solid #555555;
-                padding: 4px 10px;
-                min-height: 28px;
-            }}
-            QComboBox QAbstractItemView {{
-                font: 12pt "Microsoft YaHei";
-                color: {self.style_color};
-                background-color: #000000;
-                outline: 0px;
-                border: 2px solid #555555;
-            }}
-            QComboBox QAbstractItemView::item {{
-                min-height: 28px;
-                padding-left: 8px;
-                padding-right: 8px;
-                color: {self.style_color};
-                background-color: #000000;
-            }}
-            QComboBox QAbstractItemView::item:hover {{
-                background-color: #2F2F2F;
-                color: {self.style_color};
-            }}
-            QComboBox QAbstractItemView::item:selected {{
-                background-color: #3C3F41;
-                color: {self.style_color};
-            }}
-            QComboBox::drop-down {{
-                border: 0px;
-                width: 24px;
-            }}
-        """
-        self.ui_components.DdkVersionComboBox.setStyleSheet(ddk_combo_style)
-        self.ui_components.DdkVersionComboBox.view().setItemDelegate(DdkVersionDelegate(self.ui_components.DdkVersionComboBox.view()))
-
-        lineedit_style = f"""
-                QLineEdit {{
-                    border-radius: 10px;
-                    font: 14pt "微软雅黑";
-                    color: {self.style_color};
-                    background-color: #333333;
-                    border: 2px solid #555555;
-                    padding: 5px;
-                }}
-                QLineEdit:focus {{
-                    border: 2px solid {self.style_color};
-                }}
-            """
-        combobox_style = f"""
-                    QComboBox {{
-                        border-radius: 20px;
-                        font: 12pt "微软雅黑";
-                        color: {self.style_color};
-                    }}
-                    /* 设置下拉列表的样式 */
-                    QComboBox QAbstractItemView {{
-                        font: 10pt "微软雅黑";
-                        color: {self.style_color};
-                        background-color: #000000;
-                    }}
-                    QComboBox QAbstractItemView::item:selected {{
-                        background-color: #3C3F41
-                    }}
-                """
-        checkbox_style = f"""
-                            QCheckBox {{
-                                font: 12pt "微软雅黑";
-                                color: {self.style_color};
-                                spacing: 8px;
-                            }}
-
-                            QCheckBox::indicator {{
-                                width: 22px;
-                                height: 22px;
-                                image: none;
-                                border-radius: 4px;
-                                border: 2px solid #888888;
-                                background-color: #222222;
-                            }}
-
-                            QCheckBox::indicator:checked {{
-                                image: none;
-                                background-color: {self.style_color};
-                                border: 2px solid {self.style_color};
-                            }}
-                            """
-        checkboxes = [
-            self.ui_components.solar,
-            self.ui_components.appsflyer,
-            self.ui_components.adjust
-        ]
-
-        # List of line edit widgets to style
-        line_edits = [
-            self.ui_components.TestApiPid,
-            self.ui_components.V2FirstLock,
-            self.ui_components.V2Nqdt,
-            self.ui_components.V2Tafd,
-            self.ui_components.V2UnLockInterval,
-            self.ui_components.V2HomeInterval,
-            self.ui_components.V2HomeAuto,
-            self.ui_components.V2TaIt,
-            self.ui_components.V2TaAdIt,
-            self.ui_components.DmoRate,
-            self.ui_components.CustomGuiyinKey,
-            self.ui_components.DmoAtTime,
-            self.ui_components.DdkAppName,
-            self.ui_components.DdkAppId,
-            self.ui_components.DdkVersionResult,
-            self.ui_components.DdkPackageName,
-            self.ui_components.DdkAlias,
-            self.ui_components.DdkKeypass,
-            self.ui_components.DdkSha1,
-            self.ui_components.DdkSecretKey,
-        ]
-        self.ui_components.CustomProject.setStyleSheet(combobox_style)
-
-        # Apply style to all line edits
-        for line_edit in line_edits:
-            line_edit.setStyleSheet(lineedit_style)
-
-        for checkbox in checkboxes:
-            checkbox.setStyleSheet(checkbox_style)
+        versions = self.ui_components.DdkVersionComboBox.view()
+        versions.setItemDelegate(DdkVersionDelegate(versions))
 
     def setup_connections(self):
         """执行 setup_connections 对应的业务逻辑。"""
@@ -566,9 +436,6 @@ class AddOnlineConfigController(QWidget):
 
                 if self.test_online_time['test_online_time'].time != "-1":
                     self.ui_components.TestApiPid.setEnabled(False)
-                    self.ui_components.TestApiPid.setStyleSheet("QLineEdit { border-radius: 20px;\n"
-                                                                "font: 14pt \"微软雅黑\";\n"
-                                                                "color: rgb(170, 255, 127);background-color: #090808; }")
                     self.setWindowFlag(Qt.WindowCloseButtonHint, False)
                     self.show()
 
@@ -599,11 +466,6 @@ class AddOnlineConfigController(QWidget):
 
                 self.ui_components.TestApiPid.setEnabled(True)
                 self.ui_components.V2Add.setEnabled(True)
-                self.ui_components.TestApiPid.setStyleSheet(
-                    "QLineEdit { border-radius: 20px;\n"
-                    "font: 14pt \"微软雅黑\";\n"
-                    "color: rgb(170, 255, 127)}"
-                )
                 self.setWindowFlag(Qt.WindowCloseButtonHint, True)
                 self.show()
 
@@ -653,9 +515,6 @@ class AddOnlineConfigController(QWidget):
 
                 if self.test_online_time['test_online_time'].time != "-1":
                     self.ui_components.TestApiPid.setEnabled(False)
-                    self.ui_components.TestApiPid.setStyleSheet("QLineEdit { border-radius: 20px;\n"
-                                                                "font: 14pt \"微软雅黑\";\n"
-                                                                "color: rgb(170, 255, 127);background-color: #090808; }")
                     self.setWindowFlag(Qt.WindowCloseButtonHint, False)
                     self.show()
 
@@ -688,11 +547,6 @@ class AddOnlineConfigController(QWidget):
                 # 恢复界面状态，无论是否为 -1 都执行
                 self.ui_components.TestApiPid.setEnabled(True)
                 self.ui_components.DmoAdd.setEnabled(True)
-                self.ui_components.TestApiPid.setStyleSheet(
-                    "QLineEdit { border-radius: 20px;\n"
-                    "font: 14pt \"微软雅黑\";\n"
-                    "color: rgb(170, 255, 127)}"
-                )
                 self.setWindowFlag(Qt.WindowCloseButtonHint, True)
                 self.show()
 
@@ -759,11 +613,6 @@ class AddOnlineConfigController(QWidget):
 
                 if self.test_online_time['test_online_time'].time != "-1":
                     self.ui_components.TestApiPid.setEnabled(False)
-                    self.ui_components.TestApiPid.setStyleSheet(
-                        "QLineEdit { border-radius: 20px;\n"
-                        "font: 14pt \"微软雅黑\";\n"
-                        "color: rgb(170, 255, 127);background-color: #090808; }"
-                    )
                     self.setWindowFlag(Qt.WindowCloseButtonHint, False)
                     self.show()
 
@@ -804,11 +653,6 @@ class AddOnlineConfigController(QWidget):
                 # 恢复界面状态（无论是否为 -1，都执行）
                 self.ui_components.TestApiPid.setEnabled(True)
                 self.ui_components.CustomAdd.setEnabled(True)
-                self.ui_components.TestApiPid.setStyleSheet(
-                    "QLineEdit { border-radius: 20px;\n"
-                    "font: 14pt \"微软雅黑\";\n"
-                    "color: rgb(170, 255, 127)}"
-                )
                 self.setWindowFlag(Qt.WindowCloseButtonHint, True)
                 self.show()  # 更新窗口属性
 

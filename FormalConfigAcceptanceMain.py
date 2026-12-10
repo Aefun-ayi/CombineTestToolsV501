@@ -3,7 +3,6 @@
 
 import json
 
-from PyQt5.QtGui import QColor, QPalette
 from PyQt5.QtWidgets import QWidget
 
 from FormalConfigAcceptanceFrame import Ui_Form
@@ -22,25 +21,7 @@ class FormalConfigAcceptanceController(QWidget):
         self.username_password = {}
         self.query_worker = None
         self.config_highlighter = Highlighter(self.ui_components.ConfigOutput.document())
-        self._apply_input_colors()
         self._setup_connections()
-
-    def _apply_input_colors(self):
-        """执行 _apply_input_colors 对应的业务逻辑。"""
-        for input_widget in (
-            self.ui_components.ProjectId,
-            self.ui_components.SearchInput,
-        ):
-            palette = input_widget.palette()
-            palette.setColor(QPalette.Active, QPalette.Text, QColor('yellow'))
-            palette.setColor(QPalette.Inactive, QPalette.Text, QColor('yellow'))
-            palette.setColor(QPalette.Active, QPalette.PlaceholderText, QColor('#919314'))
-            palette.setColor(QPalette.Inactive, QPalette.PlaceholderText, QColor('#919314'))
-            palette.setColor(QPalette.Active, QPalette.Highlight, QColor('yellow'))
-            palette.setColor(QPalette.Inactive, QPalette.Highlight, QColor('yellow'))
-            palette.setColor(QPalette.Active, QPalette.HighlightedText, QColor('black'))
-            palette.setColor(QPalette.Inactive, QPalette.HighlightedText, QColor('black'))
-            input_widget.setPalette(palette)
 
     def _setup_connections(self):
         """执行 _setup_connections 对应的业务逻辑。"""

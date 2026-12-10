@@ -7,16 +7,13 @@ import sys
 import traceback
 
 import qtawesome as qta
-from PyQt5.QtCore import QObject, QThread, QTimer, pyqtSignal
+from PyQt5.QtCore import QObject, QSettings, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
-import ExtractSettingInfo
 from AppIdentity import APP_NAME
-from FindPathForTools import find_settinginfo_path
-from GetThemeColor import get_primary_color_from_theme
 from ToolboxPages import prepare_page
 from ToolboxShell import MODULES, ToolboxShell
-from ToolboxTheme import NAVY, apply_workbench_theme
+from ToolboxTheme import apply_workbench_theme, theme_color
 
 
 PAGE_IMPORTS = {
@@ -59,13 +56,19 @@ class MainWindow(QMainWindow):
         self.preload_worker = None
         self.closing = False
 
-        self._apply_theme()
+        prefs = os.path.join(os.environ.get('LOCALAPPDATA', os.path.expanduser('~')),
+                             APP_NAME, 'ui.ini')
+        self.ui_settings = QSettings(prefs, QSettings.IniFormat, self)
+        saved_theme = self.ui_settings.value('appearance/theme', 'light')
+        self.theme = 'dark' if saved_theme == 'dark' else 'light'
+        apply_workbench_theme(QApplication.instance(), self.theme)
         self.setWindowTitle(f'{APP_NAME} v4.0')
-        self.setWindowIcon(qta.icon('fa5s.toolbox', color=NAVY))
         self.setMinimumSize(920, 560)
         self.resize(1280, 820)
         self.shell = ToolboxShell()
         self.setCentralWidget(self.shell)
+        self._update_theme_controls()
+        self.shell.theme_toggle.clicked.connect(self._toggle_theme)
         self.shell.open_module.connect(self._show_page)
         self.shell.surfaces.currentChanged.connect(self._on_surface_changed)
 
@@ -74,17 +77,16 @@ class MainWindow(QMainWindow):
         self.create_timer.timeout.connect(self._create_next_page)
         QTimer.singleShot(0, self._start_module_preload)
 
-    def _apply_theme(self):
-        accent = None
-        try:
-            preferences = ExtractSettingInfo.extract_settings(find_settinginfo_path())['checkbox_info'].info
-            theme_name = preferences.get('color')
-            if theme_name:
-                accent = get_primary_color_from_theme(f'{theme_name}.xml')
-        except (OSError, ValueError, KeyError, AttributeError):
-            # The gallery can still open when installed tools or settings are missing.
-            pass
-        apply_workbench_theme(QApplication.instance(), accent)
+    def _update_theme_controls(self):
+        self.setWindowIcon(qta.icon('fa5s.toolbox', color=theme_color('text', self.theme)))
+        self.shell.update_theme(self.theme)
+
+    def _toggle_theme(self):
+        self.theme = 'light' if self.theme == 'dark' else 'dark'
+        apply_workbench_theme(QApplication.instance(), self.theme)
+        self._update_theme_controls()
+        self.ui_settings.setValue('appearance/theme', self.theme)
+        self.ui_settings.sync()
 
     def _start_module_preload(self):
         if self.closing:

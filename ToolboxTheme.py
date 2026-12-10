@@ -1,107 +1,156 @@
-"""Shared palette for the gallery and the existing Qt tool pages."""
+"""Shared light and dark styles for the gallery and its tool pages."""
 
 from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPalette
 
 
 NAVY = '#263c60'
 
+# (Light, dark) color pairs. Keep control shapes and spacing in a single stylesheet.
+COLORS = {
+    'window': ('#f1f4f9', '#141e2e'),
+    'text': ('#263c60', '#dbe8fc'),
+    'muted': ('#596e8d', '#a8bad4'),
+    'secondary_text': ('#405c84', '#afc8ec'),
+    'placeholder': ('#62748f', '#98adc9'),
+    'disabled_text': ('#71809a', '#8a9cb6'),
+    'panel': ('#ffffff', '#1d2a3e'),
+    'alternate': ('#f5f8fc', '#24334b'),
+    'blue_card': ('#f5f9ff', '#22344e'),
+    'pink_card': ('#fff9f9', '#342937'),
+    'subtle': ('#fcfdff', '#202e43'),
+    'border': ('#dbe5f2', '#3c506d'),
+    'input_border': ('#d8e3f2', '#50698b'),
+    'divider': ('#e0e8f2', '#34455e'),
+    'badge': ('#eaf1fb', '#2a405e'),
+    'green_bg': ('#e6f3ed', '#214636'),
+    'green_text': ('#2b624e', '#a2e3c3'),
+    'pink_bg': ('#fae9eb', '#503345'),
+    'pink_text': ('#8a515e', '#f2bbcc'),
+    'button': ('#eef4fb', '#2a3d59'),
+    'hover': ('#e3edfb', '#344d70'),
+    'pressed': ('#d7e5f8', '#3b567d'),
+    'hover_border': ('#b9cde9', '#6988b1'),
+    'disabled_bg': ('#f4f6fa', '#242e3e'),
+    'disabled_border': ('#e1e7ef', '#38465a'),
+    'accent': ('#315c8e', '#345c94'),
+    'accent_hover': ('#456da2', '#466fa7'),
+    'focus': ('#527eb4', '#8bb9f7'),
+    'on_accent': ('#ffffff', '#ffffff'),
+    'rail_selected': ('#e4eefc', '#324969'),
+    'rail_text': ('#202f4f', '#e1ecff'),
+    'tooltip': ('#263c60', '#253856'),
+    'status_partial': ('#8d5b12', '#e8ba77'),
+    'status_error': ('#ad3535', '#ffb2b2'),
+}
 
-def apply_workbench_theme(app, theme_color=None):
-    accent = QColor(theme_color or NAVY)
-    if not accent.isValid() or accent.name() == '#ffff00':
-        accent = QColor(NAVY)
-    while accent.lightness() > 112:
-        accent = accent.darker(108)
-    app.setStyle('Fusion')
+
+def theme_color(role, mode):
+    return COLORS[role][int(mode == 'dark')]
+
+
+def apply_workbench_theme(app, mode='light'):
+    if app.style().objectName().lower() != 'fusion':
+        app.setStyle('Fusion')
     for family in ('Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI'):
         if family in QFontDatabase().families():
             app.setFont(QFont(family, 10))
             break
-    palette = app.palette()
+    palette = app.style().standardPalette()
     for role, color in (
-        (QPalette.Window, '#f1f4f9'), (QPalette.WindowText, NAVY),
-        (QPalette.Text, NAVY), (QPalette.ButtonText, NAVY),
-        (QPalette.Base, '#ffffff'), (QPalette.AlternateBase, '#f5f8fc'),
-        (QPalette.Button, '#eef4fb'), (QPalette.Highlight, accent.name()),
-        (QPalette.HighlightedText, '#ffffff'),
-        (QPalette.PlaceholderText, '#62748f'),
+        (QPalette.Window, 'window'), (QPalette.WindowText, 'text'),
+        (QPalette.Text, 'text'), (QPalette.ButtonText, 'text'),
+        (QPalette.Base, 'panel'), (QPalette.AlternateBase, 'alternate'),
+        (QPalette.Button, 'button'), (QPalette.Highlight, 'accent'),
+        (QPalette.HighlightedText, 'on_accent'),
+        (QPalette.PlaceholderText, 'placeholder'),
+        (QPalette.ToolTipBase, 'tooltip'), (QPalette.ToolTipText, 'on_accent'),
+        (QPalette.Link, 'focus'), (QPalette.BrightText, 'on_accent'),
     ):
-        palette.setColor(role, QColor(color))
+        palette.setColor(role, QColor(theme_color(color, mode)))
     for role in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
-        palette.setColor(QPalette.Disabled, role, QColor('#738198'))
+        palette.setColor(QPalette.Disabled, role, QColor(theme_color('disabled_text', mode)))
     app.setPalette(palette)
-    app.setStyleSheet(STYLE.replace('@accent@', accent.name()))
+    style = STYLE
+    for role in COLORS:
+        style = style.replace(f'@{role}@', theme_color(role, mode))
+    app.setStyleSheet(style)
 
 
 STYLE = """
-QMainWindow, QWidget#homeBody, QWidget#workArea { background: #f1f4f9; }
+QMainWindow, QWidget#homeBody, QWidget#workArea { background: @window@; }
 QFrame#card, QFrame#topBar, QFrame#rail, QFrame#pageHeading, QFrame#panel {
-    background: #ffffff; border: 1px solid #dbe5f2; border-radius: 18px;
+    background: @panel@; border: 1px solid @border@; border-radius: 18px;
 }
-QFrame#card[tint="blue"] { background: #f5f9ff; }
-QFrame#card[tint="pink"] { background: #fff9f9; }
-QFrame#card[tint="tape"] { background: #fcfdff; }
-QFrame#divider { background: #e0e8f2; border: none; }
-QLabel { color: #263c60; }
-QLabel[look="muted"] { color: #596e8d; }
-QLabel[look="badge"] { background: #eaf1fb; color: #405c84; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="green"] { background: #e6f3ed; color: #2b624e; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="pink"] { background: #fae9eb; color: #8a515e; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="tag"] { background: #f4f7fc; color: #526987; border: 1px solid #e1e9f5; border-radius: 8px; padding: 2px 5px; }
-QLabel[look="icon"] { background: #eaf1fb; border: 1px solid #dce7f7; border-radius: 12px; }
+QFrame#card[tint="blue"] { background: @blue_card@; }
+QFrame#card[tint="pink"] { background: @pink_card@; }
+QFrame#card[tint="tape"] { background: @subtle@; }
+QFrame#divider { background: @divider@; border: none; }
+QLabel { color: @text@; }
+QLabel[deviceStatus="enabled"] { color: @green_text@; }
+QLabel[deviceStatus="partial"] { color: @status_partial@; }
+QLabel[deviceStatus="disabled"], QLabel[look="warning"] { color: @status_error@; }
+QLabel[look="muted"] { color: @muted@; }
+QLabel[look="badge"] { background: @badge@; color: @secondary_text@; border-radius: 10px; padding: 3px 8px; }
+QLabel[look="green"] { background: @green_bg@; color: @green_text@; border-radius: 10px; padding: 3px 8px; }
+QLabel[look="pink"] { background: @pink_bg@; color: @pink_text@; border-radius: 10px; padding: 3px 8px; }
+QLabel[look="tag"] { background: @subtle@; color: @muted@; border: 1px solid @border@; border-radius: 8px; padding: 2px 5px; }
+QLabel[look="icon"] { background: @badge@; border: 1px solid @border@; border-radius: 12px; }
 QPushButton {
-    background: #eef4fb; color: #263c60; border: 1px solid #d7e3f3;
+    background: @button@; color: @text@; border: 1px solid @border@;
     border-radius: 8px; padding: 5px 9px; min-height: 22px;
 }
-QPushButton:hover { background: #e3edfb; border-color: #b9cde9; }
-QPushButton:pressed { background: #d7e5f8; }
-QPushButton:focus { border-color: @accent@; }
-QPushButton:disabled { background: #f2f5f9; color: #71809a; border-color: #e1e7ef; }
-QPushButton[look="primary"], QPushButton[look="iconButton"] { background: @accent@; color: white; border-color: @accent@; }
-QPushButton[look="primary"]:hover, QPushButton[look="iconButton"]:hover { background: #4d6a99; border-color: #4d6a99; }
-QPushButton[look="primary"]:disabled, QPushButton[look="iconButton"]:disabled { background: #e0e7f0; color: #72839b; border-color: #dfe6ef; }
-QPushButton[look="hero"] { background: #263c60; color: white; border-color: #263c60; border-radius: 12px; padding: 8px 14px; }
-QPushButton[look="hero"]:hover { background: #405b83; }
+QPushButton:hover { background: @hover@; border-color: @hover_border@; }
+QPushButton:pressed { background: @pressed@; }
+QPushButton:focus { border-color: @focus@; }
+QPushButton:disabled { background: @disabled_bg@; color: @disabled_text@; border-color: @disabled_border@; }
+QPushButton[look="primary"], QPushButton[look="iconButton"] { background: @accent@; color: @on_accent@; border-color: @accent@; }
+QPushButton[look="primary"]:hover, QPushButton[look="iconButton"]:hover { background: @accent_hover@; border-color: @accent_hover@; }
+QPushButton[look="primary"]:disabled, QPushButton[look="iconButton"]:disabled { background: @disabled_bg@; color: @disabled_text@; border-color: @disabled_border@; }
+QPushButton[look="hero"] { background: @accent@; color: @on_accent@; border-color: @accent@; border-radius: 12px; padding: 8px 14px; }
+QPushButton[look="hero"]:hover { background: @accent_hover@; }
 QPushButton[look="nav"], QPushButton[look="rail"], QPushButton[look="brand"], QPushButton[look="link"] {
-    background: transparent; border: 1px solid transparent; color: #405c84;
+    background: transparent; border: 1px solid transparent; color: @secondary_text@;
 }
 QPushButton[look="nav"] { border-radius: 15px; padding: 4px 11px; }
 QPushButton[look="rail"] { text-align: left; padding: 7px 9px; }
-QPushButton[look="brand"] { text-align: left; color: #263c60; }
+QPushButton[look="brand"] { text-align: left; color: @text@; }
 QPushButton[look="nav"]:hover, QPushButton[look="rail"]:hover,
-QPushButton[look="brand"]:hover, QPushButton[look="link"]:hover { background: #eaf1fb; }
+QPushButton[look="brand"]:hover, QPushButton[look="link"]:hover { background: @badge@; }
 QPushButton[look="nav"]:focus, QPushButton[look="rail"]:focus,
 QPushButton[look="brand"]:focus, QPushButton[look="link"]:focus,
-QPushButton[look="hero"]:focus { border-color: #7996bf; }
-QPushButton[look="nav"]:checked { background: #202f4f; color: white; }
-QPushButton[look="rail"]:checked { background: #e4eefc; color: #202f4f; font-weight: bold; }
-QPushButton[look="filter"] { border-radius: 14px; background: white; padding: 3px 9px; }
-QPushButton[look="filter"]:checked { color: white; background: #263c60; border-color: #263c60; }
+QPushButton[look="hero"]:focus { border-color: @focus@; }
+QPushButton[look="nav"]:checked { background: @accent@; color: @on_accent@; }
+QPushButton[look="rail"]:checked { background: @rail_selected@; color: @rail_text@; font-weight: bold; }
+QPushButton[look="filter"] { border-radius: 14px; background: @panel@; padding: 3px 9px; }
+QPushButton[look="filter"]:checked { color: @on_accent@; background: @accent@; border-color: @accent@; }
 QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
-    background: #ffffff; color: #263c60; border: 1px solid #d8e3f2;
+    background: @panel@; color: @text@; border: 1px solid @input_border@;
     border-radius: 8px; padding: 4px 7px;
 }
 QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus,
-QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { border-color: @accent@; }
+QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { border-color: @focus@; }
+QCheckBox, QRadioButton { color: @text@; }
+QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
 QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
-QComboBox:disabled { background: #f4f6fa; color: #6d7f97; }
-QComboBox QAbstractItemView { background: white; color: #263c60; border: 1px solid #d8e3f2; }
-QTabWidget::pane { background: white; border: 1px solid #dbe5f2; border-radius: 12px; }
+QComboBox:disabled { background: @disabled_bg@; color: @disabled_text@; }
+QComboBox QAbstractItemView { background: @panel@; color: @text@; border: 1px solid @input_border@; }
+QTabWidget::pane { background: @panel@; border: 1px solid @border@; border-radius: 12px; }
 QTabWidget::tab-bar { alignment: left; left: 0; }
 QTabBar::tab {
-    background: #eaf1fa; color: #405c84; border: 1px solid #dbe5f2;
+    background: @badge@; color: @secondary_text@; border: 1px solid @border@;
     border-radius: 8px; padding: 7px 9px; margin: 0 4px 5px 0;
 }
-QTabBar::tab:selected { background: @accent@; color: white; border-color: @accent@; }
-QTabBar::tab:!selected:hover { background: #dde9fa; }
-QTabBar::tab:focus { border-color: #8ca7cd; }
+QTabBar[fillTabs="true"]::tab { margin-right: 0; }
+QTabBar::tab:selected { background: @accent@; color: @on_accent@; border-color: @accent@; }
+QTabBar::tab:!selected:hover { background: @hover@; }
+QTabBar::tab:focus { border-color: @focus@; }
 QGroupBox {
-    background: #fafcff; border: 1px solid #dce6f3; border-radius: 10px;
+    background: @subtle@; border: 1px solid @border@; border-radius: 10px;
     margin-top: 11px; padding-top: 8px;
 }
-QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: #263c60; }
-QTableWidget, QTableView, QTreeView { border: 1px solid #dce6f3; gridline-color: #e9eff8; }
-QHeaderView::section { background: #eaf1fa; color: #263c60; padding: 5px; border: 0; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: @text@; }
+QTableWidget, QTableView, QTreeView { border: 1px solid @border@; gridline-color: @divider@; }
+QHeaderView::section { background: @badge@; color: @text@; padding: 5px; border: 0; }
 QScrollArea#homeScroll, QScrollArea#toolScroll { background: transparent; border: none; }
-QToolTip { background: #263c60; color: white; border: 1px solid #405c84; padding: 4px; }
+QToolTip { background: @tooltip@; color: @on_accent@; border: 1px solid @secondary_text@; padding: 4px; }
 """

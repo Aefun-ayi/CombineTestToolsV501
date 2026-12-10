@@ -52,10 +52,10 @@ class WorkerCheckProcessMain(QThread):
             rtime = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             if package_name in progress:
                 self.ProcessInfo.emit(
-                    rtime + f'   设备信息：{brand} {model} {devices_info} 安卓版本 :【{version}】\n' + progress)
+                    rtime + f'   {brand} {model} {devices_info} 【{version}】\n' + progress)
             else:
                 self.ProcessInfo.emit(
-                    rtime + f'   设备信息：{brand} {model} {devices_info} 安卓版本 :【{version}】\n无进程信息\n')
+                    rtime + f'   {brand} {model} {devices_info} 【{version}】\n无进程信息\n')
 
         elif is_numeric(path):
             try:
@@ -68,16 +68,16 @@ class WorkerCheckProcessMain(QThread):
             rtime = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             if package_name in progress:
                 self.ProcessInfo.emit(
-                    rtime + f'   设备信息：{brand} {model} {devices_info} 安卓版本 :【{version}】\n' + progress)
+                    rtime + f'   {brand} {model} {devices_info} 【{version}】\n' + progress)
             else:
                 self.ProcessInfo.emit(
-                    rtime + f'   设备信息：{brand} {model} {devices_info} 安卓版本 :【{version}】\n无进程信息\n')
+                    rtime + f'   {brand} {model} {devices_info} 【{version}】\n无进程信息\n')
 
         else:
             progress = run_command(f'{command_base} ps | findstr {path}')
             version, brand, model = get_device_info()
             rtime = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             if path in progress:
-                self.ProcessInfo.emit(rtime + f'   设备信息：{brand} {model} 安卓版本:【{version}】\n' + progress)
+                self.ProcessInfo.emit(rtime + f'   {brand} {model} 【{version}】\n' + progress)
             else:
-                self.ProcessInfo.emit(rtime + f'   设备信息：{brand} {model} 安卓版本:【{version}】\n无进程信息\n')
+                self.ProcessInfo.emit(rtime + f'   {brand} {model} 【{version}】\n无进程信息\n')

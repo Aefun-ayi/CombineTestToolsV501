@@ -2,11 +2,30 @@
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import (
-    QApplication, QComboBox, QLabel, QLineEdit, QPlainTextEdit, QPushButton,
-    QSizePolicy, QTabWidget, QTextEdit, QWidget,
+    QComboBox, QLabel, QLineEdit, QPlainTextEdit, QPushButton,
+    QSizePolicy, QTabBar, QTabWidget, QTextEdit, QWidget,
 )
 
 from ToolboxShell import box, frame, label
+
+
+class EqualWidthTabBar(QTabBar):
+    def tabSizeHint(self, index):
+        size = super().tabSizeHint(index)
+        # The expanding bar shares spare space equally when all tabs start at the same width.
+        size.setWidth(100)
+        return size
+
+
+class FullWidthTabs(QTabWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        bar = EqualWidthTabBar(self)
+        bar.setProperty('fillTabs', True)
+        self.setTabBar(bar)
+        self.setDocumentMode(True)  # Qt lays the bar out across the full tab widget.
+        bar.setExpanding(True)
+        bar.setElideMode(Qt.ElideRight)
 
 
 def row(layout, *widgets):
@@ -44,6 +63,16 @@ def prepare_page(index, page):
             tabs.tabBar().moveTab(ads_index, 0)
             tabs.setTabText(0, '广告配置')
             tabs.setCurrentIndex(0)
+    if index == 3:
+        ui = page.ui
+        tabs = ui.tabWidget_9
+        # Keep the Jenkins implementations available for future re-enabling.
+        for hidden_page in (ui.tab_9, ui.tab_7, ui.tab_13):
+            tabs.removeTab(tabs.indexOf(hidden_page))
+        tabs.setCurrentWidget(ui.tab)
+        font = ui.JenkinsGetAARInfoNum.font()
+        font.setPointSize(22)  # The Designer form sets this field to 24 pt.
+        ui.JenkinsGetAARInfoNum.setFont(font)
     if index == 7:
         arrange_settings(page)
     # Designer/controller styles for the old dark theme would otherwise take
@@ -52,10 +81,7 @@ def prepare_page(index, page):
         for field in page.findChildren(field_type):
             field.setStyleSheet('')
     if index == 5:
-        ui = page.ui_components
-        for field in (ui.ProjectId, ui.SearchInput):
-            field.setPalette(QApplication.palette('QLineEdit'))
-        ui.GetConfigButton.setProperty('look', 'primary')
+        page.ui_components.GetConfigButton.setProperty('look', 'primary')
     for tabs in page.findChildren(QTabWidget):
         # Remove the old centered-tab styles from the Designer forms.
         tabs.setStyleSheet('')
@@ -137,10 +163,11 @@ def arrange_devices(page):
     row(shortcuts, ui.CloseCharge, ui.GBA, ui.OpenWifi, ui.CloseWifi)
     fingers = section(control, None)
     ui.RefreshDeviceGoldfingeInfo.setText('刷新状态')
-    row(fingers, ui.label_18, ui.RefreshDeviceGoldfingeInfo)
+    fingers.addWidget(ui.label_18)
     for caption, value in ((ui.label_20, ui.gg_body), (ui.label_19, ui.debug_dev),
                            (ui.label_22, ui.fuck_door), (ui.label_2, ui.gg_time)):
         row(fingers, caption, value)
+    fingers.addWidget(ui.RefreshDeviceGoldfingeInfo, 0, Qt.AlignLeft)
     control.addStretch(1)
 
     capture = new_tab(tabs, '录屏与日志')
