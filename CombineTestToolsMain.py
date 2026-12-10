@@ -1,16 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Qt 界面业务模块，负责窗口交互和业务流程控制。"""
+"""Application entry point and routing for the native Qt toolbox."""
 
 import importlib
 import os
 import sys
 import traceback
 
+import qtawesome as qta
+from PyQt5.QtCore import QObject, QThread, QTimer, pyqtSignal
+from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
+
 import ExtractSettingInfo
-from PyQt5.QtCore import QObject, QThread, Qt, QTimer, pyqtSignal
-from PyQt5.QtWidgets import QMainWindow, QApplication, QMessageBox
-import CombineTestToolsFrame
 from FindPathForTools import find_settinginfo_path
+from GetThemeColor import get_primary_color_from_theme
+from ToolboxPages import prepare_page
+from ToolboxShell import MODULES, ToolboxShell
+from ToolboxTheme import NAVY, apply_workbench_theme
 
 
 PAGE_IMPORTS = {
@@ -25,13 +30,13 @@ PAGE_IMPORTS = {
 
 
 class ModulePreloadWorker(QObject):
-    """ModulePreloadWorker 的业务处理类。"""
     module_ready = pyqtSignal(int, object)
     finished = pyqtSignal()
 
     def run(self):
-        """执行后台任务的主流程。"""
-        for index, (module_name, class_name) in PAGE_IMPORTS.items():
+        for index, (module_name, _) in PAGE_IMPORTS.items():
+            if QThread.currentThread().isInterruptionRequested():
+                break
             try:
                 importlib.import_module(module_name)
                 error_text = None
@@ -42,196 +47,164 @@ class ModulePreloadWorker(QObject):
 
 
 class MainWindow(QMainWindow):
-    """MainWindow 的业务处理类。"""
     def __init__(self, parent=None):
-        """初始化对象的运行状态和依赖项。"""
         super().__init__(parent)
-        self.ui = CombineTestToolsFrame.Ui_MainWindow()
-        self.ui.setupUi(self)
-        self.toolBar = self.ui.toolBar
-        self.stackedWidget = self.ui.stackedWidget
-        self.action_online = self.ui.action_online
-        self.action_jenkins = self.ui.action_jenkins
-        self.action_encode = self.ui.action_encode
-        self.action_android = self.ui.action_android
-        self.action_add_test_info = self.ui.action_add_test_info
-        self.action_formal_config_acceptance = self.ui.action_formal_config_acceptance
-        self.action_other = self.ui.action_other
-        self.action_setting = self.ui.action_setting
-        self.pages = {index: None for index in range(len(PAGE_IMPORTS) + 1)}
-        self.page_errors = {}
-        self.page_creation_in_progress = set()
-        self.page_creation_attempted = set()
-        self.pending_page_index = None
-        self.preload_results = {}
+        self.pages = {}
+        self.page_panels = {}
+        self.page_errors = set()
+        self.ready_pages = {0}
+        self.pending_route = None
         self.preload_thread = None
         self.preload_worker = None
+        self.closing = False
 
-        self._setup_toolbar()
         self._apply_theme()
-        self._create_android_page()
-        self._create_sidebar()
-        self.stackedWidget.setCurrentIndex(0)
+        self.setWindowTitle('测试工具箱 v4.0')
+        self.setWindowIcon(qta.icon('fa5s.toolbox', color=NAVY))
+        self.setMinimumSize(920, 560)
+        self.resize(1280, 820)
+        self.shell = ToolboxShell()
+        self.setCentralWidget(self.shell)
+        self.shell.open_module.connect(self._show_page)
+        self.shell.surfaces.currentChanged.connect(self._on_surface_changed)
+
+        self.create_timer = QTimer(self)
+        self.create_timer.setSingleShot(True)
+        self.create_timer.timeout.connect(self._create_next_page)
         QTimer.singleShot(0, self._start_module_preload)
 
-    def _setup_toolbar(self):
-        """执行 _setup_toolbar 对应的业务逻辑。"""
-        import qtawesome as qta
-
-        self.toolBar.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
-        self.action_online.setIcon(qta.icon('mdi.search-web', color='white'))
-        self.action_jenkins.setIcon(qta.icon('fa5b.jenkins', color='white'))
-        self.action_encode.setIcon(qta.icon('mdi6.translate-variant', color='white'))
-        self.action_android.setIcon(qta.icon('fa5b.android', color='white'))
-        self.action_add_test_info.setIcon(qta.icon('ri.add-circle-line', color='white'))
-        self.action_formal_config_acceptance.setIcon(qta.icon('fa5.registered', color='white'))
-        self.action_other.setIcon(qta.icon('mdi.stretch-to-page-outline', color='white'))
-        self.action_setting.setIcon(qta.icon('msc.settings-gear', color='white'))
-        self.setWindowIcon(qta.icon('fa5s.toolbox', color='black'))
-
     def _apply_theme(self):
-        """执行 _apply_theme 对应的业务逻辑。"""
-        from qt_material import apply_stylesheet
-
-        color = ExtractSettingInfo.extract_settings(
-            f'{find_settinginfo_path()}'
-        )['checkbox_info'].info
-        apply_stylesheet(QApplication.instance(), theme=f"{color['color']}.xml")
-
-    def _create_android_page(self):
-        """执行 _create_android_page 对应的业务逻辑。"""
-        from OperateDevicesMain import OperateDevicesController
-
-        self.android_devices_page = OperateDevicesController()
-        self.pages[0] = self.android_devices_page
-        self.stackedWidget.addWidget(self.android_devices_page)
+        accent = None
+        try:
+            preferences = ExtractSettingInfo.extract_settings(find_settinginfo_path())['checkbox_info'].info
+            theme_name = preferences.get('color')
+            if theme_name:
+                accent = get_primary_color_from_theme(f'{theme_name}.xml')
+        except (OSError, ValueError, KeyError, AttributeError):
+            # The gallery can still open when installed tools or settings are missing.
+            pass
+        apply_workbench_theme(QApplication.instance(), accent)
 
     def _start_module_preload(self):
-        """执行 _start_module_preload 对应的业务逻辑。"""
+        if self.closing:
+            return
         self.preload_thread = QThread(self)
         self.preload_worker = ModulePreloadWorker()
         self.preload_worker.moveToThread(self.preload_thread)
         self.preload_thread.started.connect(self.preload_worker.run)
         self.preload_worker.module_ready.connect(self._on_module_ready)
-        self.preload_worker.finished.connect(self._on_module_preload_finished)
         self.preload_worker.finished.connect(self.preload_thread.quit)
         self.preload_worker.finished.connect(self.preload_worker.deleteLater)
         self.preload_thread.finished.connect(self._on_preload_thread_finished)
         self.preload_thread.finished.connect(self.preload_thread.deleteLater)
         self.preload_thread.start()
+        self._schedule_page_creation()
 
     def _on_module_ready(self, index, error_text):
-        """执行 _on_module_ready 对应的业务逻辑。"""
-        self.preload_results[index] = error_text
-        if error_text:
-            self.page_errors[index] = error_text
-            self.page_creation_attempted.add(index)
-            self._finish_pending_page(index)
+        if self.closing:
             return
-        self._schedule_next_page_creation()
-
-    def _on_module_preload_finished(self):
-        """执行 _on_module_preload_finished 对应的业务逻辑。"""
-        self._schedule_next_page_creation()
+        if error_text:
+            self._handle_page_error(index, error_text)
+        else:
+            self.ready_pages.add(index)
+            self._schedule_page_creation()
 
     def _on_preload_thread_finished(self):
-        """执行 _on_preload_thread_finished 对应的业务逻辑。"""
         self.preload_worker = None
         self.preload_thread = None
 
-    def _schedule_next_page_creation(self):
-        """执行 _schedule_next_page_creation 对应的业务逻辑。"""
-        for index in PAGE_IMPORTS:
-            if (index in self.preload_results
-                    and self.preload_results[index] is None
-                    and self.pages[index] is None
-                    and index not in self.page_creation_in_progress
-                    and index not in self.page_creation_attempted):
-                QTimer.singleShot(
-                    0, lambda page_index=index: self._create_page(page_index)
-                )
-                return
+    def _schedule_page_creation(self):
+        if self.ready_pages and not self.closing and not self.create_timer.isActive():
+            self.create_timer.start(0)
+
+    def _create_next_page(self):
+        if not self.ready_pages or self.closing:
+            return
+        requested = self.pending_route[0] if self.pending_route else None
+        if requested in self.ready_pages:
+            index = requested
+        else:
+            index = min(self.ready_pages)
+        self.ready_pages.remove(index)
+        if index not in self.pages:
+            self._create_page(index)
+        self._schedule_page_creation()
+
     def _create_page(self, index):
-        """执行 _create_page 对应的业务逻辑。"""
-        if index not in PAGE_IMPORTS or self.pages[index] is not None:
-            self._finish_pending_page(index)
-            self._schedule_next_page_creation()
-            return
-        if index in self.page_creation_in_progress:
-            return
-
-        self.page_creation_in_progress.add(index)
-        self.page_creation_attempted.add(index)
-        module_name, class_name = PAGE_IMPORTS[index]
         try:
-            module = importlib.import_module(module_name)
-            page_class = getattr(module, class_name)
-            page = page_class()
-            self.pages[index] = page
-            self.stackedWidget.addWidget(page)
-            self.page_errors.pop(index, None)
+            if index == 0:
+                from OperateDevicesMain import OperateDevicesController
+
+                page = OperateDevicesController()
+            else:
+                module_name, class_name = PAGE_IMPORTS[index]
+                page_class = getattr(importlib.import_module(module_name), class_name)
+                page = page_class()
+            prepare_page(index, page)
+            self.page_panels[index] = self.shell.add_page(page)
         except Exception:
-            error_text = self.preload_results.get(index) or traceback.format_exc()
-            self.page_errors[index] = error_text
-            self._write_page_error(index, error_text)
-        finally:
-            self.page_creation_in_progress.discard(index)
-
-            self._finish_pending_page(index)
-            self._schedule_next_page_creation()
-
-    def _finish_pending_page(self, index):
-        """执行 _finish_pending_page 对应的业务逻辑。"""
-        if self.pending_page_index != index or self.pages[index] is None:
+            self._handle_page_error(index, traceback.format_exc())
             return
-        self.stackedWidget.setCurrentWidget(self.pages[index])
-        self.pending_page_index = None
 
-    def _show_page(self, index):
-        """执行 _show_page 对应的业务逻辑。"""
+        self.pages[index] = page
+        self.page_errors.discard(index)
         if index == 0:
-            self.stackedWidget.setCurrentWidget(self.pages[0])
-            return
-        if self.pages[index] is not None:
-            self.stackedWidget.setCurrentWidget(self.pages[index])
-            return
-        self.pending_page_index = index
-        if index in self.page_creation_in_progress:
-            return
-        if index not in self.preload_results and self.preload_thread is not None:
-            return
-        if index in self.page_errors:
-            self.page_creation_attempted.discard(index)
-        self._create_page(index)
-        if index in self.page_errors:
-            QMessageBox.warning(
-                self,
-                '页面加载失败',
-                '页面加载失败，错误已记录到启动日志。请检查配置后重试。',
-            )
+            page.devices_refreshed.connect(self._update_devices)
+            page.ui_components.DevicesList.currentIndexChanged.connect(self._update_devices)
+            self._update_devices()
+        if self.pending_route and self.pending_route[0] == index:
+            self._activate_page(*self.pending_route)
 
-    def _create_sidebar(self):
-        """执行 _create_sidebar 对应的业务逻辑。"""
-        self.action_android.triggered.connect(lambda: self._show_page(0))
-        self.action_online.triggered.connect(lambda: self._show_page(1))
-        self.action_add_test_info.triggered.connect(lambda: self._show_page(2))
-        self.action_jenkins.triggered.connect(lambda: self._show_page(3))
-        self.action_encode.triggered.connect(lambda: self._show_page(4))
-        self.action_formal_config_acceptance.triggered.connect(lambda: self._show_page(5))
-        self.action_other.triggered.connect(lambda: self._show_page(6))
-        self.action_setting.triggered.connect(lambda: self._show_page(7))
+    def _handle_page_error(self, index, error_text):
+        self.page_errors.add(index)
+        try:
+            write_startup_error_log(f'页面 {index} 加载失败：\n{error_text}')
+        except OSError:
+            print(error_text, file=sys.stderr)
+        if index == 0:
+            self.shell.set_devices(False)
+        if self.pending_route and self.pending_route[0] == index:
+            self.shell.show_status(error=True)
+
+    def _update_devices(self):
+        page = self.pages[0]
+        devices = page.ui_components.DevicesList
+        self.shell.set_devices(page.device_list_available, devices.count(), devices.currentText())
+
+    def _on_surface_changed(self):
+        if self.shell.surfaces.currentWidget() == self.shell.home_scroll:
+            self.pending_route = None
+
+    def _show_page(self, index, tab=-1):
+        if index not in MODULES:
+            return
+        self.pending_route = None
+        self.shell.show_module(index)
+        if index in self.pages:
+            self._activate_page(index, tab)
+            return
+        self.pending_route = (index, tab)
+        self.shell.show_status()
+        if index in self.page_errors:
+            self.ready_pages.add(index)
+        self._schedule_page_creation()
+
+    def _activate_page(self, index, tab):
+        self.pending_route = None
+        self.shell.stacked.setCurrentWidget(self.page_panels[index])
+        if tab >= 0:
+            tabs = self.pages[index].findChild(QTabWidget)
+            if tabs is not None and tab < tabs.count():
+                tabs.setCurrentIndex(tab)
 
     def closeEvent(self, event):
-        """处理窗口关闭事件并释放相关资源。"""
+        self.closing = True
+        self.create_timer.stop()
         if self.preload_thread is not None and self.preload_thread.isRunning():
+            self.preload_thread.requestInterruption()
             self.preload_thread.quit()
             self.preload_thread.wait()
         super().closeEvent(event)
-    def _write_page_error(self, index, error_text):
-        """执行 _write_page_error 对应的业务逻辑。"""
-        write_startup_error_log(
-            f'页面 {index} 加载失败：\n{error_text}'
-        )
 
 
 def write_startup_error_log(error_text):

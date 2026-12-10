@@ -3,7 +3,7 @@
 
 import os
 import subprocess
-from PyQt5.QtCore import QEvent, QTimer, Qt, QSize, QDateTime
+from PyQt5.QtCore import QEvent, QTimer, Qt, QSize, QDateTime, pyqtSignal
 from PyQt5.QtGui import QCursor, QPalette
 from PyQt5.QtWidgets import QWidget, QTableWidget, QPushButton, QHBoxLayout, QTableWidgetItem, QHeaderView, \
     QAbstractItemView, QSizePolicy, QApplication, QListView, QComboBox, QCheckBox
@@ -47,6 +47,8 @@ from SaveDeviceLog import save_device_log
 
 class OperateDevicesController(QWidget):
     """OperateDevicesController 的业务处理类。"""
+    devices_refreshed = pyqtSignal()
+
     def __init__(self):
         """初始化对象的运行状态和依赖项。"""
         super().__init__()
@@ -237,7 +239,7 @@ class OperateDevicesController(QWidget):
         # 保存缓存区日志
         self.ui_components.SaveCacheLogcat.clicked.connect(self.SaveLogcatFlie)
         # 启动时自动刷新一次设备信息填充至DevicesList
-        self.DeviceRefresh()
+        self.DeviceRefresh(notify=False)
         # 设备操作
         self.CloseChargeQueue = Queue()
         self.CloseChargeThread = WorkerCloseChargeMain(self.CloseChargeQueue)
@@ -280,14 +282,19 @@ class OperateDevicesController(QWidget):
         else:
             self.RefreshAppListMain()
 
-    def DeviceRefresh(self):
-        """执行 DeviceRefresh 对应的业务逻辑。"""
+    def DeviceRefresh(self, *, notify=True):
+        """Refresh the original device list and publish its status to the home card."""
+        self.device_list_available = False
         try:
             self.ui_components.DevicesList.clear()
-            for i in get_connected_device_models():
-                self.ui_components.DevicesList.addItem(f'{i}')
-        except Exception as e:
-            show_message_box('提示', str(e))
+            for device in get_connected_device_models():
+                self.ui_components.DevicesList.addItem(str(device))
+            self.device_list_available = True
+        except Exception as exc:
+            if notify:
+                show_message_box('提示', str(exc))
+        finally:
+            self.devices_refreshed.emit()
 
     def devices_info(self):
         """执行 devices_info 对应的业务逻辑。"""
@@ -367,13 +374,13 @@ class OperateDevicesController(QWidget):
             """执行 set_status 对应的业务逻辑。"""
             if enabled:
                 widget.setText('已开启')
-                widget.setStyleSheet('color: green')
+                widget.setStyleSheet('color: #2b624e')
             elif partial:
                 widget.setText('未完全开启')
-                widget.setStyleSheet('color: yellow')
+                widget.setStyleSheet('color: #8d5b12')
             else:
                 widget.setText('未开启')
-                widget.setStyleSheet('color: red')
+                widget.setStyleSheet('color: #ad3535')
 
         set_status(self.ui_components.fuck_door, text.get('debug.privacy', False))
         set_status(self.ui_components.gg_body, text.get('debug.gg', False))

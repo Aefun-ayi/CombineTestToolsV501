@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试工具箱 v4.0 · UI 原型</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f1f4f9; --navy:#202f4f; --ink:#263c60; --blue:#4d6a99;
+  --muted:#506480; --line:#cdd9eb; --mist:#e7eef9; --pink:#f7e8e8;
+  --mint:#dfefe7; --green:#24644f; --shadow:4px 5px 0 #263a5a22;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  font:14px/1.55 "Nunito","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:105px; }
+body { color:var(--ink); margin:0; background:radial-gradient(ellipse at 0 0,#e8eff9,transparent 48rem),var(--paper); }
+[hidden] { display:none !important; }
+h1,h2,h3,p { margin:0; }
+a { color:inherit; text-decoration:none; }
+button,input,select,textarea { color:inherit; font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid #668ec5; outline-offset:3px; }
+.wrap { width:min(1410px,calc(100% - 64px)); margin-inline:auto; }
+.top { position:sticky; top:12px; z-index:3; margin-top:18px; padding:10px 15px; display:flex; gap:16px; align-items:center; min-height:68px; background:white; border:1px solid var(--line); border-radius:21px; box-shadow:var(--shadow); }
+.brand,.status,.nav,.actions,.heading,.section-title { display:flex; align-items:center; gap:9px; }
+.brand { flex:none; }
+.brand strong { display:block; font-size:16px; color:var(--navy); line-height:1.2; }
+.version { font:700 10px var(--mono); background:var(--mist); padding:2px 6px; border-radius:8px; }
+.symbol { background:var(--blue); color:white; width:41px; height:41px; border:2px solid #fff; border-radius:12px; box-shadow:2px 3px 0 #263a5a29; display:grid; place-items:center; flex:none; }
+.icon { width:21px; height:21px; vertical-align:middle; }
+.brand .symbol,.caption .symbol { background:#e1eaf8; color:var(--blue); }
+.nav { margin-right:auto; gap:2px; }
+.nav a { padding:8px 11px; border-radius:99px; white-space:nowrap; font-size:13px; font-weight:750; }
+.nav a:hover,.rail a:hover { background:var(--mist); }
+.nav a[aria-current],.rail a[aria-current] { color:white; background:var(--navy); }
+.nav a[aria-current] { box-shadow:2px 3px 0 #cbd2df; }
+.status { margin-left:auto; flex:none; }
+.badge { display:inline-flex; align-items:center; gap:7px; width:fit-content; padding:4px 9px; border-radius:99px; font-size:11px; font-weight:750; background:var(--mist); color:#3a5680; white-space:nowrap; }
+.badge.green { color:var(--green); background:var(--mint); }
+.badge.rose { color:#824951; background:#f2dada; }
+.badge.outline { background:#f5f7fc; border:1px solid var(--line); }
+.dot { width:8px; height:8px; border-radius:50%; background:#289b69; box-shadow:0 0 0 3px #289b6926; }
+.mono,time { font-family:var(--mono); }
+.btn { display:inline-flex; justify-content:center; align-items:center; text-align:center; gap:7px; min-height:37px; padding:7px 12px; border:1px solid var(--line); border-radius:9px; background:white; color:var(--navy); font-weight:750; }
+.btn:hover { background:#edf3fc; border-color:#a6bad6; }
+.btn.primary { color:white; background:var(--navy); border-color:var(--navy); }
+.btn.primary:hover { background:#364f77; }
+.btn.secondary { color:white; background:var(--blue); border-color:var(--blue); }
+.btn.secondary:hover { background:#405e8a; }
+.btn.big { border:2px solid #c9d8ed; min-height:46px; padding-inline:15px; border-radius:14px; box-shadow:var(--shadow); }
+.btn.big.primary { border:3px solid white; box-shadow:4px 5px 0 #263a5a36; }
+.arrow { background:var(--mist); color:var(--navy); padding:2px 6px; border-radius:7px; font-size:17px; }
+.actions { flex-wrap:wrap; }
+.card { border:1px solid var(--line); border-radius:21px; background:#fff; box-shadow:5px 7px 0 #263a5a24; }
+.hero { margin-top:30px; display:grid; grid-template-columns:1.15fr 1fr 1fr; align-items:center; gap:clamp(16px,2.5vw,36px); }
+.intro { padding:8px 0 8px 4px; }
+.sticker { display:inline-block; border:2px solid white; border-radius:11px; padding:4px 10px; color:var(--navy); background:#f0d5d5; font-weight:800; font-size:11px; letter-spacing:.07em; box-shadow:3px 4px 0 #263a5a35; transform:rotate(-2deg); }
+.intro h1 { margin:17px 0 13px; color:#1c2e4d; font-size:clamp(36px,4.15vw,66px); font-weight:950; line-height:1.13; letter-spacing:-.075em; text-shadow:2px 2px white; }
+.intro h1 span { color:var(--blue); }
+.intro p { color:#415a7d; max-width:30em; line-height:1.8; font-weight:550; }
+.workflow { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0; }
+.workflow span { padding:5px 8px; border:1px solid var(--line); border-radius:8px; background:white; font-size:11px; font-weight:750; }
+.polaroid { margin:0 4px; padding:12px; transform:rotate(1.5deg); border-radius:23px; }
+.tape { position:relative; }
+.tape::before,.polaroid::after { content:""; position:absolute; z-index:1; width:77px; height:18px; pointer-events:none; top:-8px; right:15px; background:#f0cdcded; transform:rotate(4deg); border-radius:3px; box-shadow:1px 2px 5px #263a5a18; }
+.polaroid::before { left:8%; right:auto; transform:rotate(-6deg); }
+.polaroid::after,.archive::before { background:#d8e4f3ee; }
+.art { display:block; width:100%; height:auto; background:#e0eaf7; border-radius:15px; }
+.caption { display:flex; align-items:center; gap:8px; margin-top:8px; padding:7px 9px; border:1px solid #d6e1f1; border-radius:11px; background:#eaf0fa; }
+.caption .symbol { width:34px; height:34px; }
+.caption strong,.caption small { display:block; }
+.caption strong { font-size:13px; }
+.caption small { color:var(--muted); font-size:10px; }
+.caption .badge { margin-left:auto; }
+.archive { padding:clamp(15px,1.7vw,25px); }
+.archive::before { right:calc(50% - 38px); transform:rotate(-2deg); }
+.archive-top { display:flex; align-items:flex-start; justify-content:space-between; padding-bottom:12px; margin-bottom:11px; gap:4px; border-bottom:2px dashed #d4e0f0; }
+.archive h2 { color:var(--navy); font-size:20px; }
+.stamp { color:var(--blue); border:2px dashed #adbed9; border-radius:9px; padding:3px 6px; font:700 11px var(--mono); transform:rotate(5deg); white-space:nowrap; }
+.archive dl { margin:0; display:grid; gap:6px; }
+.archive dl div { display:flex; justify-content:space-between; gap:7px; padding:7px 9px; border-radius:9px; background:#f4f7fb; font-size:12px; }
+.archive dt { color:var(--muted); }
+.archive dd { margin:0; text-align:right; font-weight:800; }
+.shortcuts { margin-block:10px; padding:8px; border:1px solid var(--line); background:#eaf0f9; border-radius:11px; }
+.shortcuts p { margin:0 0 5px 2px; font-size:12px; font-weight:800; }
+.shortcuts div,.archive-actions { display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.shortcuts a { text-align:center; padding:6px 2px; border-radius:7px; background:white; font-size:11px; font-weight:750; }
+.shortcuts a:hover { background:#dce7f7; }
+.archive-actions { grid-template-columns:1fr 1fr; }
+.archive-actions .btn { min-height:33px; padding:4px 5px; font-size:12px; }
+.thread { display:block; width:100%; height:24px; margin-top:24px; }
+.gallery { margin-top:7px; padding-top:15px; border-top:2px dashed var(--line); }
+.gallery-head { display:flex; align-items:end; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:19px; }
+.section-title h2 { font-size:clamp(28px,3vw,39px); line-height:1.25; color:var(--navy); font-weight:950; letter-spacing:-.075em; }
+.section-title .badge { background:var(--blue); color:white; border:2px solid white; box-shadow:2px 3px 0 #263a5a29; transform:rotate(2deg); }
+.filters { display:flex; gap:6px; flex-wrap:wrap; }
+.filter { padding:6px 10px; border:1px solid var(--line); border-radius:99px; background:white; box-shadow:2px 3px 0 #263a5a17; font-size:12px; font-weight:750; }
+.filter:hover { background:var(--mist); }
+.filter[aria-pressed="true"] { background:var(--navy); color:white; }
+.filter span { margin-left:3px; font:700 11px var(--mono); }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:17px; }
+.module { display:flex; flex-direction:column; min-height:217px; padding:16px; transition:transform .16s; }
+.module:hover { transform:translateY(-3px); }
+.module.blue,.module.pink { outline:2px solid white; outline-offset:-4px; }
+.module.blue { background:#e8eff9; }
+.module.pink { background:#f8ecec; }
+.module.tape:nth-child(3)::before { background:#d6e4f4; transform:rotate(-4deg); }
+.module-top,.module-bottom { display:flex; justify-content:space-between; align-items:center; gap:5px; }
+.module h3 { margin:10px 0 3px; color:var(--navy); font-size:19px; letter-spacing:-.04em; }
+.module p { font-size:12px; color:#425b7d; line-height:1.65; }
+.tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; padding-top:12px; }
+.tags span { padding:2px 7px; border-radius:99px; border:1px solid #d1def0; background:#ffffffde; font-size:10px; font-weight:750; }
+.module-bottom { margin-top:10px; padding-top:9px; border-top:1px dashed #cbd8eb; color:var(--muted); font-size:11px; font-weight:750; }
+.module-bottom b { background:var(--navy); color:white; padding:4px 8px; border-radius:99px; white-space:nowrap; font-size:11px; box-shadow:1px 2px 0 #263a5a25; }
+.footer { margin-top:27px; padding:13px 0 20px; border-top:1px dashed var(--line); color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:7px; font-size:12px; }
+.footer a:hover { text-decoration:underline; }
+.workbench { margin-top:25px; display:grid; grid-template-columns:205px minmax(0,1fr); align-items:start; gap:19px; }
+.rail { display:grid; gap:4px; padding:9px; border-radius:15px; }
+.rail a { display:flex; align-items:center; gap:8px; padding:9px; border-radius:9px; font-weight:750; font-size:13px; }
+.rail a:first-child { border-bottom:1px dashed var(--line); margin-bottom:4px; }
+.page-heading { justify-content:space-between; padding:17px 19px; background:linear-gradient(110deg,#fff 46%,#e3ecf9); }
+.page-heading h1 { font-size:clamp(23px,3vw,32px); color:var(--navy); line-height:1.2; letter-spacing:-.045em; }
+.page-heading p,.hint { font-size:12px; color:var(--muted); margin-top:4px; }
+.tabs { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0 12px; }
+.tabs a { background:white; padding:7px 11px; border:1px solid var(--line); border-radius:9px; font-weight:750; font-size:13px; }
+.tabs a:hover { background:var(--mist); }
+.tabs a[aria-current] { color:white; background:var(--blue); border-color:var(--blue); box-shadow:2px 3px 0 #263a5a26; }
+.panels { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.panel { min-width:0; padding:15px; border-radius:15px; box-shadow:3px 4px 0 #263a5a18; }
+.panel.wide { grid-column:1 / -1; }
+.panel h2 { font-size:16px; color:var(--navy); }
+.panel-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.panel .hint { margin:0 0 10px; }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.field { display:grid; align-content:start; gap:4px; color:#38516f; font-size:12px; font-weight:750; }
+.field.full { grid-column:1 / -1; }
+input,select,textarea { width:100%; min-width:0; padding:8px 9px; background:#f8faff; border:1px solid #c6d5e9; border-radius:8px; font-size:13px; }
+textarea { min-height:100px; resize:vertical; font-family:var(--mono),sans-serif; }
+form .actions { margin-top:12px; }
+.result { min-height:148px; max-height:340px; overflow:auto; margin:8px 0 0; background:#f2f6fc; color:#304e76; border:1px solid #d7e3f3; border-radius:9px; padding:10px; white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.65 var(--mono),sans-serif; }
+.result mark { background:#f9dda5; color:#3f3019; }
+.btn.sm { min-height:29px; padding:4px 8px; font-size:12px; }
+.table-wrap { overflow:auto; border:1px solid #d7e1ef; border-radius:9px; }
+table { width:100%; border-collapse:collapse; font-size:12px; text-align:left; }
+th,td { padding:8px 9px; border-bottom:1px solid #e6edf6; }
+th { background:#eaf1fb; color:#395477; white-space:nowrap; }
+tr:last-child td { border-bottom:0; }
+td .actions { gap:4px; }
+#toast { position:fixed; bottom:18px; right:18px; z-index:4; max-width:calc(100% - 36px); background:var(--navy); color:white; padding:9px 13px; border-radius:10px; box-shadow:3px 4px 0 #91a4c3; }
+@media (max-width:1100px) {
+  .wrap { width:calc(100% - 40px); }
+  .top { gap:10px; }.nav a { padding-inline:8px; }.clock { display:none; }
+  .hero { gap:17px; }.intro p { font-size:13px; }.grid { gap:13px; }
+}
+@media (max-width:900px) {
+  .top { flex-wrap:wrap; }.nav { order:3; width:100%; overflow:auto; padding-bottom:4px; }
+  .hero { grid-template-columns:1fr .82fr; }.archive { grid-column:1 / -1; }.archive dl { grid-template-columns:1fr 1fr; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .workbench { grid-template-columns:155px minmax(0,1fr); gap:12px; }.panels { grid-template-columns:1fr; }
+}
+@media (max-width:590px) {
+  html { scroll-padding-top:12px; }.wrap { width:calc(100% - 26px); }
+  .top { position:relative; top:0; margin-top:12px; padding:8px; border-radius:15px; }.nav a { font-size:12px; }
+  .hero { grid-template-columns:1fr; margin-top:16px; gap:20px; }.intro { padding-inline:2px; }.intro h1 { font-size:clamp(36px,10vw,54px); }
+  .polaroid { width:min(92%,345px); justify-self:center; }.archive dl { grid-template-columns:1fr; }
+  .grid { gap:11px; }.module { min-height:205px; border-radius:15px; padding:10px; }.module.tape::before { width:42px; height:13px; }
+  .module h3 { font-size:15px; }.module p { font-size:11px; }.module .badge { font-size:9px; padding:3px 5px; }.module .symbol { width:32px; height:32px; }.module-bottom span { display:none; }
+  .workbench { display:block; margin-top:16px; }.rail { display:flex; overflow:auto; margin-bottom:12px; }.rail a { flex:none; }.rail a:first-child { margin:0; border:0; }
+  .page-heading,.panel { padding:11px; }.page-heading>.badge { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#home" aria-label="测试工具箱首页"><span class="symbol" data-icon="cat"></span><span><strong>测试工具箱</strong><span class="version">v4.0</span></span></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#home">画廊首页</a><a href="#android">安卓设备</a><a href="#online">在线查询</a><a href="#test">测试配置</a><a href="#jenkins">Jenkins</a><a href="#gallery">全部功能</a>
+  </nav>
+  <div class="status"><a href="#android" class="badge green"><span class="dot"></span>1 台演示设备</a><span class="badge outline clock"><time id="clock"></time></span><span class="badge outline">UI 原型</span></div>
+</header>
+<main class="wrap">
+  <div id="home">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="intro">
+        <span class="sticker">ANDROID QA ✦ 测试工作台</span>
+        <h1 id="home-title">把安卓测试<br>收进<span>一个工具箱</span></h1>
+        <p>从装包、投屏到录屏取证，从查询广告到核对正式配置。常用测试工具，都在同一个工作台。</p>
+        <div class="workflow" aria-label="常用测试流程"><span>连接设备</span><span>安装验证</span><span>留存日志</span></div>
+        <div class="actions"><a href="#android" class="btn big primary">打开设备工作台 <span class="arrow" aria-hidden="true">→</span></a><a href="#gallery" class="btn big">浏览功能</a></div>
+      </div>
+      <figure class="polaroid card tape">
+        <canvas class="art" id="mascot" width="800" height="690" role="img" aria-label="戴着蓝色领巾、抱着测试清单的动漫三花猫小花"></canvas>
+        <figcaption class="caption"><span class="symbol" data-icon="cat"></span><div><strong>测试搭档 · 小花</strong><small>安卓设备测试</small></div><span class="badge green">待命中</span></figcaption>
+      </figure>
+      <section class="archive card tape" aria-labelledby="archive-title">
+        <div class="archive-top"><div><h2 id="archive-title">设备状态卡</h2></div><span class="stamp">API 35</span></div>
+        <dl><div><dt>设备连接</dt><dd>1 台 · USB</dd></div><div><dt>目标设备</dt><dd>Pixel 8 <span class="mono">· DEMO-01</span></dd></div><div><dt>系统版本</dt><dd>Android 15</dd></div><div><dt>调试状态</dt><dd>ADB 已授权</dd></div></dl>
+        <div class="shortcuts"><p>常用入口</p><div><a href="#android/install">APK 安装</a><a href="#android/capture">录屏与日志</a><a href="#online/ads">查广告配置</a></div></div>
+        <div class="archive-actions"><a class="btn secondary" href="#android">查看设备 ↗</a><a class="btn" href="#settings">保存位置</a></div>
+      </section>
+    </section>
+    <svg class="thread" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q100 -4 200 9T400 9T600 9T800 9T1000 9T1200 9" fill="none" stroke="#ccd9ec" stroke-width="1.4"/><path d="M0 14Q100 0 200 14T400 14T600 14T800 14T1000 14T1200 14" fill="none" stroke="#e8cfd2" stroke-width="1.2"/></svg>
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head"><div><div class="section-title"><h2 id="gallery-title">功能画廊</h2><span class="badge">8 个模块</span></div></div><div class="filters" id="filters" role="group" aria-label="筛选模块"></div></div>
+      <div class="grid" id="gallery-grid"></div>
+    </section>
+  </div>
+  <div class="workbench" id="workbench" hidden><nav class="rail card" id="rail" aria-label="模块导航"></nav><section id="workspace" aria-label="模块工作区"></section></div>
+  <footer class="footer"><span>测试工具箱 v4.0 · 交互原型，业务操作使用演示数据</span><a href="#home">返回首页 ↑</a></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const iconPaths = {
+  cat:'<path d="M4.5 10 4 4l5 3a13 13 0 0 1 6 0l5-3-.5 6c1.1 1.3 1.5 2.7 1.5 4 0 4-3.8 6-9 6s-9-2-9-6c0-1.3.4-2.7 1.5-4Z"/><path d="M8 12.5h.01m8 0h.01M10 16q1.2 1.2 2 0 .8 1.2 2 0"/>',
+  phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10 17.5h4m-4-12h4"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+  sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v6m8 0v6m-5 0v6" stroke-width="3"/>',
+  box:'<path d="m3 6 9-4 9 4v12l-9 4-9-4zm0 0 9 4 9-4m-9 4v12M7 4l9 4v4"/>',
+  shield:'<path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m8.5 12 2 2 4.5-4.5"/>',
+  key:'<circle cx="8.5" cy="8.5" r="4.5"/><path d="m11.5 12 8.5 8m-2-2 2-2m-5 0 2-2"/>',
+  wrench:'<path d="M14.5 6.5 18 3a5 5 0 0 0-6.6 6.6L4 17a2.1 2.1 0 0 0 3 3l7.4-7.4A5 5 0 0 0 21 6l-3.5 3.5Z"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-1 3-3 1-3 3v4l3 3 3 1 1 3h4l1-3 3-1 3-3v-4l-3-3-3-1-1-3z"/>',
+  back:'<path d="M20 12H5m5-5-5 5 5 5"/>'
+};
+function icon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
+
+const modules = [
+  {id:'android',name:'安卓设备控制',icon:'phone',category:'device',tint:'tape',badge:'ADB · scrcpy',tone:'green',description:'连接真机，在一处完成装包、应用管理、投屏和取证。',tags:['APK 安装','设备投屏','录屏与日志'],action:'打开工作台',tabs:[['install','装包与应用'],['control','设备操作'],['capture','录屏与日志']]},
+  {id:'online',name:'在线配置查询',icon:'search',category:'config',tint:'blue',badge:'项目配置',description:'查询广告位、广告源及线上参数，按归因和地区验证配置。',tags:['广告配置','多投放平台','V4 查询'],action:'查询配置',tabs:[['ads','广告配置'],['params','在线参数'],['platform','多平台查询'],['platform-v4','多平台 V4'],['global','多平台全局']]},
+  {id:'test',name:'新增测试配置',icon:'sliders',category:'config',tint:'tape',badge:'临时配置',tone:'rose',description:'管理 V2 锁屏、D 模式和自定义参数，支持定时清理。',tags:['V2 锁屏','自定义参数','DDK'],action:'配置测试',tabs:[['lock','V2 锁屏'],['d-mode','D 模式'],['custom','自定义参数'],['ddk','创建 DDK']]},
+  {id:'jenkins',name:'Jenkins 相关',icon:'box',category:'build',tint:'pink',badge:'构建产物',description:'转换 AAB、处理加固混淆、发起重打并核对 AAR 版本。',tags:['AAB 转 APK','一键重打','AAR 版本'],action:'处理构建',tabs:[['convert','AAB 转 APK'],['protect','加固混淆'],['rebuild','一键重打'],['aar','提取模块版本']]},
+  {id:'formal',name:'正式配置验收',icon:'shield',category:'config',tint:'blue',badge:'正式配置',description:'按项目 ID 获取正式参数，搜索关键字段并逐项核对。',tags:['项目查询','关键词高亮'],action:'查看正式配置',tabs:[['review','获取正式配置']]},
+  {id:'encode',name:'加密解密配置',icon:'key',category:'utility',tint:'tape',badge:'配置解析',description:'生成 Firebase 配置，转换配置映射，处理 MUSH 与 AES。',tags:['Firebase','字段映射','MUSH','AES'],action:'解析配置',tabs:[['firebase','Firebase 配置'],['mapping','明文与映射'],['mush','MUSH 解析'],['aes','AES 加解密']]},
+  {id:'other',name:'其他工具',icon:'wrench',category:'utility',tint:'pink',badge:'本地工具',tone:'rose',description:'创建测试目录、比对文本，或对通知 JSON 进行编码。',tags:['目录创建','文本比对','Base64'],action:'打开工具',tabs:[['folder','创建目录'],['diff','文本比对'],['notify','通知配置编码']]},
+  {id:'settings',name:'设置',icon:'settings',category:'utility',tint:'',badge:'个人偏好',description:'设置录屏、日志和 APK 的保存位置，调整测试配置时长。',tags:['文件路径','定时清理'],action:'修改设置',tabs:[['paths','路径设置'],['preferences','测试选项']]}
+];
+const categories = [['all','全部'],['device','真机调试'],['config','配置与验收'],['build','构建与产物'],['utility','实用工具']];
+const workspace = $('workspace');
+let activeCategory = 'all';
+let resultText = '';
+let toastTimer;
+let recordingStarted = null;
+const settings = {};
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+}
+function drawGallery() {
+  $('filters').innerHTML = categories.map(([id,label]) => {
+    const count = modules.filter(module => id === 'all' || module.category === id).length;
+    return `<button type="button" class="filter" data-filter="${id}" aria-pressed="${id === activeCategory}">${label} <span>${count}</span></button>`;
+  }).join('');
+  $('gallery-grid').innerHTML = modules.filter(module => activeCategory === 'all' || module.category === activeCategory).map(module => `
+    <a class="module card ${module.tint}" href="#${module.id}">
+      <div class="module-top"><span class="symbol">${icon(module.icon)}</span><span class="badge ${module.tone || ''}">${module.badge}</span></div>
+      <h3>${module.name}</h3><p>${module.description}</p><div class="tags">${module.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+      <div class="module-bottom"><span>${categories.find(([id]) => id === module.category)[1]}</span><b>${module.action} ↗</b></div>
+    </a>`).join('');
+}
+$('filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-filter]');
+  if (!button) return;
+  activeCategory = button.dataset.filter;
+  drawGallery();
+  $('filters').querySelector(`[data-filter="${activeCategory}"]`).focus();
+});
+
+function route() {
+  const [id, tab] = (location.hash.slice(1) || 'home').split('/');
+  const module = modules.find(item => item.id === id);
+  $('home').hidden = Boolean(module);
+  $('workbench').hidden = !module;
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const activeLink = navLinks.find(link => link.hash === `#${id}`) || navLinks[module ? navLinks.length - 1 : 0];
+  navLinks.forEach(link => {
+    if (link === activeLink) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (!module) {
+    if (id === 'gallery') requestAnimationFrame(() => $('gallery').scrollIntoView());
+    else window.scrollTo(0, 0);
+    return;
+  }
+  const currentTab = module.tabs.find(([key]) => key === tab) || module.tabs[0];
+  $('rail').innerHTML = `<a href="#gallery">${icon('back')} 返回功能画廊</a>` + modules.map(item =>
+    `<a href="#${item.id}" ${module === item ? 'aria-current="page"' : ''}>${icon(item.icon)} ${item.name}</a>`).join('');
+  workspace.innerHTML = `
+    <header class="heading page-heading card"><div class="heading"><span class="symbol">${icon(module.icon)}</span><div><h1>${module.name}</h1><p>${module.description}</p></div></div><span class="badge outline">演示数据</span></header>
+    <nav class="tabs" aria-label="子功能">${module.tabs.map(([key,label]) => `<a href="#${module.id}/${key}" ${key === currentTab[0] ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <div class="panels">${module.id === 'android' ? devicePage(currentTab[0]) : toolPage(module.id,currentTab)}</div>`;
+  showResult('');
+  window.scrollTo(0, 0);
+}
+
+function field(name, label, initial = '', options = {}) {
+  const value = escapeHTML(initial);
+  const required = options.required ? 'required' : '';
+  let input = `<input name="${name}" value="${value}" ${required}>`;
+  if (options.choices) {
+    input = `<select name="${name}">${options.choices.map(choice => `<option ${initial === choice ? 'selected' : ''}>${escapeHTML(choice)}</option>`).join('')}</select>`;
+  }
+  if (options.multiline) input = `<textarea name="${name}" spellcheck="false" ${required}>${value}</textarea>`;
+  return `<label class="field ${options.full || options.multiline ? 'full' : ''}"><span>${label}</span>${input}</label>`;
+}
+const choice = (name,label,...choices) => field(name,label,choices[0],{ choices });
+const project = () => field('project','项目 ID','DEMO-1001',{ required:true });
+const channel = () => choice('channel','渠道','demo','Google Play','本地测试');
+const code = (name,label,value) => field(name,label,value,{ multiline:true,required:true });
+const example = '{\n  "enabled": true,\n  "interval_sec": 30\n}';
+
+function inputPanel(title, fields, actions, hint = '', meta = '') {
+  return `<section class="card panel"><div class="panel-top"><h2>${title}</h2>${meta}</div>${hint ? `<p class="hint">${hint}</p>` : ''}
+    <form><div class="fields">${fields}</div><div class="actions">${actions.map(([action,label],index) => `<button type="submit" class="btn ${index === 0 ? 'primary' : ''}" value="${action}">${label}</button>`).join('')}</div></form></section>`;
+}
+function outputPanel(title) {
+  return `<section class="card panel"><div class="panel-top"><h2>${title}</h2><div><button type="button" class="btn sm" data-command="copy">复制</button> <button type="button" class="btn sm" data-command="clear">清空</button></div></div>
+    <label class="field"><span>搜索结果</span><input id="result-search" placeholder="输入关键词高亮匹配"></label><pre id="result" class="result" aria-live="polite"></pre></section>`;
+}
+const demoApps = [
+  ['测试工具箱示例','com.example.toolbox.demo','4.0.0'],
+  ['广告验证示例','com.example.adpreview','2.3.1'],
+  ['配置验收示例','com.example.configcheck','1.8.0']
+];
+function appRows(items) {
+  return items.map(([name,pkg,version]) => `<tr><td><strong>${name}</strong></td><td class="mono">${pkg}</td><td>${version}</td><td><div class="actions">${['启动','停止','查进程','清数据','导出','卸载'].map(label => `<button type="button" class="btn sm" data-app="${pkg}" data-app-action="${label}">${label}</button>`).join('')}</div></td></tr>`).join('') || '<tr><td colspan="4">没有匹配的应用</td></tr>';
+}
+function devicePage(tab) {
+  const device = choice('device','目标设备','Pixel 8 · DEMO-01');
+  const meta = '<span class="badge green"><span class="dot"></span>USB 已授权</span>';
+  if (tab === 'capture') return inputPanel('录屏与日志',device,[['record',recordingStarted ? '结束录制' : '开始录制'],['logcat','保存缓存区日志']],'',meta) + outputPanel('取证记录');
+  if (tab === 'control') return inputPanel('设备控制',device,['设备投屏','返回键','Home 键','电源键','重启设备','打开 Wi-Fi','关闭 Wi-Fi','模拟断电','刷新金手指状态'].map(label => ['device',label]),'',meta) + outputPanel('设备反馈');
+  const fields = device + choice('source','安装来源','不模拟来源','Google Play（示例）') + field('apk','APK 路径','D:\\QA\\demo\\toolbox.apk',{full:true});
+  return inputPanel('连接设备与安装 APK',fields,[['install','安装 APK'],['install','Debug 安装'],['device','刷新设备']],'',meta) + outputPanel('操作记录') + `
+    <section class="card panel wide"><div class="panel-top"><h2>已安装应用 <span class="badge" id="app-count">3 个应用</span></h2><label><input id="app-search" aria-label="搜索已安装应用" placeholder="搜索应用名称或包名"></label></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">应用名称</th><th scope="col">包名</th><th scope="col">版本</th><th scope="col">操作</th></tr></thead><tbody id="apps">${appRows(demoApps)}</tbody></table></div></section>`;
+}
+function buildForm(label, action, extra = '') {
+  const fields = choice('job','Jenkins 工程','demo-android-release','demo-config-qa') + field('build','母包 / 构建编号','124',{required:true}) + extra;
+  return [fields,[[action,label]]];
+}
+function platformForm(v4) {
+  const fields = project() + choice('region','模拟地区','CN','US','JP') + choice('attribution','模拟归因渠道','organic','campaign-demo') + field('installed','安装时间戳',Date.now());
+  return [fields,[[v4 ? 'platform-v4' : 'platform','查询平台广告'],['new-user','模拟新用户'],['global-user','模拟全局用户']]];
+}
+function configForm(label, extra) {
+  return [project() + field('minutes','清理时长（分钟）',settings.minutes ?? '30') + extra,[['add',label],['delete','删除配置']]];
+}
+const toolForms = {
+  'online/ads': () => [project()+channel(),[['ads','查询广告配置']]],
+  'online/params': () => [project()+channel(),[['params','查询在线参数']]],
+  'online/platform': () => platformForm(false),
+  'online/platform-v4': () => platformForm(true),
+  'online/global': () => [project(),[['global','查询全局配置']]],
+  'test/lock': () => configForm('添加锁屏配置',channel()+choice('enabled','锁屏配置','开启','关闭')),
+  'test/d-mode': () => configForm('添加 D 模式配置',channel()+choice('enabled','D 模式','开启','关闭')),
+  'test/custom': () => configForm('添加自定义参数',code('payload','自定义参数 JSON',example)),
+  'test/ddk': () => [project()+choice('version','DDK 版本','3.0','2.0','1.2.350'),[['ddk','创建 DDK']]],
+  'jenkins/convert': () => buildForm('AAB 转 APK','build',choice('environment','构建来源','新中台','老中台')),
+  'jenkins/protect': () => buildForm('加固 APK','build'),
+  'jenkins/rebuild': () => buildForm('提交重打','build',choice('kind','构建类型','测试包','正式包')),
+  'jenkins/aar': () => buildForm('提取模块版本','aar'),
+  'formal/review': () => [project(),[['formal','获取配置']],'获取配置后，可以在结果中搜索关键字段。'],
+  'encode/firebase': () => [project()+channel(),[['params','拉取配置'],['codec','转换映射与加密 AES']]],
+  'encode/mapping': () => [project()+choice('map','映射规则','V1','V2')+code('payload','输入 JSON',example),[['map','明文转映射后'],['map','映射后转明文']]],
+  'encode/mush': () => [code('payload','MUSH Base64 或明文',example),[['codec','解密 MUSH'],['codec','加密 MUSH'],['format','格式化 JSON']]],
+  'encode/aes': () => [project()+channel()+code('payload','密文或明文',example),[['codec','AES 加密'],['codec','AES 解密'],['format','格式化 JSON']]],
+  'other/folder': () => [choice('region','目录类型','国内','海外')+code('payload','项目信息','DEMO-1001\n测试示例\nAndroid 配置验收\nbuild-124\n负责人：QA\n渠道：demo\n版本：4.0.0\n设备：Pixel 8\n系统：Android 15\n阶段：验收\n状态：待测'),[['folder','预览创建结果']]],
+  'other/diff': () => [code('left','A 文本',example)+code('right','B 文本',example.replace('30','45')),[['diff','对比文本']]],
+  'other/notify': () => [choice('key','通知字段','ol_notify_b64_config','ol_notify_video_cfg','ol_notify_web_cfg')+code('payload','通知配置 JSON',example),[['notify','压缩并编码']]],
+  'settings/paths': () => [Object.entries({apk:'APK 储存',recording:'录屏',logcat:'logcat'}).map(([name,label]) => field(name,`${label}目录`,settings[name] ?? `D:\\QA\\${name}`,{full:true,required:true})).join(''),[['settings','保存设置']]],
+  'settings/preferences': () => [field('minutes','测试配置清理时长（分钟）',settings.minutes ?? '30',{required:true}),[['settings','保存设置']],'填写 -1 时关闭定时删除。']
+};
+function toolPage(id,[tab,title]) {
+  const [fields,actions,hint] = toolForms[`${id}/${tab}`]();
+  const meta = ['test','formal'].includes(id) ? '<span class="badge green">演示账号</span>' : '';
+  return inputPanel(title,fields,actions,hint,meta) + outputPanel(id === 'jenkins' ? '构建输出' : '结果预览');
+}
+
+function showResult(text) {
+  resultText = text;
+  renderResult();
+}
+function renderResult() {
+  const output = $('result');
+  if (!output) return;
+  const search = $('result-search').value.trim();
+  const text = resultText || '等待操作，结果将在这里显示。';
+  if (!search || !resultText) {
+    output.textContent = text;
+    return;
+  }
+  const literal = search.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const pieces = [];
+  let end = 0;
+  for (const match of text.matchAll(new RegExp(literal,'giu'))) {
+    pieces.push(document.createTextNode(text.slice(end,match.index)));
+    const marker = document.createElement('mark');
+    marker.textContent = match[0];
+    pieces.push(marker);
+    end = match.index + match[0].length;
+  }
+  pieces.push(document.createTextNode(text.slice(end)));
+  output.replaceChildren(...pieces);
+}
+function feedback(text) {
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; },2600);
+}
+workspace.addEventListener('input', event => {
+  if (event.target.id === 'result-search') renderResult();
+  if (event.target.id === 'app-search') {
+    const search = event.target.value.trim().toLowerCase();
+    const apps = demoApps.filter(row => row.slice(0,2).some(value => value.toLowerCase().includes(search)));
+    $('apps').innerHTML = appRows(apps);
+    $('app-count').textContent = `${apps.length} 个应用`;
+  }
+});
+workspace.addEventListener('click', async event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.app) {
+    const action = button.dataset.appAction;
+    const detail = action === '查进程' ? '\nPID: 2481 · foreground' : '';
+    showResult(`[演示] ${action}\n包名: ${button.dataset.app}${detail}`);
+    return;
+  }
+  if (button.dataset.command === 'clear') {
+    $('result-search').value = '';
+    showResult('');
+  }
+  if (button.dataset.command === 'copy') {
+    if (!resultText) { feedback('暂无结果可复制'); return; }
+    try {
+      await navigator.clipboard.writeText(resultText);
+      feedback('已复制结果');
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents($('result'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      feedback('已选中结果，可按 Ctrl+C 复制');
+    }
+  }
+});
+
+function simulate(action, label, data) {
+  const json = value => JSON.stringify(value,null,2);
+  const preview = value => `[演示] ${label}\n${typeof value === 'string' ? value : json(value)}`;
+  const ads = { opening:'demo-splash-01', interstitial:'demo-int-02', rewarded:'demo-reward-03' };
+  switch (action) {
+    case 'install': return preview(`${data.apk}\n目标设备: ${data.device}\n来源: ${data.source}\n演示安装完成`);
+    case 'device': return preview(`Pixel 8 · DEMO-01\nAndroid 15 · USB 已授权`);
+    case 'logcat': return preview(`示例文件: ${settings.logcat ?? 'D:\\QA\\logcat'}\\demo-session.txt\nI/Toolbox: Device connected\nI/ActivityManager: Displayed com.example.toolbox.demo`);
+    case 'ads': return preview({...data, group:'all', placements:ads});
+    case 'platform':
+    case 'platform-v4': return preview({...data, version:action === 'platform-v4' ? 'V4' : '默认', platforms:[{ name:'Demo Mediation', placements:ads }]});
+    case 'global': return preview({...data, defaults:{ enabled:true, placements:ads }});
+    case 'params':
+    case 'formal': return preview({...data, enabled:true, interval_sec:30, rollout_percent:100});
+    case 'add': return preview({...data, ...(data.payload ? {payload:JSON.parse(data.payload)} : {}), status:'已模拟提交'});
+    case 'delete': return preview({project:data.project,status:'已模拟删除'});
+    case 'ddk': return preview({...data, package:'com.example.toolbox.demo', alias:'demo-signing', status:'演示记录'});
+    case 'build': return preview(`${data.job} #${data.build}\n已生成构建操作预览`);
+    case 'aar': return preview(`${data.job} #${data.build}\ncore-sdk.aar    4.0.0\nad-sdk.aar      2.3.1\nconfig-sdk.aar  1.8.0`);
+    case 'codec': return preview('示例输出: DEMO_ENCODED_CONFIG\n真实转换需要项目环境。');
+    case 'map': return preview({rule:data.map, input:JSON.parse(data.payload), example:{cfg_enabled:true,cfg_interval:30}});
+    case 'format': return json(JSON.parse(data.payload));
+    case 'notify': {
+      const compact = JSON.stringify(JSON.parse(data.payload));
+      const bytes = new TextEncoder().encode(compact);
+      let binary = '';
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return `${data.key}:${btoa(binary)}`;
+    }
+    case 'diff': {
+      const left = data.left.split('\n');
+      const right = data.right.split('\n');
+      const lines = [];
+      for (let index = 0; index < Math.max(left.length,right.length); index++) {
+        if (left[index] !== right[index]) lines.push(`第 ${index + 1} 行\n- ${left[index] ?? ''}\n+ ${right[index] ?? ''}`);
+      }
+      return lines.length ? lines.join('\n\n') : '两份文本一致。';
+    }
+    case 'folder': {
+      const lines = data.payload.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (lines.length < (data.region === '海外' ? 3 : 4)) return '项目信息行数不足。';
+      const name = data.region === '海外' ? `overseas\\${lines[0]}_${lines[2]}` : `${lines[2]}\\${lines[3]}.txt`;
+      return preview(`${settings.apk ?? 'D:\\QA\\apk'}\\${name}`);
+    }
+    case 'settings': {
+      if ('minutes' in data && !/^(?:-1|[1-9]\d*)$/.test(data.minutes)) return '请输入正整数分钟数，或输入 -1 关闭定时删除。';
+      Object.assign(settings,data);
+      feedback('已保存当前演示设置');
+      return preview(data);
+    }
+  }
+  return preview(data);
+}
+workspace.addEventListener('submit', event => {
+  event.preventDefault();
+  const button = event.submitter;
+  if (!button) return;
+  const action = button.value;
+  const form = event.target;
+  if (action === 'record') {
+    if (recordingStarted) {
+      const elapsed = ((Date.now() - recordingStarted) / 1000).toFixed(1);
+      recordingStarted = null;
+      button.textContent = '开始录制';
+      showResult(`[演示] 已结束录制 · ${elapsed} 秒\n示例文件: ${settings.recording ?? 'D:\\QA\\recording'}\\demo-session.mp4`);
+    } else {
+      recordingStarted = Date.now();
+      button.textContent = '结束录制';
+      showResult('[演示] 录屏已开始，点击「结束录制」查看反馈。');
+    }
+    return;
+  }
+  if (action === 'new-user' || action === 'global-user') {
+    form.elements.installed.value = Date.now() - (action === 'global-user' ? 25 * 3600 * 1000 : 0);
+    feedback('安装时间戳已更新');
+    return;
+  }
+  const data = Object.fromEntries(new FormData(form));
+  if (action === 'install' && !data.apk.trim()) { showResult('请输入 APK 路径。'); return; }
+  try { showResult(simulate(action,button.textContent.trim(),data)); }
+  catch (error) {
+    if (error instanceof SyntaxError) showResult('输入的 JSON 格式有误，请检查后重试。');
+    else throw error;
+  }
+});
+
+// Draw the polaroid illustration locally so the prototype works offline.
+function drawMascot() {
+  const context = $('mascot').getContext('2d');
+  context.scale(2,2);
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  const gradient = (top,bottom,height = 345) => {
+    const paint = context.createLinearGradient(0,0,0,height);
+    paint.addColorStop(0,top);
+    paint.addColorStop(1,bottom);
+    return paint;
+  };
+  function paint(path,fill,stroke,width = 2) {
+    if (fill) { context.fillStyle = fill; context.fill(path); }
+    if (stroke) { context.strokeStyle = stroke; context.lineWidth = width; context.stroke(path); }
+  }
+  function shape(path,fill,stroke,width) { paint(new Path2D(path),fill,stroke,width); }
+  function ellipse(x,y,rx,ry,fill,stroke,width) {
+    const path = new Path2D();
+    path.ellipse(x,y,rx,ry,0,0,2*Math.PI);
+    paint(path,fill,stroke,width);
+  }
+  function rounded(x,y,width,height,radius,fill,stroke,lineWidth) {
+    const path = new Path2D();
+    path.roundRect(x,y,width,height,radius);
+    paint(path,fill,stroke,lineWidth);
+  }
+  function sparkle(x,y,size,color) {
+    shape(`M${x} ${y-size}q1 ${size-1} ${size} ${size}q-${size-1} 1 -${size} ${size}q-1 -${size-1} -${size} -${size}q${size-1} -1 ${size} -${size}Z`,color);
+  }
+  function text(value,x,y,color,size = 11) {
+    context.font = `700 ${size}px Consolas, monospace`;
+    context.fillStyle = color;
+    context.fillText(value,x,y);
+  }
+
+  rounded(0,0,400,345,0,gradient('#d7e5f7','#edf3fc'));
+  for (let x = 12; x < 400; x += 12) {
+    for (let y = 12; y < 345; y += 12) ellipse(x,y,.75,.75,'#728fb42b');
+  }
+  ellipse(205,164,115,115,'#f5f8fdb7','#f8faff',2);
+  ellipse(205,164,129,129,null,'#f6f9ff',1.5);
+  ellipse(201,306,109,13,'#7991b836');
+  shape('M22 54v-26h27m329 26v-26h-27m27 264v26h-27m-329-26v26h27',null,'#f8faff',2);
+  sparkle(85,90,12,'#fdfbff'); sparkle(318,81,12,'#fff'); sparkle(68,175,7,'#88a3cb');
+  sparkle(327,168,10,'#e4aeb6'); sparkle(116,241,8,'#e5acb5'); sparkle(344,130,5,'#f9fcff');
+  ellipse(69,133,3,3,'#f9fcff'); ellipse(93,207,3,3,'#a5bbdc'); ellipse(310,114,3,3,'#8ba8d3');
+
+  context.save();
+  context.translate(289,212);
+  context.rotate(.12);
+  rounded(0,0,89,45,12,'#8aa2c435');
+  rounded(-3,-4,89,45,12,'#f7e7ea','#fff',2);
+  ellipse(13,18,7,7,'#dbabb5');
+  shape('m10 18 2 2 4-5',null,'#fff',1.4);
+  text('QA CHECK',27,16,'#654761',10);
+  shape('M27 24h41m-41 5h28',null,'#c098ab',1.5);
+  context.restore();
+
+  context.save();
+  context.translate(23,218);
+  context.rotate(-.16);
+  rounded(0,0,73,36,9,'#859abd39');
+  rounded(-2,-3,73,36,9,'#f8fbff','#fff',2);
+  text('>_ ADB',8,20,'#4b6b99',12);
+  context.restore();
+
+  context.save();
+  context.translate(198,183);
+  context.rotate(-.045);
+  const cream = '#fff8ec';
+  const orange = '#e8a36e';
+  const charcoal = '#53586f';
+  const furLine = '#3a3e57';
+
+  // The orange and charcoal patches follow the same silhouette as the tail.
+  const tail = 'M53 94 C90 105 129 88 139 54 C145 34 139 14 128 12 C117 9 110 19 113 31 C119 64 89 76 62 74 Z';
+  shape(tail,orange);
+  context.save();
+  context.clip(new Path2D(tail));
+  shape('M108 4 H151 V65 Q136 65 128 56 Q116 56 108 49 Z',charcoal);
+  shape('M52 73 Q85 69 101 71 Q97 90 103 101 L54 113 Z',cream);
+  shape('M119 21 Q121 15 127 17 Q135 20 137 35',null,'#fef1e86e',3);
+  context.restore();
+  shape(tail,null,furLine,3.2);
+
+  // Seated body and hind paws.
+  const body = 'M-43 10 C-59 25-68 55-65 78 Q-65 105-35 111 Q1 117 41 109 Q68 102 66 74 Q61 39 41 16 Z';
+  shape(body,cream);
+  context.save();
+  context.clip(new Path2D(body));
+  shape('M-70 50 Q-45 47-29 65 Q-17 71-24 89 Q-24 105-6 115 L-73 116 Z',orange);
+  shape('M69 44 Q46 50 40 68 Q35 78 48 92 Q52 101 45 111 L76 112 Z',charcoal);
+  shape('M-18 90 Q9 108 47 93 Q57 89 66 78 L75 118 H-70 V103 Q-35 112-18 90 Z','#c39a7b22');
+  context.restore();
+  shape(body,null,furLine,3.2);
+  shape('M-47 89 Q-61 88-67 99 Q-74 116-52 120 Q-31 123-18 114 Q-14 107-22 99 Q-29 91-47 89Z',cream,furLine,3);
+  shape('M47 89 Q63 90 69 102 Q74 117 53 120 Q32 124 19 115 Q15 108 24 100 Q32 92 47 89Z',cream,furLine,3);
+  shape('M-56 107l-1 5m10-4v5m94-6v6m10-7 1 5',null,'#b59488',1.7);
+
+  // Blue bandana and the head's asymmetrical calico markings.
+  shape('M-51 10 Q-8 30 52 9 L47 29 Q30 35 37 42 L47 56 Q36 54 27 48 Q24 58 16 64 L-9 51 Q-36 39-47 28Z','#769acb',furLine,2.8);
+  shape('M-37 28 Q-14 43 14 53 M32 36l9-6',null,'#cadef6',2);
+  sparkle(15,47,5,'#fff5e4');
+  const head = 'M-78-50 Q-91-74-78-121 Q-76-130-67-126 Q-37-115-22-93 Q-1-98 20-93 Q40-115 69-124 Q76-126 78-118 Q89-78 77-47 Q90-33 90-13 L96-5 L87-2 L93 7 L84 7 Q72 32 35 38 Q-4 45-38 37 Q-76 30-83 13 L-94 12 L-89 3 L-97 2 L-90-7 Q-91-31-78-50 Z';
+  shape(head,cream);
+  context.save();
+  context.clip(new Path2D(head));
+  shape('M-101-135 H-13 Q-6-105-22-84 Q-37-73-34-58 Q-27-39-49-30 Q-73-19-99-33 Z',orange);
+  shape('M27-130 H102 V12 Q79 19 67 9 Q72-5 59-11 Q41-20 43-36 Q44-51 30-60 Q14-75 20-91 Z',charcoal);
+  shape('M-99 9 Q-51 32-6 34 Q47 34 90 12 L93 43 H-99 Z','#c389761b');
+  context.restore();
+  shape(head,null,furLine,3.4);
+  shape('M-72-111 Q-51-104-38-90 Q-55-88-69-68 Q-77-86-72-111 Z','#f7c3bf',furLine,1.8);
+  shape('M69-109 Q51-104 37-89 Q56-83 68-66 Q76-87 69-109 Z','#e9b3bb',furLine,1.8);
+  shape('M-68-101q9 4 16 10m117-11q-9 5-14 10',null,'#ffe1d9',2.6);
+  shape('M-63-63 Q-54-72-44-74 M-13-84q7-2 13-1',null,'#fff8efb7',2.5);
+
+  // Glossy blue eyes, whiskers and a small heart-shaped nose.
+  const iris = context.createLinearGradient(0,-43,0,-5);
+  iris.addColorStop(0,'#303850');
+  iris.addColorStop(.5,'#3b4e72');
+  iris.addColorStop(1,'#78a5c6');
+  for (const x of [-34,34]) {
+    ellipse(x,-26,13,17,iris,furLine,1.6);
+    ellipse(x-4,-32,4.5,5.4,'#fffdfa');
+    ellipse(x+5,-19,2.1,2.5,'#c9e7fa');
+    ellipse(x*1.85,-4,10,4,'#f5bac180');
+  }
+  shape('M-42-50q7-5 15 0m52 0q7-5 14 0',null,'#72525b',2.1);
+  shape('M-6-8Q-6-12 0-10Q6-12 6-8Q5-4 0-3Q-5-4-6-8Z','#d78892',furLine,1.3);
+  shape('M0-3v4m0 0q-5 9-12 3m12-3q5 9 12 3 M-67 4l-15-4m15 9-13 3 M67 4l15-4m-15 9 13 3',null,furLine,1.8);
+
+  // The paws overlap the checklist so it reads as held, even at card size.
+  context.save();
+  context.translate(-1,74);
+  context.rotate(.14);
+  rounded(-30,-18,63,49,7,'#5476a5',furLine,2.4);
+  rounded(-26,-14,55,41,5,'#f7f9ff');
+  rounded(-10,-21,24,10,3,'#e8aeb7',furLine,1.4);
+  shape('m-17-3 3 3 5-6m-8 16 3 3 5-6M-2-2h22M-2 11h19',null,'#517cae',2);
+  context.restore();
+  shape('M-40 56 Q-54 58-51 71 Q-48 82-34 84 Q-24 83-24 76 Q-26 66-40 56 Z',cream,furLine,2.6);
+  shape('M43 55 Q56 57 53 70 Q51 81 38 83 Q27 84 26 77 Q25 69 43 55 Z',cream,furLine,2.6);
+  shape('M-31 74l-5-1m70 0 5-2',null,'#b59488',1.6);
+  context.restore();
+
+  text('FIELD NOTES',29,311,'#637da5',10);
+  text('ANDROID QA',307,311,'#637da5',10);
+}
+function updateClock() {
+  $('clock').textContent = new Date().toLocaleTimeString('zh-CN',{ hour12:false });
+}
+drawMascot();
+drawGallery();
+route();
+updateClock();
+setInterval(updateClock,1000);
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>

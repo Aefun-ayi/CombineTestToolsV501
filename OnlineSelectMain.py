@@ -67,9 +67,9 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                                 QLineEdit {{
                                     border-radius: 10px;
                                     font: 10pt "微软雅黑";
-                                    color: {style_color};
-                                    background-color: #333333;
-                                    border: 2px solid #555555;
+                                    color: #263c60;
+                                    background-color: #ffffff;
+                                    border: 2px solid #d8e3f2;
                                     padding: 5px;
                                 }}
                                 /* 焦点状态仅改变边框，不影响文字颜色 */
@@ -83,22 +83,22 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QComboBox {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #333333;
-                        border: 2px solid #555555;
+                        color: #263c60;
+                        background-color: #ffffff;
+                        border: 2px solid #d8e3f2;
                         padding: 4px 10px;
                         min-height: 28px;
-                        selection-background-color: #3C3F41;
-                        selection-color: {style_color};
+                        selection-background-color: #dce8fa;
+                        selection-color: #263c60;
                     }}
                     QComboBox QAbstractItemView {{
                         font: 12pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #000000;
+                        color: #263c60;
+                        background-color: #ffffff;
                         outline: 0px;
-                        border: 2px solid #555555;
-                        selection-background-color: #3C3F41;
-                        selection-color: {style_color};
+                        border: 2px solid #d8e3f2;
+                        selection-background-color: #dce8fa;
+                        selection-color: #263c60;
                     }}
                     QComboBox QAbstractItemView::item {{
                         min-height: 28px;
@@ -106,11 +106,11 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                         padding-right: 8px;
                     }}
                     QComboBox QAbstractItemView::item:hover {{
-                        background-color: #2F2F2F;
+                        background-color: #eef4fb;
                     }}
                     QComboBox QAbstractItemView::item:selected {{
-                        background-color: #3C3F41;
-                        color: {style_color};
+                        background-color: #dce8fa;
+                        color: #263c60;
                     }}
                     QComboBox::drop-down {{
                         border: 0px;
@@ -125,9 +125,9 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QTextEdit {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #333333;
-                        border: 2px solid #555555;
+                        color: #263c60;
+                        background-color: #ffffff;
+                        border: 2px solid #d8e3f2;
                         padding: 5px;
                     }}
                     QTextEdit:focus {{
@@ -427,14 +427,14 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             return
 
         label_style = 'font: 12pt "幼圆";'
-        style_color = getattr(self, "primary_style_color", "#FFFF00")
+        style_color = getattr(self, "primary_style_color", "#4d6a99")
         field_style = f"""
                     QLineEdit {{
                         border-radius: 10px;
                         font: 10pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #333333;
-                        border: 2px solid #555555;
+                        color: #263c60;
+                        background-color: #ffffff;
+                        border: 2px solid #d8e3f2;
                         padding: 2px 4px;
                     }}
                     QLineEdit:focus {{ border: 2px solid {style_color}; }}
@@ -535,40 +535,40 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             return
         compact_ad_height = 90
         compact_json_height = 125
-        style_color = getattr(self, "primary_style_color", "#FFFF00")
+        style_color = getattr(self, "primary_style_color", "#4d6a99")
         v4_combo_style = f"""
                     QComboBox {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #333333;
-                        border: 2px solid #555555;
+                        color: #263c60;
+                        background-color: #ffffff;
+                        border: 2px solid #d8e3f2;
                         padding: 4px 10px;
                         min-height: 28px;
-                        selection-background-color: #3C3F41;
-                        selection-color: {style_color};
+                        selection-background-color: #dce8fa;
+                        selection-color: #263c60;
                     }}
                     QComboBox QAbstractItemView {{
                         font: 12pt "微软雅黑";
-                        color: {style_color};
-                        background-color: #000000;
+                        color: #263c60;
+                        background-color: #ffffff;
                         outline: 0px;
-                        border: 2px solid #555555;
-                        selection-background-color: #3C3F41;
-                        selection-color: {style_color};
+                        border: 2px solid #d8e3f2;
+                        selection-background-color: #dce8fa;
+                        selection-color: #263c60;
                     }}
                     QComboBox QAbstractItemView::item {{
                         min-height: 28px;
                         padding-left: 8px;
                         padding-right: 8px;
-                        color: {style_color};
+                        color: #263c60;
                     }}
                     QComboBox QAbstractItemView::item:hover {{
-                        background-color: #2F2F2F;
+                        background-color: #eef4fb;
                     }}
                     QComboBox QAbstractItemView::item:selected {{
-                        background-color: #3C3F41;
-                        color: {style_color};
+                        background-color: #dce8fa;
+                        color: #263c60;
                     }}
                     QComboBox::drop-down {{
                         border: 0px;
@@ -639,13 +639,13 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QLineEdit {{
                         border-radius: 10px;
                         font: 10pt "微软雅黑";
-                        color: {getattr(self, "primary_style_color", "#FFFF00")};
-                        background-color: #333333;
-                        border: 2px solid #555555;
+                        color: #263c60;
+                        background-color: #ffffff;
+                        border: 2px solid #d8e3f2;
                         padding: 2px 4px;
                     }}
                     QLineEdit:focus {{
-                        border: 2px solid {getattr(self, "primary_style_color", "#FFFF00")};
+                        border: 2px solid {getattr(self, "primary_style_color", "#4d6a99")};
                     }}
                 """
         self._clear_layout(layout)
