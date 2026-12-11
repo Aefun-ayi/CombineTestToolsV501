@@ -2,7 +2,9 @@
 
 from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QPalette, QPen
-from PyQt5.QtWidgets import QApplication, QComboBox, QStyle, QStyleOptionComboBox
+from PyQt5.QtWidgets import (
+    QApplication, QCheckBox, QComboBox, QStyle, QStyleOptionButton, QStyleOptionComboBox,
+)
 
 
 NAVY = '#263c60'
@@ -83,7 +85,15 @@ class ChevronComboBox(QComboBox):
 
     def showPopup(self):
         view = self.view()
-        view.setFont(self.font())
+        font = self.font()
+        # The popup is a separate window. Make inherited font properties
+        # explicit so it uses the combo box's font instead of window defaults.
+        font.setFamily(font.family())
+        if font.pixelSize() > 0:
+            font.setPixelSize(font.pixelSize())
+        else:
+            font.setPointSizeF(font.pointSizeF())
+        view.setFont(font)
         # Qt's opening animation keeps the actual popup hidden until it ends.
         # Skip it for this popup so we can size and position the visible list.
         animate = QApplication.isEffectEnabled(Qt.UI_AnimateCombo)
@@ -98,7 +108,7 @@ class ChevronComboBox(QComboBox):
         if popup.windowType() != Qt.Popup or not popup.isVisible():
             return
 
-        screen = QApplication.screenAt(self.mapToGlobal(self.rect().center()))
+        screen = QApplication.screenAt(self.mapToGlobal(self.rect().center())) or self.screen()
         if screen is None:
             return
         available = screen.availableGeometry()
@@ -141,6 +151,27 @@ class ChevronComboBox(QComboBox):
             painter.setRenderHint(QPainter.Antialiasing)
             painter.setPen(QPen(color, 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
             painter.drawPath(path)
+
+
+class ThemedCheckBox(QCheckBox):
+    """Draw a check mark over the shared theme's checkbox indicator."""
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if self.checkState() != Qt.Checked:
+            return
+        option = QStyleOptionButton()
+        self.initStyleOption(option)
+        indicator = self.style().subElementRect(QStyle.SE_CheckBoxIndicator, option, self)
+        center = QRectF(indicator).center()
+        mark = QPainterPath(center + QPointF(-4, 0))
+        mark.lineTo(center + QPointF(-1, 3))
+        mark.lineTo(center + QPointF(4, -3))
+        color = option.palette.color(QPalette.HighlightedText)
+        with QPainter(self) as painter:
+            painter.setRenderHint(QPainter.Antialiasing)
+            painter.setPen(QPen(color, 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+            painter.drawPath(mark)
 
 
 STYLE = """
@@ -196,7 +227,24 @@ QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDate
 }
 QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus,
 QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { border-color: @focus@; }
+QPushButton#EyeButton:checked {
+    background: @badge@; border-color: @focus@;
+}
 QCheckBox, QRadioButton { color: @text@; }
+ThemedCheckBox { spacing: 7px; }
+ThemedCheckBox::indicator {
+    width: 14px; height: 14px; border: 1px solid @input_border@;
+    background: @panel@; border-radius: 4px;
+}
+ThemedCheckBox::indicator:focus, ThemedCheckBox::indicator:hover {
+    border-color: @focus@;
+}
+ThemedCheckBox::indicator:checked {
+    background: @accent@; border-color: @accent@;
+}
+ThemedCheckBox::indicator:checked:focus, ThemedCheckBox::indicator:checked:hover {
+    background: @accent_hover@; border-color: @focus@;
+}
 QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
 QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
 QComboBox:disabled { background: @disabled_bg@; color: @disabled_text@; }

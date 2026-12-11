@@ -792,7 +792,7 @@ font: 30pt &quot;幼圆&quot;;}</string>
               </widget>
              </item>
              <item>
-              <widget class="QComboBox" name="CustomProject">
+              <widget class="ChevronComboBox" name="CustomProject">
                <property name="styleSheet">
                 <string notr="true">border-radius: 20px;
 font: 14pt &quot;微软雅黑&quot;;
@@ -955,6 +955,13 @@ QComboBox QAbstractItemView::item:selected {
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ChevronComboBox</class>
+   <extends>QComboBox</extends>
+   <header>ToolboxTheme</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

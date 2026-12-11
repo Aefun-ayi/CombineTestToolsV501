@@ -4,8 +4,9 @@
 import sys
 import requests
 import LoginFrame
-from PyQt5.QtWidgets import QApplication, QWidget, QMessageBox, QVBoxLayout, QLineEdit, QCheckBox
-from PyQt5.QtCore import pyqtSignal, pyqtSlot
+from PyQt5.QtWidgets import QApplication, QWidget, QMessageBox, QLineEdit
+from PyQt5.QtCore import QEvent, pyqtSignal
+from PyQt5.QtGui import QPalette
 import qtawesome as qta
 import base64
 import json
@@ -24,12 +25,9 @@ class LoginWindow(QWidget):
         super(LoginWindow, self).__init__(parent)
         self.retranslateUi = lambda form: LoginFrame.Ui_Form.retranslateUi(self, form)
         LoginFrame.Ui_Form.setupUi(self, self)
-        self.eye_close = qta.icon('ei.eye-close', color='green')
-        self.eye_open = qta.icon('ei.eye-open', color='green')
-        self.PassWord.setEchoMode(QLineEdit.Password)
-        self.EyeButton.setIcon(self.eye_open)
         self.EyeButton.setCheckable(True)
         self.EyeButton.toggled.connect(self.toggle_password_visibility)
+        self.toggle_password_visibility(False)
         self.LoginPush.clicked.connect(self.push_data)
         self.data = []
 
@@ -37,12 +35,22 @@ class LoginWindow(QWidget):
 
     def toggle_password_visibility(self, checked):
         """执行 toggle_password_visibility 对应的业务逻辑。"""
-        if checked:
-            self.PassWord.setEchoMode(QLineEdit.Normal)
-            self.EyeButton.setIcon(self.eye_close)  # 替换为实际隐藏眼睛图标路径
-        else:
-            self.PassWord.setEchoMode(QLineEdit.Password)
-            self.EyeButton.setIcon(self.eye_open)  # 替换为实际眼睛图标路径
+        self.PassWord.setEchoMode(QLineEdit.Normal if checked else QLineEdit.Password)
+        self.update_password_icon()
+
+    def update_password_icon(self):
+        checked = self.EyeButton.isChecked()
+        color = QApplication.palette().color(QPalette.ButtonText)
+        icon = 'ei.eye-close' if checked else 'ei.eye-open'
+        label = '隐藏密码' if checked else '查看密码'
+        self.EyeButton.setIcon(qta.icon(icon, color=color))
+        self.EyeButton.setToolTip(label)
+        self.EyeButton.setAccessibleName(label)
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.PaletteChange and hasattr(self, 'EyeButton'):
+            self.update_password_icon()
 
     def push_data(self):
         """执行 push_data 对应的业务逻辑。"""
@@ -98,7 +106,10 @@ class LoginWindow(QWidget):
 
 
 if __name__ == "__main__":
+    from ToolboxTheme import apply_workbench_theme
+
     app = QApplication(sys.argv)
+    apply_workbench_theme(app)
     login_window = LoginWindow()
     login_window.show()
     sys.exit(app.exec_())

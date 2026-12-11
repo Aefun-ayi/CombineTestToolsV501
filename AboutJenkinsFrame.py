@@ -13,6 +13,7 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 from ToolboxPages import FullWidthTabs
+from ToolboxTheme import ChevronComboBox
 
 
 class Ui_Form(object):
@@ -304,7 +305,7 @@ class Ui_Form(object):
         self.verticalLayout_2.setObjectName("verticalLayout_2")
         self.horizontalLayout_2 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_2.setObjectName("horizontalLayout_2")
-        self.JenkinsGetAARInfoProject = QtWidgets.QComboBox(self.tab)
+        self.JenkinsGetAARInfoProject = ChevronComboBox(self.tab)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Ignored)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)

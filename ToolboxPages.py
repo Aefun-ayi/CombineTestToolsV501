@@ -207,6 +207,7 @@ def arrange_settings(page):
 
     options = new_tab(tabs, '测试选项')
     testing = section(options, None, 1)
+    ui.TestOlineInfoTime.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
     ui.TestOlineInfoTime.setFixedHeight(40)
     testing.addWidget(ui.label_9)
     testing.addWidget(ui.TestOlineInfoTime)

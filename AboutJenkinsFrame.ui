@@ -402,7 +402,7 @@ font: 16pt &quot;微软雅黑&quot;;</string>
        <item>
         <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="4,1,4,1">
          <item>
-          <widget class="QComboBox" name="JenkinsGetAARInfoProject">
+          <widget class="ChevronComboBox" name="JenkinsGetAARInfoProject">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
              <horstretch>0</horstretch>
@@ -544,6 +544,11 @@ font: 14pt &quot;微软雅黑&quot;;</string>
    <extends>QTabWidget</extends>
    <header>ToolboxPages</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ChevronComboBox</class>
+   <extends>QComboBox</extends>
+   <header>ToolboxTheme</header>
   </customwidget>
  </customwidgets>
  <resources/>

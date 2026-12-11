@@ -13,6 +13,7 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 from ToolboxPages import FullWidthTabs
+from ToolboxTheme import ChevronComboBox
 
 
 class Ui_Form(object):
@@ -393,7 +394,7 @@ class Ui_Form(object):
         self.label_60.setStyleSheet("font: 18pt \"幼圆\";")
         self.label_60.setObjectName("label_60")
         self.horizontalLayout.addWidget(self.label_60)
-        self.CustomProject = QtWidgets.QComboBox(self.tab_22)
+        self.CustomProject = ChevronComboBox(self.tab_22)
         self.CustomProject.setStyleSheet("border-radius: 20px;\n"
 "font: 14pt \"微软雅黑\";\n"
 "\n"

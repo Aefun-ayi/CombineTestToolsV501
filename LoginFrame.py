@@ -12,6 +12,8 @@
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 
+from ToolboxTheme import ThemedCheckBox
+
 
 class Ui_Form(object):
     """Ui_Form 的业务处理类。"""
@@ -33,9 +35,6 @@ class Ui_Form(object):
         self.horizontalLayout_2.addWidget(self.label)
         self.UserName = QtWidgets.QLineEdit(Form)
         self.UserName.setMinimumSize(QtCore.QSize(0, 30))
-        self.UserName.setStyleSheet("border-radius: 20px;\n"
-"font: 12pt \"微软雅黑\";\n"
-"color: rgb(170, 255, 127);")
         self.UserName.setObjectName("UserName")
         self.horizontalLayout_2.addWidget(self.UserName)
         self.verticalLayout.addLayout(self.horizontalLayout_2)
@@ -46,14 +45,10 @@ class Ui_Form(object):
         self.horizontalLayout.addWidget(self.label_2)
         self.PassWord = QtWidgets.QLineEdit(Form)
         self.PassWord.setMinimumSize(QtCore.QSize(0, 30))
-        self.PassWord.setStyleSheet("border-radius: 20px;\n"
-"font: 12pt \"微软雅黑\";\n"
-"color: rgb(170, 255, 127);")
         self.PassWord.setObjectName("PassWord")
         self.horizontalLayout.addWidget(self.PassWord)
         self.EyeButton = QtWidgets.QPushButton(Form)
         self.EyeButton.setMinimumSize(QtCore.QSize(0, 0))
-        self.EyeButton.setStyleSheet("QPushButton { border: none; }")
         self.EyeButton.setText("")
         self.EyeButton.setObjectName("EyeButton")
         self.horizontalLayout.addWidget(self.EyeButton)
@@ -62,39 +57,7 @@ class Ui_Form(object):
         self.horizontalLayout.setStretch(2, 1)
         self.verticalLayout.addLayout(self.horizontalLayout)
         self.verticalLayout_2.addLayout(self.verticalLayout)
-        self.RememberCheckBox = QtWidgets.QCheckBox(Form)
-        self.RememberCheckBox.setStyleSheet("QCheckBox {\n"
-"    color: green; /* Text color */\n"
-"    font-size: 14px;\n"
-"    border: 2px solid #555; /* Border color */\n"
-"    padding: 5px;\n"
-"}\n"
-"\n"
-"QCheckBox::indicator {\n"
-"    width: 20px;\n"
-"    height: 20px;\n"
-"    border: 2px solid #555;\n"
-"    border-radius: 5px;\n"
-"}\n"
-"\n"
-"QCheckBox::indicator:checked {\n"
-"    background-color: #4CAF50; /* Green when checked */\n"
-"    border-color: #4CAF50;\n"
-"}\n"
-"\n"
-"QCheckBox::indicator:unchecked {\n"
-"    background-color: #000000; /* Black when unchecked */\n"
-"    border-color: #000000;\n"
-"}\n"
-"\n"
-"QCheckBox::indicator:checked:hover {\n"
-"    background-color: #45a049; /* Darker green on hover when checked */\n"
-"}\n"
-"\n"
-"QCheckBox::indicator:unchecked:hover {\n"
-"    background-color: #333333; /* Darker black on hover when unchecked */\n"
-"}\n"
-"")
+        self.RememberCheckBox = ThemedCheckBox(Form)
         self.RememberCheckBox.setObjectName("RememberCheckBox")
         self.verticalLayout_2.addWidget(self.RememberCheckBox)
         self.LoginPush = QtWidgets.QPushButton(Form)

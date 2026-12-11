@@ -22,6 +22,7 @@ from FindPathForTools import find_settinginfo_path
 from GetThemeColor import get_primary_color_from_theme
 from MapAndAes import map_json_keys
 from OnlineSelectFrame import Ui_Form
+from ToolboxTheme import ChevronComboBox
 from queue import Queue
 from PyQt5.QtGui import QTextOption
 from PyQt5.QtCore import Qt
@@ -352,7 +353,7 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                 widget.setMinimumSize(0, 40)
                 widget.setPlaceholderText("输入5位或8位项目ID")
             else:
-                widget = QComboBox(tab)
+                widget = ChevronComboBox(tab)
                 widget.setMinimumSize(0, 40)
             top_row.addWidget(widget, 2)
             controls[key] = widget
