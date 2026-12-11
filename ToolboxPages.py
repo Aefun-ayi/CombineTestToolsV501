@@ -54,8 +54,9 @@ def new_tab(tabs, title):
 
 
 def prepare_page(index, page):
+    header = None
     if index == 0:
-        arrange_devices(page)
+        header = arrange_devices(page)
     if index == 1:
         tabs = page.ui_components.tabWidget_2
         ads_index = tabs.indexOf(page.ui_components.tab_4)
@@ -86,6 +87,7 @@ def prepare_page(index, page):
         # Remove the old centered-tab styles from the Designer forms.
         tabs.setStyleSheet('')
         tabs.setUsesScrollButtons(True)
+    return header
 
 
 def arrange_devices(page):
@@ -103,12 +105,16 @@ def arrange_devices(page):
     content = box()
     layout.addLayout(content)
     layout.setContentsMargins(0, 0, 0, 0)
-    devices = section(content, None)
+    header = frame('panel')
+    header.setParent(page)
+    devices = box(header, margin=12)
     for combo in (ui.DevicesList, ui.DemoInstall):
         combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         combo.setMinimumContentsLength(12)
     row(devices, label('当前设备', 'muted'), ui.DevicesList, ui.DevicesRefresh)
     ui.DevicesList.setPlaceholderText('未连接设备')
+    ui.OpenScrcpy.setProperty('look', 'primary')
+    devices.addWidget(ui.OpenScrcpy, 0, Qt.AlignLeft)
     tabs = FullWidthTabs()
     content.addWidget(tabs, 1)
 
@@ -151,8 +157,6 @@ def arrange_devices(page):
 
     control = new_tab(tabs, '设备操作')
     shortcuts = section(control, '真机调试')
-    shortcuts.addWidget(ui.OpenScrcpy)
-    ui.OpenScrcpy.setProperty('look', 'primary')
     for name in ('PhoneRestart', 'PhoneBackButoon', 'PhonePoweroffButton', 'PhoneHomeButton',
                  'CloseCharge', 'GBA', 'OpenWifi', 'CloseWifi'):
         action = getattr(ui, name)
@@ -178,6 +182,7 @@ def arrange_devices(page):
     log = section(capture, '设备日志')
     log.addWidget(ui.SaveCacheLogcat, 0, Qt.AlignLeft)
     capture.addStretch(1)
+    return header
 
 
 def arrange_settings(page):

@@ -10,7 +10,7 @@ from PyQt5.QtCore import QObject, QSettings, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
 from AppIcon import app_icon
-from AppIdentity import APP_NAME, APP_VERSION
+from AppIdentity import APP_NAME, APP_VERSION, set_windows_taskbar_identity
 from ToolboxPages import prepare_page
 from ToolboxShell import MODULES, ToolboxShell
 from ToolboxTheme import apply_workbench_theme
@@ -143,8 +143,8 @@ class MainWindow(QMainWindow):
                 module_name, class_name = PAGE_IMPORTS[index]
                 page_class = getattr(importlib.import_module(module_name), class_name)
                 page = page_class()
-            prepare_page(index, page)
-            self.page_panels[index] = self.shell.add_page(page)
+            header = prepare_page(index, page)
+            self.page_panels[index] = self.shell.add_page(page, header=header)
         except Exception:
             self._handle_page_error(index, traceback.format_exc())
             return
@@ -235,6 +235,7 @@ def handle_uncaught_exception(exc_type, exc_value, exc_traceback):
 if __name__ == '__main__':
     sys.excepthook = handle_uncaught_exception
     try:
+        set_windows_taskbar_identity()
         app = QApplication(sys.argv)
         app.setApplicationName(APP_NAME)
         app.setApplicationVersion(APP_VERSION)

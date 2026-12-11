@@ -435,15 +435,17 @@ class ToolboxShell(QWidget):
         self._select_top(index)
         self.surfaces.setCurrentWidget(self.workbench)
 
-    def add_page(self, page):
+    def add_page(self, page, *, header=None):
         panel = frame('panel')
         layout = box(panel, margin=10)
+        if header is not None:
+            layout.addWidget(header)
         scroll = QScrollArea()
         scroll.setObjectName('toolScroll')
         scroll.setWidgetResizable(True)
         scroll.setWidget(page)
         scroll.viewport().setAutoFillBackground(False)
-        layout.addWidget(scroll)
+        layout.addWidget(scroll, 1)
         self.stacked.addWidget(panel)
         return panel
 

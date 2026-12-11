@@ -5,6 +5,8 @@
 
 #define MyAppName "NewTestTools"
 #define MyAppExeName "NewTestTools.exe"
+#define MyAppUserModelID "Aefun.NewTestTools"
+#define MyAppIconFile "NewTestTools.ico"
 
 [Setup]
 AppId={{5B364702-BA75-45A4-B2CD-7C6B06E297DF}
@@ -28,6 +30,7 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 [Files]
 ; The Jenkins build copies dist\CombineTestTools.exe here before compiling.
 Source: "CombineTestToolsMain.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
+Source: "工具箱.ico"; DestDir: "{app}"; DestName: "{#MyAppIconFile}"; Flags: ignoreversion
 
 ; Keep the resource paths on the Jenkins Windows machine.
 Source: "D:\PythonPJ\test_tools_info\scrcpy\*"; DestDir: "{app}\scrcpy"; Flags: ignoreversion recursesubdirs createallsubdirs onlyifdoesntexist
@@ -61,8 +64,8 @@ Root: HKCU; Subkey: "Software\{#MyAppName}"; ValueType: string; ValueName: "Json
 Root: HKCU; Subkey: "Software\{#MyAppName}"; ValueType: string; ValueName: "DisposeRes"; ValueData: "{app}\disposeRes"; Flags: uninsdeletevalue
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
-Name: "{userdesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppIconFile}"; AppUserModelID: "{#MyAppUserModelID}"
+Name: "{userdesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppIconFile}"; AppUserModelID: "{#MyAppUserModelID}"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent

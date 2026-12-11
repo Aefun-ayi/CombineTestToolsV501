@@ -2,7 +2,7 @@
 
 from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QPalette, QPen
-from PyQt5.QtWidgets import QComboBox, QStyle, QStyleOptionComboBox
+from PyQt5.QtWidgets import QApplication, QComboBox, QStyle, QStyleOptionComboBox
 
 
 NAVY = '#263c60'
@@ -79,7 +79,37 @@ def apply_workbench_theme(app, mode='light'):
 
 
 class ChevronComboBox(QComboBox):
-    """Paint a palette-aware chevron over the native drop-down hit area."""
+    """Use a themed chevron and leave space between the field and its menu."""
+
+    def showPopup(self):
+        super().showPopup()
+        view = self.view()
+        popup = view.window()
+        if popup.windowType() != Qt.Popup or not popup.isVisible():
+            return
+
+        screen = QApplication.screenAt(self.mapToGlobal(self.rect().center()))
+        if screen is None:
+            return
+        available = screen.availableGeometry()
+        gap = 6
+        field_top = self.mapToGlobal(self.rect().topLeft()).y()
+        below_top = field_top + self.height() + gap
+        above_bottom = field_top - gap
+        below_height = available.bottom() + 1 - below_top
+        above_height = above_bottom - available.top()
+
+        height = popup.height()
+        if height <= below_height or below_height >= above_height:
+            height = min(height, below_height)
+            top = below_top
+        else:
+            height = min(height, above_height)
+            top = above_bottom - height
+        if height > 0:
+            popup.setGeometry(popup.x(), top, popup.width(), height)
+            if view.currentIndex().isValid():
+                view.scrollTo(view.currentIndex(), view.EnsureVisible)
 
     def paintEvent(self, event):
         super().paintEvent(event)
@@ -155,7 +185,7 @@ QCheckBox, QRadioButton { color: @text@; }
 QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
 QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
 QComboBox:disabled { background: @disabled_bg@; color: @disabled_text@; }
-ChevronComboBox { padding-right: 30px; }
+ChevronComboBox { padding-right: 30px; combobox-popup: 0; }
 ChevronComboBox:hover:enabled:!focus { border-color: @hover_border@; }
 ChevronComboBox::drop-down {
     subcontrol-origin: border; subcontrol-position: top right; width: 30px;
