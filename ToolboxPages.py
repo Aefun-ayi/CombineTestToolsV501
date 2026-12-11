@@ -114,7 +114,8 @@ def arrange_devices(page):
     row(devices, label('当前设备', 'muted'), ui.DevicesList, ui.DevicesRefresh)
     ui.DevicesList.setPlaceholderText('未连接设备')
     ui.OpenScrcpy.setProperty('look', 'primary')
-    devices.addWidget(ui.OpenScrcpy, 0, Qt.AlignLeft)
+    ui.OpenScrcpy.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+    devices.addWidget(ui.OpenScrcpy)
     tabs = FullWidthTabs()
     content.addWidget(tabs, 1)
 

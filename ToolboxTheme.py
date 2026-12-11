@@ -82,8 +82,9 @@ class ChevronComboBox(QComboBox):
     """Use a themed chevron and leave space between the field and its menu."""
 
     def showPopup(self):
-        super().showPopup()
         view = self.view()
+        view.setFont(self.font())
+        super().showPopup()
         popup = view.window()
         if popup.windowType() != Qt.Popup or not popup.isVisible():
             return
@@ -99,7 +100,12 @@ class ChevronComboBox(QComboBox):
         below_height = available.bottom() + 1 - below_top
         above_height = above_bottom - available.top()
 
-        height = popup.height()
+        # Qt's initial popup height can omit some of the space taken by
+        # the container margins and the view frame, clipping the last row.
+        visible_rows = min(self.count(), self.maxVisibleItems())
+        rows_height = sum(view.sizeHintForRow(row) for row in range(visible_rows))
+        frame_height = popup.height() - view.viewport().height()
+        height = max(popup.height(), rows_height + frame_height)
         if height <= below_height or below_height >= above_height:
             height = min(height, below_height)
             top = below_top
