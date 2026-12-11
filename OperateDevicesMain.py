@@ -3,7 +3,7 @@
 
 import os
 import subprocess
-from PyQt5.QtCore import QEvent, QTimer, Qt, QSize, QDateTime, QSignalBlocker, pyqtSignal
+from PyQt5.QtCore import QEvent, QTimer, Qt, QDateTime, QSignalBlocker, pyqtSignal
 from PyQt5.QtGui import QCursor, QPalette
 from PyQt5.QtWidgets import QWidget, QTableWidget, QPushButton, QHBoxLayout, QTableWidgetItem, QHeaderView, \
     QAbstractItemView, QSizePolicy, QApplication, QListView, QComboBox, QCheckBox
@@ -64,8 +64,11 @@ class OperateDevicesController(QWidget):
         self.RefreshDemoList()
         self.ui_components.DebugInstallApp.setEnabled(self.ui_components.DemoInstall.currentText() == '不模拟来源')
         self.ui_components.DemoInstall.currentTextChanged.connect(self.HandleComBoxChange)
-        # 设置不可编辑
-        self.ui_components.AppList.setEditTriggers(QTableWidget.NoEditTriggers)
+        table = self.ui_components.AppList
+        table.setEditTriggers(QTableWidget.NoEditTriggers)
+        table.setShowGrid(False)
+        table.setAlternatingRowColors(True)
+        table.verticalHeader().setDefaultSectionSize(36)
 
         # 设置操作设备按钮大小, ico
         self.ui_components.PhoneHomeButton.setGeometry(20, 20, 20, 20)
@@ -506,10 +509,7 @@ class OperateDevicesController(QWidget):
         self.ui_components.AppList.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)  # 自动拉伸第二列
         self.ui_components.AppList.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeToContents)  # 根据内容调整第三列
 
-        # 设置行高度
-        for row in range(len(text)):
-            self.ui_components.AppList.insertRow(row)  # 插入一行
-            self.ui_components.AppList.setRowHeight(row, 30)  # 设置每行高度
+        self.ui_components.AppList.setRowCount(len(text))
 
         # 填充数据
         for row, app_info in enumerate(text):
@@ -524,8 +524,9 @@ class OperateDevicesController(QWidget):
             # 设置按钮存放的位置
             button_widget = QWidget()
             button_layout = QHBoxLayout(button_widget)
-            button_layout.setContentsMargins(0, 0, 0, 0)
-            button_layout.setSpacing(1)
+            button_layout.setContentsMargins(4, 0, 4, 0)
+            button_layout.setSpacing(4)
+            button_layout.setAlignment(Qt.AlignCenter)
             # 定义按钮
             start_button = QPushButton("启动")
             stop_button = QPushButton("停止")
@@ -533,29 +534,11 @@ class OperateDevicesController(QWidget):
             clear_button = QPushButton("清除")
             export_button = QPushButton("导出")
             uninstall_button = QPushButton("卸载")
-            # 设置按钮的最小尺寸
-            button_size = QSize(20, 20)
-            start_button.setMinimumSize(button_size)
-            stop_button.setMinimumSize(button_size)
-            query_button.setMinimumSize(button_size)
-            clear_button.setMinimumSize(button_size)
-            export_button.setMinimumSize(button_size)
-            uninstall_button.setMinimumSize(button_size)
-            # 设置按钮的大小策略
-            start_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            stop_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            query_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            clear_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            export_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            uninstall_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-            # 鎶婅嚜定义按钮鍔犲叆瀛樻斁浣嶇疆
-            button_layout.addWidget(start_button)
-            button_layout.addWidget(stop_button)
-            button_layout.addWidget(query_button)
-            button_layout.addWidget(clear_button)
-            button_layout.addWidget(export_button)
-            button_layout.addWidget(uninstall_button)
-            # 鎶婅嚜定义按钮璁剧疆鐐瑰嚮杩炴帴绾跨▼
+            for button in (start_button, stop_button, query_button, clear_button, export_button, uninstall_button):
+                button.setProperty('look', 'appAction')
+                button.setMinimumWidth(44)
+                button.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+                button_layout.addWidget(button)
             start_button.clicked.connect(
                 lambda _, acn=app_info["main_activity"], pkg=app_info["pack"]: self.execute_adb_command("start", pkg,
                                                                                                         acn))
@@ -573,8 +556,6 @@ class OperateDevicesController(QWidget):
                                                                                                         acn))
             export_button.clicked.connect(
                 lambda _, pkg=app_info["pack"]: self.ExportAppMain(pkg))
-            # 设置按钮添加的区域
-            button_widget.setLayout(button_layout)
             self.ui_components.AppList.setCellWidget(row, 2, button_widget)
 
         self.loadingDialog.close()

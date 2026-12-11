@@ -221,6 +221,7 @@ QPushButton[look="nav"]:checked { background: @accent@; color: @on_accent@; }
 QPushButton[look="rail"]:checked { background: @rail_selected@; color: @rail_text@; font-weight: bold; }
 QPushButton[look="filter"] { border-radius: 14px; background: @panel@; padding: 3px 9px; }
 QPushButton[look="filter"]:checked { color: @on_accent@; background: @accent@; border-color: @accent@; }
+QPushButton[look="appAction"] { border-radius: 5px; padding: 2px 6px; min-height: 20px; }
 QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
     background: @panel@; color: @text@; border: 1px solid @input_border@;
     border-radius: 8px; padding: 4px 7px;
@@ -273,6 +274,13 @@ QGroupBox {
 QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: @text@; }
 QTableWidget, QTableView, QTreeView { border: 1px solid @border@; gridline-color: @divider@; }
 QHeaderView::section { background: @badge@; color: @text@; padding: 5px; border: 0; }
+QTableWidget#AppList {
+    background-color: @panel@; alternate-background-color: @alternate@; border-color: @divider@;
+}
+QTableWidget#AppList QHeaderView::section:vertical {
+    background: @subtle@; color: @muted@;
+}
+QTableWidget#AppList QTableCornerButton::section { background: @subtle@; border: 0; }
 QScrollArea#homeScroll, QScrollArea#toolScroll { background: transparent; border: none; }
 QToolTip { background: @tooltip@; color: @on_accent@; border: 1px solid @secondary_text@; padding: 4px; }
 """
