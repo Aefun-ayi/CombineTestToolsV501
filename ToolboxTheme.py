@@ -84,7 +84,16 @@ class ChevronComboBox(QComboBox):
     def showPopup(self):
         view = self.view()
         view.setFont(self.font())
-        super().showPopup()
+        # Qt's opening animation keeps the actual popup hidden until it ends.
+        # Skip it for this popup so we can size and position the visible list.
+        animate = QApplication.isEffectEnabled(Qt.UI_AnimateCombo)
+        if animate:
+            QApplication.setEffectEnabled(Qt.UI_AnimateCombo, False)
+        try:
+            super().showPopup()
+        finally:
+            if animate:
+                QApplication.setEffectEnabled(Qt.UI_AnimateCombo, True)
         popup = view.window()
         if popup.windowType() != Qt.Popup or not popup.isVisible():
             return
