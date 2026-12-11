@@ -12,6 +12,8 @@
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 
+from ToolboxTheme import ChevronComboBox
+
 
 class Ui_Form(object):
     """Ui_Form 的业务处理类。"""
@@ -175,7 +177,7 @@ class Ui_Form(object):
         self.verticalLayout_22.setObjectName("verticalLayout_22")
         self.verticalLayout_25 = QtWidgets.QVBoxLayout()
         self.verticalLayout_25.setObjectName("verticalLayout_25")
-        self.DemoInstall = QtWidgets.QComboBox(Form)
+        self.DemoInstall = ChevronComboBox(Form)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
@@ -440,7 +442,7 @@ class Ui_Form(object):
         self.verticalLayout_23.setObjectName("verticalLayout_23")
         self.horizontalLayout = QtWidgets.QHBoxLayout()
         self.horizontalLayout.setObjectName("horizontalLayout")
-        self.DevicesList = QtWidgets.QComboBox(Form)
+        self.DevicesList = ChevronComboBox(Form)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Ignored)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)

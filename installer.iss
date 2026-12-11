@@ -1,6 +1,6 @@
 ﻿; Jenkins compiles this script from the checked-out source directory.
 #ifndef MyAppVersion
-  #define MyAppVersion "4.0.0"
+  #define MyAppVersion "5.0.0"
 #endif
 
 #define MyAppName "NewTestTools"

@@ -1,6 +1,8 @@
 """Shared light and dark styles for the gallery and its tool pages."""
 
-from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPalette
+from PyQt5.QtCore import QPointF, QRectF, Qt
+from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QPalette, QPen
+from PyQt5.QtWidgets import QComboBox, QStyle, QStyleOptionComboBox
 
 
 NAVY = '#263c60'
@@ -76,6 +78,26 @@ def apply_workbench_theme(app, mode='light'):
     app.setStyleSheet(style)
 
 
+class ChevronComboBox(QComboBox):
+    """Paint a palette-aware chevron over the native drop-down hit area."""
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        option = QStyleOptionComboBox()
+        self.initStyleOption(option)
+        arrow_rect = self.style().subControlRect(QStyle.CC_ComboBox, option, QStyle.SC_ComboBoxArrow, self)
+        center = QRectF(arrow_rect).center()
+
+        path = QPainterPath(center + QPointF(-4, -2))
+        path.lineTo(center + QPointF(0, 2))
+        path.lineTo(center + QPointF(4, -2))
+        color = option.palette.color(QPalette.ButtonText)
+        with QPainter(self) as painter:
+            painter.setRenderHint(QPainter.Antialiasing)
+            painter.setPen(QPen(color, 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+            painter.drawPath(path)
+
+
 STYLE = """
 QMainWindow, QWidget#homeBody, QWidget#workArea { background: @window@; }
 QFrame#card, QFrame#topBar, QFrame#rail, QFrame#pageHeading, QFrame#panel {
@@ -133,6 +155,13 @@ QCheckBox, QRadioButton { color: @text@; }
 QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
 QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
 QComboBox:disabled { background: @disabled_bg@; color: @disabled_text@; }
+ChevronComboBox { padding-right: 30px; }
+ChevronComboBox:hover:enabled:!focus { border-color: @hover_border@; }
+ChevronComboBox::drop-down {
+    subcontrol-origin: border; subcontrol-position: top right; width: 30px;
+    border: none; background: transparent;
+}
+ChevronComboBox::down-arrow { image: none; }
 QComboBox QAbstractItemView { background: @panel@; color: @text@; border: 1px solid @input_border@; }
 QTabWidget::pane { background: @panel@; border: 1px solid @border@; border-radius: 12px; }
 QTabWidget::tab-bar { alignment: left; left: 0; }

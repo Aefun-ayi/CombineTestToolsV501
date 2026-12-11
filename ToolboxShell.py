@@ -12,7 +12,7 @@ from PyQt5.QtWidgets import (
 )
 
 from AppIcon import app_icon
-from AppIdentity import APP_NAME
+from AppIdentity import APP_NAME, APP_VERSION
 from ToolboxMascot import MASCOT_JPEG
 from ToolboxTheme import NAVY, theme_color
 
@@ -185,7 +185,7 @@ class ToolboxShell(QWidget):
         brand.setAlignment(Qt.AlignCenter)
         brand.setPixmap(app_icon().pixmap(34, 34))
         row.addWidget(brand)
-        row.addWidget(button(f'{APP_NAME}  v4.0', self.show_home, 'brand'))
+        row.addWidget(button(f'{APP_NAME}  v{APP_VERSION}', self.show_home, 'brand'))
         row.addStretch(1)
         self.top_links = {}
         destinations = [(-1, '首页', self.show_home), (-2, '功能画廊', self.show_gallery)]

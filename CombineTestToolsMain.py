@@ -10,7 +10,7 @@ from PyQt5.QtCore import QObject, QSettings, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
 from AppIcon import app_icon
-from AppIdentity import APP_NAME
+from AppIdentity import APP_NAME, APP_VERSION
 from ToolboxPages import prepare_page
 from ToolboxShell import MODULES, ToolboxShell
 from ToolboxTheme import apply_workbench_theme
@@ -62,7 +62,7 @@ class MainWindow(QMainWindow):
         saved_theme = self.ui_settings.value('appearance/theme', 'light')
         self.theme = 'dark' if saved_theme == 'dark' else 'light'
         apply_workbench_theme(QApplication.instance(), self.theme)
-        self.setWindowTitle(f'{APP_NAME} v4.0')
+        self.setWindowTitle(f'{APP_NAME} v{APP_VERSION}')
         self.setWindowIcon(app_icon())
         self.setMinimumSize(920, 560)
         self.resize(1280, 820)
@@ -237,6 +237,7 @@ if __name__ == '__main__':
     try:
         app = QApplication(sys.argv)
         app.setApplicationName(APP_NAME)
+        app.setApplicationVersion(APP_VERSION)
         app.setWindowIcon(app_icon())
     except Exception:
         log_path = write_startup_error_log(traceback.format_exc())

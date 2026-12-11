@@ -3,7 +3,7 @@
 
 import os
 import subprocess
-from PyQt5.QtCore import QEvent, QTimer, Qt, QSize, QDateTime, pyqtSignal
+from PyQt5.QtCore import QEvent, QTimer, Qt, QSize, QDateTime, QSignalBlocker, pyqtSignal
 from PyQt5.QtGui import QCursor, QPalette
 from PyQt5.QtWidgets import QWidget, QTableWidget, QPushButton, QHBoxLayout, QTableWidgetItem, QHeaderView, \
     QAbstractItemView, QSizePolicy, QApplication, QListView, QComboBox, QCheckBox
@@ -283,13 +283,21 @@ class OperateDevicesController(QWidget):
             self.RefreshAppListMain()
 
     def DeviceRefresh(self, *, notify=True):
-        """Refresh the original device list and publish its status to the home card."""
+        """Reload devices and select the previous device or the first available one."""
+        devices = self.ui_components.DevicesList
+        previous_serial = self.devices_info()
         self.device_list_available = False
         try:
-            self.ui_components.DevicesList.clear()
-            for device in get_connected_device_models():
-                self.ui_components.DevicesList.addItem(str(device))
+            with QSignalBlocker(devices):
+                devices.clear()
+                items = [str(device) for device in get_connected_device_models()]
+                devices.addItems(items)
+                if items:
+                    selected = next((index for index, item in enumerate(items)
+                                     if item.rpartition('/')[2] == previous_serial), 0)
+                    devices.setCurrentIndex(selected)
             self.device_list_available = True
+            self.DevicesChange()
         except Exception as exc:
             if notify:
                 show_message_box('提示', str(exc))

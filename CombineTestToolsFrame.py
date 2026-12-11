@@ -70,7 +70,7 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         """设置界面的可本地化文本。"""
         _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "测试工具箱 v4.0                -Ae"))
+        MainWindow.setWindowTitle(_translate("MainWindow", "测试工具箱 v5.0                -Ae"))
         self.toolBar.setWindowTitle(_translate("MainWindow", "toolBar"))
         self.action_android.setText(_translate("MainWindow", "安卓设备控制"))
         self.action_online.setText(_translate("MainWindow", "在线配置查询"))

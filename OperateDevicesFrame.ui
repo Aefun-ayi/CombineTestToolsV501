@@ -331,7 +331,7 @@ font: 10pt &quot;微软雅黑&quot;;</string>
        <item>
         <layout class="QVBoxLayout" name="verticalLayout_25">
          <item>
-          <widget class="QComboBox" name="DemoInstall">
+          <widget class="ChevronComboBox" name="DemoInstall">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
              <horstretch>0</horstretch>
@@ -844,7 +844,7 @@ font: 12pt &quot;幼圆&quot;;}</string>
      <item>
       <layout class="QHBoxLayout" name="horizontalLayout" stretch="9,1">
        <item>
-        <widget class="QComboBox" name="DevicesList">
+        <widget class="ChevronComboBox" name="DevicesList">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
            <horstretch>0</horstretch>
@@ -1091,6 +1091,13 @@ font: 12pt &quot;幼圆&quot;;}</string>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ChevronComboBox</class>
+   <extends>QComboBox</extends>
+   <header>ToolboxTheme</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
