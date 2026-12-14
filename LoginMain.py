@@ -13,7 +13,8 @@ import json
 import UrlConfig
 from PyQt5.QtCore import QSettings
 
-from AppIdentity import APP_STORAGE_NAME
+from AppIcon import app_icon
+from AppIdentity import APP_STORAGE_NAME, set_windows_taskbar_identity
 from ToolboxPages import arrange_login
 
 
@@ -24,6 +25,7 @@ class LoginWindow(QWidget):
     def __init__(self, parent=None):
         """初始化对象的运行状态和依赖项。"""
         super(LoginWindow, self).__init__(parent)
+        self.setWindowIcon(app_icon())
         self.retranslateUi = lambda form: LoginFrame.Ui_Form.retranslateUi(self, form)
         LoginFrame.Ui_Form.setupUi(self, self)
         self.EyeButton.setCheckable(True)
@@ -110,7 +112,9 @@ class LoginWindow(QWidget):
 if __name__ == "__main__":
     from ToolboxTheme import apply_workbench_theme
 
+    set_windows_taskbar_identity()
     app = QApplication(sys.argv)
+    app.setWindowIcon(app_icon())
     apply_workbench_theme(app)
     login_window = LoginWindow()
     login_window.show()

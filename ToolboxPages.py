@@ -7,7 +7,7 @@ from PyQt5.QtWidgets import (
 )
 
 from AppIdentity import APP_NAME
-from ToolboxIllustration import OtterIllustration
+from ToolboxIllustration import MascotIllustration
 from ToolboxShell import box, frame, label
 
 
@@ -417,7 +417,7 @@ def arrange_login(window):
     intro = section(layout, None, kind='loginIntro')
     intro.setContentsMargins(20, 18, 20, 18)
     intro.addStretch(1)
-    intro.addWidget(OtterIllustration(262, 153), 0, Qt.AlignHCenter)
+    intro.addWidget(MascotIllustration(262, 153), 0, Qt.AlignHCenter)
     intro.addWidget(label(APP_NAME, 'heroText', size=15, bold=True), 0, Qt.AlignHCenter)
     intro.addStretch(1)
 

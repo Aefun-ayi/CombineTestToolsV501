@@ -5,7 +5,7 @@ import base64
 import requests
 from PyQt5.QtCore import QThread, pyqtSignal
 from PyQt5.QtGui import QColor, QTextCharFormat, QTextCursor
-from PyQt5.QtWidgets import QApplication, QWidget, QTextEdit
+from PyQt5.QtWidgets import QWidget, QTextEdit
 import json
 from ConfigurationParsing import Ui_Form
 from OnlineConfig import OnlineCfg
@@ -72,7 +72,6 @@ class ConfigurationParsingController(QWidget):
         for state in self._search_states.values():
             state["matches"] = []
             state["index"] = -1
-        self._apply_map_rule_radio_style()
         self.setup_connections()
         self.ui_components.FindCustomInfo.setPlaceholderText("输入关键字实时搜索...")
         self.ui_components.FindAesKey.setPlaceholderText("输入关键字实时搜索...")
@@ -95,32 +94,6 @@ class ConfigurationParsingController(QWidget):
             self.ui_components.FindMush.styleSheet() + placeholder_style
         )
 
-    @staticmethod
-    def _apply_map_rule_radio_style():
-        """执行 _apply_map_rule_radio_style 对应的业务逻辑。"""
-        app = QApplication.instance()
-        if app is None or app.property("map_rule_radio_style_applied"):
-            return
-
-        app.setStyleSheet(app.styleSheet() + """
-QRadioButton#MapRuleV1::indicator:unchecked,
-QRadioButton#MapRuleV2::indicator:unchecked {
-    width: 16px;
-    height: 16px;
-    border: 1px solid #B0B0B0;
-    border-radius: 8px;
-    background-color: white;
-}
-QRadioButton#MapRuleV1::indicator:checked,
-QRadioButton#MapRuleV2::indicator:checked {
-    width: 16px;
-    height: 16px;
-    border: 1px solid #D4A800;
-    border-radius: 8px;
-    background-color: #FFD700;
-}
-""")
-        app.setProperty("map_rule_radio_style_applied", True)
     def setup_connections(self):
         """执行 setup_connections 对应的业务逻辑。"""
         self.ui_components.GetCustomInfo.clicked.connect(self.GetCustomInfoMain)

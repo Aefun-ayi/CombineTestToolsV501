@@ -10,7 +10,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from ToolboxIllustration import OtterIllustration, OtterMark
+from ToolboxIllustration import MascotIllustration, MascotMark
 from AppIdentity import APP_NAME, APP_VERSION
 from ToolboxTheme import theme_color
 
@@ -114,7 +114,7 @@ class ToolboxShell(QWidget):
         masthead = frame('masthead')
         row = box(masthead, horizontal=True, spacing=10)
         row.setContentsMargins(24, 10, 24, 10)
-        row.addWidget(OtterMark(35))
+        row.addWidget(MascotMark(35))
         row.addWidget(label(APP_NAME, 'wordmark', size=15, bold=True))
         row.addStretch(1)
         row.addWidget(label(f'v{APP_VERSION}', 'version'))
@@ -183,7 +183,7 @@ class ToolboxShell(QWidget):
         summary.addLayout(connection)
         summary.addWidget(button('打开安卓设备工作台  →', self._route(0), 'hero'), 0, Qt.AlignLeft)
         composition.addLayout(summary, 1)
-        composition.addWidget(OtterIllustration(386, 216))
+        composition.addWidget(MascotIllustration(386, 216))
         return hero
 
     def _module_entry(self, index, module):

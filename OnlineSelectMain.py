@@ -19,7 +19,6 @@ from PyQt5.QtWidgets import (
 )
 import ExtractSettingInfo
 from FindPathForTools import find_settinginfo_path
-from GetThemeColor import get_primary_color_from_theme
 from MapAndAes import map_json_keys
 from OnlineSelectFrame import Ui_Form
 from ToolboxTheme import ChevronComboBox
@@ -60,21 +59,18 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
 
     def setup_styles(self):
         """执行 setup_styles 对应的业务逻辑。"""
-        color = ExtractSettingInfo.extract_settings(f'{find_settinginfo_path()}')['checkbox_info'].info
-        colors = color['color']
-        style_color = get_primary_color_from_theme(f'{colors}.xml')
         lineedit_style = f"""
                                 QLineEdit {{
                                     border-radius: 10px;
                                     font: 10pt "微软雅黑";
-                                    color: #263c60;
-                                    background-color: #ffffff;
-                                    border: 2px solid #d8e3f2;
+                                    color: palette(text);
+                                    background-color: palette(base);
+                                    border: 2px solid palette(mid);
                                     padding: 5px;
                                 }}
                                 /* 焦点状态仅改变边框，不影响文字颜色 */
                                 QLineEdit:focus {{
-                                    border: 2px solid {style_color};
+                                    border: 2px solid palette(link);
                                 }}
                 """
 
@@ -83,22 +79,22 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QComboBox {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
-                        border: 2px solid #d8e3f2;
+                        color: palette(text);
+                        background-color: palette(base);
+                        border: 2px solid palette(mid);
                         padding: 4px 10px;
                         min-height: 28px;
-                        selection-background-color: #dce8fa;
-                        selection-color: #263c60;
+                        selection-background-color: palette(highlight);
+                        selection-color: palette(highlighted-text);
                     }}
                     QComboBox QAbstractItemView {{
                         font: 12pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
+                        color: palette(text);
+                        background-color: palette(base);
                         outline: 0px;
-                        border: 2px solid #d8e3f2;
-                        selection-background-color: #dce8fa;
-                        selection-color: #263c60;
+                        border: 2px solid palette(mid);
+                        selection-background-color: palette(highlight);
+                        selection-color: palette(highlighted-text);
                     }}
                     QComboBox QAbstractItemView::item {{
                         min-height: 28px;
@@ -106,11 +102,11 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                         padding-right: 8px;
                     }}
                     QComboBox QAbstractItemView::item:hover {{
-                        background-color: #eef4fb;
+                        background-color: palette(alternate-base);
                     }}
                     QComboBox QAbstractItemView::item:selected {{
-                        background-color: #dce8fa;
-                        color: #263c60;
+                        background-color: palette(highlight);
+                        color: palette(highlighted-text);
                     }}
                     QComboBox::drop-down {{
                         border: 0px;
@@ -125,13 +121,13 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QTextEdit {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
-                        border: 2px solid #d8e3f2;
+                        color: palette(text);
+                        background-color: palette(base);
+                        border: 2px solid palette(mid);
                         padding: 5px;
                     }}
                     QTextEdit:focus {{
-                        border: 2px solid {style_color};
+                        border: 2px solid palette(link);
                     }}
                 """
 
@@ -523,35 +519,35 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                     QComboBox {{
                         border-radius: 20px;
                         font: 12pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
-                        border: 2px solid #d8e3f2;
+                        color: palette(text);
+                        background-color: palette(base);
+                        border: 2px solid palette(mid);
                         padding: 4px 10px;
                         min-height: 28px;
-                        selection-background-color: #dce8fa;
-                        selection-color: #263c60;
+                        selection-background-color: palette(highlight);
+                        selection-color: palette(highlighted-text);
                     }}
                     QComboBox QAbstractItemView {{
                         font: 12pt "微软雅黑";
-                        color: #263c60;
-                        background-color: #ffffff;
+                        color: palette(text);
+                        background-color: palette(base);
                         outline: 0px;
-                        border: 2px solid #d8e3f2;
-                        selection-background-color: #dce8fa;
-                        selection-color: #263c60;
+                        border: 2px solid palette(mid);
+                        selection-background-color: palette(highlight);
+                        selection-color: palette(highlighted-text);
                     }}
                     QComboBox QAbstractItemView::item {{
                         min-height: 28px;
                         padding-left: 8px;
                         padding-right: 8px;
-                        color: #263c60;
+                        color: palette(text);
                     }}
                     QComboBox QAbstractItemView::item:hover {{
-                        background-color: #eef4fb;
+                        background-color: palette(alternate-base);
                     }}
                     QComboBox QAbstractItemView::item:selected {{
-                        background-color: #dce8fa;
-                        color: #263c60;
+                        background-color: palette(highlight);
+                        color: palette(highlighted-text);
                     }}
                     QComboBox::drop-down {{
                         border: 0px;

@@ -27,7 +27,7 @@ Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
-UninstallDisplayIcon={app}\{#MyAppExeName}
+UninstallDisplayIcon={app}\{#MyAppIconFile}
 
 [Files]
 ; The Jenkins build copies dist\CombineTestTools.exe here before compiling.

@@ -9,25 +9,31 @@ from PyQt5.QtWidgets import (
 
 # (Light, dark) color pairs.
 COLORS = {
-    'window': ('#f5f1e7', '#172620'),
-    'text': ('#203a31', '#f4efe1'),
-    'muted': ('#52665c', '#b9cbbf'),
-    'placeholder': ('#5d6e63', '#aebfb4'),
-    'disabled_text': ('#626e63', '#9bad9e'),
-    'panel': ('#fffcf5', '#21332b'),
-    'alternate': ('#e9eee4', '#2a4035'),
-    'border': ('#d9dfd2', '#405849'),
-    'input_border': ('#a8b8aa', '#5c7865'),
-    'button': ('#fffdf7', '#293d32'),
-    'hover': ('#dceadc', '#354e3f'),
-    'accent': ('#285c49', '#b8ddb9'),
-    'accent_hover': ('#194333', '#d0ebcd'),
-    'focus': ('#96603b', '#e8b685'),
-    'on_accent': ('#ffffff', '#182a20'),
-    'warm_surface': ('#f8e4d2', '#503a2c'),
-    'warm_ink': ('#874123', '#f2bd94'),
-    'tooltip': ('#26483b', '#dce9d7'),
-    'tooltip_text': ('#ffffff', '#172820'),
+    'window': ('#f2f0f8', '#1c1926'),
+    'text': ('#2b2633', '#f7f2f8'),
+    'muted': ('#5e566c', '#c8bfd4'),
+    'placeholder': ('#70657d', '#b9adc8'),
+    'disabled_text': ('#746a81', '#a498b0'),
+    'panel': ('#fffdfa', '#282332'),
+    'alternate': ('#ebe6f6', '#332b41'),
+    'border': ('#dad3e8', '#494056'),
+    'input_border': ('#9589ac', '#857499'),
+    'button': ('#fcf9ff', '#30293e'),
+    'hover': ('#e9e0fb', '#423451'),
+    'accent': ('#6245ba', '#ba9bff'),
+    'accent_hover': ('#4f339f', '#d2b8ff'),
+    'focus': ('#7b55d6', '#c9adff'),
+    'on_accent': ('#ffffff', '#241736'),
+    'warm_surface': ('#f6e8e1', '#47343c'),
+    'warm_ink': ('#814c50', '#f2bcbd'),
+    'tooltip': ('#342646', '#eee3fa'),
+    'tooltip_text': ('#ffffff', '#241736'),
+    'hero_start': ('#e0d7f7', '#392c54'),
+    'hero_end': ('#faf6ff', '#2c243a'),
+    'hero_text': ('#2e2540', '#fcf7ff'),
+    'hero_muted': ('#594a70', '#e0d2f2'),
+    'badge': ('#ddd2f6', '#4d3d66'),
+    'badge_text': ('#473176', '#f2e7ff'),
 }
 
 
@@ -48,6 +54,7 @@ def apply_workbench_theme(app, mode='light'):
         (QPalette.Text, 'text'), (QPalette.ButtonText, 'text'),
         (QPalette.Base, 'panel'), (QPalette.AlternateBase, 'alternate'),
         (QPalette.Button, 'button'), (QPalette.Highlight, 'accent'),
+        (QPalette.Mid, 'input_border'),
         (QPalette.HighlightedText, 'on_accent'),
         (QPalette.PlaceholderText, 'placeholder'),
         (QPalette.ToolTipBase, 'tooltip'), (QPalette.ToolTipText, 'tooltip_text'),
@@ -171,14 +178,14 @@ QPushButton[look="navigation"]:hover { color: @accent@; background: @alternate@;
 QPushButton[look="navigation"]:checked { color: @accent@; border-bottom-color: @accent@; }
 QPushButton[look="navigation"]:focus { border-bottom-color: @focus@; background: @alternate@; }
 QFrame#hero, QFrame#loginIntro {
-    background: qlineargradient(x1:0, y1:1, x2:1, y2:0, stop:0 #173c31, stop:1 #285446);
+    background: qlineargradient(x1:0, y1:1, x2:1, y2:0, stop:0 @hero_start@, stop:1 @hero_end@);
     border-radius: 20px;
 }
 QFrame#loginIntro { border-radius: 15px; }
-QLabel[look="heroText"] { color: #fff7e6; }
-QLabel[look="heroMuted"] { color: #d7e6d8; }
+QLabel[look="heroText"] { color: @hero_text@; }
+QLabel[look="heroMuted"] { color: @hero_muted@; }
 QLabel[look="deviceBadge"] {
-    color: #f0f8e8; background: #376354; border-radius: 11px; padding: 4px 9px;
+    color: @badge_text@; background: @badge@; border-radius: 11px; padding: 4px 9px;
 }
 QWidget#buildWorkspace QLabel, QWidget#buildWorkspace QPushButton,
 QWidget#buildWorkspace QLineEdit, QWidget#buildWorkspace QTextBrowser { font: 9pt; }
@@ -199,9 +206,9 @@ QPushButton:pressed { background: @hover@; border-color: @focus@; }
 QPushButton:focus { border-color: @focus@; }
 QPushButton:disabled { color: @disabled_text@; background: @alternate@; border-color: @border@; }
 QPushButton[look="themeSwitch"] { border-radius: 15px; padding: 4px 10px; }
-QPushButton[look="hero"] { color: #3d291c; background: #f4b989; border: 2px solid #f4b989; padding: 6px 13px; font-weight: bold; }
-QPushButton[look="hero"]:hover { background: #ffd0a8; border-color: #ffd0a8; }
-QPushButton[look="hero"]:focus { border-color: #ffffff; }
+QPushButton[look="hero"] { color: @on_accent@; background: @accent@; border: 2px solid @accent@; padding: 6px 13px; font-weight: bold; }
+QPushButton[look="hero"]:hover { background: @accent_hover@; border-color: @accent_hover@; }
+QPushButton[look="hero"]:focus { border-color: @hero_text@; }
 QPushButton[look="primary"] { background: @accent@; border-color: @accent@; color: @on_accent@; }
 QPushButton[look="primary"]:hover { background: @accent_hover@; }
 QPushButton[look="primary"]:focus { border-color: @text@; }
@@ -221,6 +228,16 @@ QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QComboBox:disab
 QPushButton#EyeButton:checked { background: @hover@; border-color: @focus@; }
 QCheckBox, QRadioButton { color: @text@; spacing: 6px; }
 QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
+QRadioButton#MapRuleV1::indicator, QRadioButton#MapRuleV2::indicator {
+    width: 16px; height: 16px; border: 1px solid @input_border@;
+    border-radius: 8px; background: @panel@;
+}
+QRadioButton#MapRuleV1::indicator:checked, QRadioButton#MapRuleV2::indicator:checked {
+    border-color: @accent@;
+    background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5,
+                                stop:0.52 @accent@, stop:0.64 @panel@);
+}
+QRadioButton#MapRuleV1::indicator:focus, QRadioButton#MapRuleV2::indicator:focus { border-color: @focus@; }
 ThemedCheckBox::indicator {
     width: 14px; height: 14px; border: 1px solid @input_border@;
     background: @panel@; border-radius: 3px;
