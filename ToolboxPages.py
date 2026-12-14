@@ -3,7 +3,7 @@
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import (
     QBoxLayout, QComboBox, QHeaderView, QLabel, QLineEdit, QPushButton,
-    QSizePolicy, QTabBar, QTabWidget, QWidget,
+    QSizePolicy, QSplitter, QTabBar, QTabWidget, QWidget,
 )
 
 from AppIdentity import APP_NAME
@@ -84,12 +84,22 @@ def arrange_devices(page):
     content.addWidget(tabs, 1)
 
     install = new_tab(tabs, '装包与应用')
-    panels = box(horizontal=True, spacing=12)
-    install.addLayout(panels, 1)
-    operation = box(spacing=10)
-    panels.addLayout(operation, 2)
-    applications = box(spacing=10)
-    panels.addLayout(applications, 3)
+    panels = QSplitter(Qt.Horizontal)
+    panels.setObjectName('installPanels')
+    panels.setHandleWidth(12)
+    panels.setChildrenCollapsible(False)
+    install.addWidget(panels, 1)
+
+    operation_column = QWidget()
+    operation = box(operation_column, spacing=10)
+    panels.addWidget(operation_column)
+    application_column = QWidget()
+    applications = box(application_column)
+    panels.addWidget(application_column)
+    panels.setStretchFactor(0, 1)
+    panels.setStretchFactor(1, 1)
+    panels.setSizes([400, 600])
+    panels.handle(1).setToolTip('按住左右拖动，调整两栏宽度')
     actions = section(operation, '安装 APK', kind='surface')
     actions.setSpacing(6)
     row(actions, ui.TestToolsPathText, ui.ClearPathText)

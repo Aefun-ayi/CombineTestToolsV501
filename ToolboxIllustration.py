@@ -4,6 +4,8 @@ from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QRadialGradient
 from PyQt5.QtWidgets import QWidget
 
+from ToolboxTheme import current_workbench_theme
+
 
 MARK_SIZE = 96
 ICON_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
@@ -259,7 +261,56 @@ def draw_reclining_panda(painter):
     stroke(painter, [(167, 143), (169, 142, 171, 143, 172, 144)], '#8b7375', .9)
 
 
-def draw_scene(painter):
+def draw_seated_panda(painter):
+    # The panda sits on its haunches, with both shoulders tucked into the head.
+    shape(painter, [(172, 100), (200, 100, 216, 113, 224, 136),
+                    (235, 160, 219, 183, 172, 183), (125, 183, 109, 160, 120, 136),
+                    (128, 113, 144, 100, 172, 100)],
+          glow((164, 127), 71, '#fffef7', '#f8eee5', '#ded0d4', '#c4b2c0'))
+
+    # Short, tucked feet follow the lower curve of the body.
+    for mirrored in (False, True):
+        painter.save()
+        if mirrored:
+            painter.translate(344, 0)
+            painter.scale(-1, 1)
+        shape(painter, [(139, 151), (147, 150, 153, 158, 155, 168),
+                        (164, 173, 160, 181, 152, 184), (139, 189, 119, 185, 115, 176),
+                        (111, 166, 126, 151, 139, 151)],
+              gradient((133, 151), (136, 185), '#594c4e', '#44373e', '#2d282f'))
+        stroke(painter, [(149, 174), (151, 176, 151, 179, 150, 181)], '#846e70', .9)
+        painter.restore()
+
+    painter.save()
+    painter.translate(172, 75)
+    painter.scale(.70, .70)
+    painter.translate(-105, -98)
+    draw_head(painter, detailed=True, gaze=(0, 2))
+    painter.restore()
+
+    painter.save()
+    painter.translate(172, 139)
+    painter.scale(.60, .60)
+    painter.translate(-103.5, -196)
+    draw_phone(painter)
+    painter.restore()
+
+    # The forelegs start at the shoulders and curve in to cup the phone.
+    for mirrored in (False, True):
+        painter.save()
+        if mirrored:
+            painter.translate(344, 0)
+            painter.scale(-1, 1)
+        shape(painter, [(128, 110), (133, 115, 143, 118, 151, 119),
+                        (149, 127, 151, 135, 159, 137), (165, 138, 170, 142, 168, 148),
+                        (166, 156, 153, 161, 143, 159), (129, 157, 120, 147, 119, 136),
+                        (117, 126, 122, 116, 128, 110)],
+              gradient((136, 111), (150, 160), '#55494c', '#493d43', '#312b32'))
+        stroke(painter, [(162, 141), (164, 142, 165, 144, 165, 146)], '#8b7375', .9)
+        painter.restore()
+
+
+def draw_scene(painter, mode='light'):
     # Stretch the washes horizontally and let their alpha fall to zero within the canvas.
     for x, y, radius, height, center, middle in (
         (137, 89, 135, 80, QColor(255, 239, 202, 117), QColor(246, 228, 226, 40)),
@@ -281,13 +332,17 @@ def draw_scene(painter):
         draw_leaf(painter, *leaf)
 
     painter.save()
-    painter.translate(188, 176)
+    shadow_x, shadow_y = (188, 176) if mode == 'dark' else (172, 183)
+    painter.translate(shadow_x, shadow_y)
     painter.scale(1, .13)
     ellipse(painter, (-139, -139, 278, 278), glow((0, 0), 139, QColor(64, 42, 80, 110),
                                                   QColor(64, 42, 80, 48), QColor(64, 42, 80, 0)))
     painter.restore()
 
-    draw_reclining_panda(painter)
+    if mode == 'dark':
+        draw_reclining_panda(painter)
+    else:
+        draw_seated_panda(painter)
 
     stroke(painter, [(22, 189), (32, 184, 44, 182, 58, 184)], '#859365', 1)
     for leaf in ((37, 184, -142, 24, 4.5), (44, 183, -88, 22, 4), (49, 184, -27, 18, 3.8),
@@ -306,4 +361,4 @@ class MascotIllustration(QWidget):
             scale = min(self.width() / 350, self.height() / 200)
             painter.translate((self.width() - 350 * scale) / 2, (self.height() - 200 * scale) / 2)
             painter.scale(scale, scale)
-            draw_scene(painter)
+            draw_scene(painter, current_workbench_theme())

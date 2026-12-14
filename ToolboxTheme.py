@@ -41,7 +41,12 @@ def theme_color(role, mode):
     return COLORS[role][int(mode == 'dark')]
 
 
+def current_workbench_theme():
+    return QApplication.instance().property('workbenchTheme') or 'light'
+
+
 def apply_workbench_theme(app, mode='light'):
+    app.setProperty('workbenchTheme', mode)
     if app.style().objectName().lower() != 'fusion':
         app.setStyle('Fusion')
     for family in ('Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI'):
@@ -262,6 +267,13 @@ QGroupBox { border: 1px solid @border@; border-radius: 6px; margin-top: 11px; pa
 QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
 QTableWidget, QTableView, QTreeView { border: 1px solid @border@; gridline-color: @border@; }
 QHeaderView::section { background: @alternate@; color: @text@; padding: 5px; border: 0; }
+QSplitter#installPanels::handle:horizontal {
+    margin: 0 5px;
+    background: @input_border@;
+    border-radius: 1px;
+}
+QSplitter#installPanels::handle:horizontal:hover,
+QSplitter#installPanels::handle:horizontal:pressed { background: @accent@; }
 QScrollArea#homeScroll, QScrollArea#toolScroll { background: transparent; border: none; }
 QScrollArea#homeScroll QScrollBar:vertical, QScrollArea#toolScroll QScrollBar:vertical {
     width: 11px; background: @alternate@; border: none;
