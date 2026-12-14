@@ -413,20 +413,19 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             button.setStyleSheet('QPushButton{border-radius:10px;font: 12pt "幼圆";}')
 
     def _render_global_platform_rows(self, records):
-        """按V4平台信息卡片样式展示全局配置记录。"""
+        """展示全局广告平台的聚合字段与广告位。"""
         controls = self.mp_global_controls
         layout = controls["platform_layout"]
         self._clear_layout(layout)
         if not records:
             placeholder = QLabel("暂无平台信息", controls["platform_panel"])
             placeholder.setAlignment(Qt.AlignCenter)
-            placeholder.setStyleSheet('font: 12pt "幼圆";')
+            placeholder.setProperty("look", "muted")
             controls["platform_placeholder"] = placeholder
             layout.addWidget(placeholder)
             layout.addStretch(1)
             return
 
-        label_style = 'font: 12pt "幼圆";'
         for record in records:
             raw_param_json = record.get("param_json") or {}
             try:
@@ -459,16 +458,16 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
                         space_ids[ad_type].append(str(space_id))
 
             row_frame = QFrame(controls["platform_panel"])
-            row_frame.setFrameShape(QFrame.StyledPanel)
+            row_frame.setObjectName("panel")
             row_layout = QVBoxLayout(row_frame)
-            row_layout.setContentsMargins(4, 4, 4, 4)
+            row_layout.setContentsMargins(12, 12, 12, 12)
             row_layout.setSpacing(8)
             fields_layout = QGridLayout()
             fields_layout.setHorizontalSpacing(6)
             fields_layout.setVerticalSpacing(4)
             for column, label_text in enumerate(["聚合类型", "App ID", "App key", "投放平台", "时间戳"]):
                 column_label = QLabel(label_text, row_frame)
-                column_label.setStyleSheet(label_style)
+                column_label.setProperty("look", "muted")
                 fields_layout.addWidget(column_label, 0, column)
                 fields_layout.setColumnStretch(column, 1)
 
@@ -500,7 +499,7 @@ class OnlineSelectController(QWidget):  # 继承自QWidget
             for label_text, key in ad_types:
                 column = QVBoxLayout()
                 column_label = QLabel(f"{label_text}广告：", row_frame)
-                column_label.setStyleSheet(label_style)
+                column_label.setProperty("look", "muted")
                 column.addWidget(column_label)
                 text_edit = QTextEdit(row_frame)
                 text_edit.setReadOnly(True)

@@ -4,9 +4,11 @@ import sys
 
 
 APP_NAME = "NewTestTools"
+# Persisted identifiers are independent of the display name.
+APP_STORAGE_NAME = "NewTestTools"
 APP_USER_MODEL_ID = f"Aefun.{APP_NAME}"
 APP_VERSION = "5.0"
-APP_REGISTRY_KEY = rf"Software\{APP_NAME}"
+APP_REGISTRY_KEY = rf"Software\{APP_STORAGE_NAME}"
 
 
 def set_windows_taskbar_identity():

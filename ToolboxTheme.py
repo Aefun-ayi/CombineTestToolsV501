@@ -1,4 +1,4 @@
-"""Shared light and dark styles for the gallery and its tool pages."""
+"""Shared light and dark styles for the workspace."""
 
 from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QPalette, QPen
@@ -7,44 +7,27 @@ from PyQt5.QtWidgets import (
 )
 
 
-NAVY = '#263c60'
-
-# (Light, dark) color pairs. Keep control shapes and spacing in a single stylesheet.
+# (Light, dark) color pairs.
 COLORS = {
-    'window': ('#f1f4f9', '#141e2e'),
-    'text': ('#263c60', '#dbe8fc'),
-    'muted': ('#596e8d', '#a8bad4'),
-    'secondary_text': ('#405c84', '#afc8ec'),
-    'placeholder': ('#62748f', '#98adc9'),
-    'disabled_text': ('#71809a', '#8a9cb6'),
-    'panel': ('#ffffff', '#1d2a3e'),
-    'alternate': ('#f5f8fc', '#24334b'),
-    'blue_card': ('#f5f9ff', '#22344e'),
-    'pink_card': ('#fff9f9', '#342937'),
-    'subtle': ('#fcfdff', '#202e43'),
-    'border': ('#dbe5f2', '#3c506d'),
-    'input_border': ('#d8e3f2', '#50698b'),
-    'divider': ('#e0e8f2', '#34455e'),
-    'badge': ('#eaf1fb', '#2a405e'),
-    'green_bg': ('#e6f3ed', '#214636'),
-    'green_text': ('#2b624e', '#a2e3c3'),
-    'pink_bg': ('#fae9eb', '#503345'),
-    'pink_text': ('#8a515e', '#f2bbcc'),
-    'button': ('#eef4fb', '#2a3d59'),
-    'hover': ('#e3edfb', '#344d70'),
-    'pressed': ('#d7e5f8', '#3b567d'),
-    'hover_border': ('#b9cde9', '#6988b1'),
-    'disabled_bg': ('#f4f6fa', '#242e3e'),
-    'disabled_border': ('#e1e7ef', '#38465a'),
-    'accent': ('#315c8e', '#345c94'),
-    'accent_hover': ('#456da2', '#466fa7'),
-    'focus': ('#527eb4', '#8bb9f7'),
-    'on_accent': ('#ffffff', '#ffffff'),
-    'rail_selected': ('#e4eefc', '#324969'),
-    'rail_text': ('#202f4f', '#e1ecff'),
-    'tooltip': ('#263c60', '#253856'),
-    'status_partial': ('#8d5b12', '#e8ba77'),
-    'status_error': ('#ad3535', '#ffb2b2'),
+    'window': ('#f5f1e7', '#172620'),
+    'text': ('#203a31', '#f4efe1'),
+    'muted': ('#52665c', '#b9cbbf'),
+    'placeholder': ('#5d6e63', '#aebfb4'),
+    'disabled_text': ('#626e63', '#9bad9e'),
+    'panel': ('#fffcf5', '#21332b'),
+    'alternate': ('#e9eee4', '#2a4035'),
+    'border': ('#d9dfd2', '#405849'),
+    'input_border': ('#a8b8aa', '#5c7865'),
+    'button': ('#fffdf7', '#293d32'),
+    'hover': ('#dceadc', '#354e3f'),
+    'accent': ('#285c49', '#b8ddb9'),
+    'accent_hover': ('#194333', '#d0ebcd'),
+    'focus': ('#96603b', '#e8b685'),
+    'on_accent': ('#ffffff', '#182a20'),
+    'warm_surface': ('#f8e4d2', '#503a2c'),
+    'warm_ink': ('#874123', '#f2bd94'),
+    'tooltip': ('#26483b', '#dce9d7'),
+    'tooltip_text': ('#ffffff', '#172820'),
 }
 
 
@@ -57,7 +40,7 @@ def apply_workbench_theme(app, mode='light'):
         app.setStyle('Fusion')
     for family in ('Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI'):
         if family in QFontDatabase().families():
-            app.setFont(QFont(family, 10))
+            app.setFont(QFont(family, 9))
             break
     palette = app.style().standardPalette()
     for role, color in (
@@ -67,7 +50,7 @@ def apply_workbench_theme(app, mode='light'):
         (QPalette.Button, 'button'), (QPalette.Highlight, 'accent'),
         (QPalette.HighlightedText, 'on_accent'),
         (QPalette.PlaceholderText, 'placeholder'),
-        (QPalette.ToolTipBase, 'tooltip'), (QPalette.ToolTipText, 'on_accent'),
+        (QPalette.ToolTipBase, 'tooltip'), (QPalette.ToolTipText, 'tooltip_text'),
         (QPalette.Link, 'focus'), (QPalette.BrightText, 'on_accent'),
     ):
         palette.setColor(role, QColor(theme_color(color, mode)))
@@ -175,112 +158,111 @@ class ThemedCheckBox(QCheckBox):
 
 
 STYLE = """
-QMainWindow, QWidget#homeBody, QWidget#workArea { background: @window@; }
-QFrame#card, QFrame#topBar, QFrame#rail, QFrame#pageHeading, QFrame#panel {
-    background: @panel@; border: 1px solid @border@; border-radius: 18px;
+QWidget#workspace, QWidget#homeBody { background: @window@; }
+QFrame#masthead, QFrame#navigation { background: @panel@; }
+QFrame#navigation { border-bottom: 1px solid @border@; }
+QLabel[look="wordmark"] { color: @text@; }
+QLabel[look="version"] { color: @muted@; padding: 2px 8px; }
+QPushButton[look="navigation"] {
+    color: @muted@; background: transparent; padding: 7px 13px;
+    border: 0; border-bottom: 3px solid transparent; border-radius: 0;
 }
-QFrame#card[tint="blue"] { background: @blue_card@; }
-QFrame#card[tint="pink"] { background: @pink_card@; }
-QFrame#card[tint="tape"] { background: @subtle@; }
-QFrame#divider { background: @divider@; border: none; }
-QLabel { color: @text@; }
-QLabel[deviceStatus="enabled"] { color: @green_text@; }
-QLabel[deviceStatus="partial"] { color: @status_partial@; }
-QLabel[deviceStatus="disabled"], QLabel[look="warning"] { color: @status_error@; }
+QPushButton[look="navigation"]:hover { color: @accent@; background: @alternate@; }
+QPushButton[look="navigation"]:checked { color: @accent@; border-bottom-color: @accent@; }
+QPushButton[look="navigation"]:focus { border-bottom-color: @focus@; background: @alternate@; }
+QFrame#hero, QFrame#loginIntro {
+    background: qlineargradient(x1:0, y1:1, x2:1, y2:0, stop:0 #173c31, stop:1 #285446);
+    border-radius: 20px;
+}
+QFrame#loginIntro { border-radius: 15px; }
+QLabel[look="heroText"] { color: #fff7e6; }
+QLabel[look="heroMuted"] { color: #d7e6d8; }
+QLabel[look="deviceBadge"] {
+    color: #f0f8e8; background: #376354; border-radius: 11px; padding: 4px 9px;
+}
+QWidget#buildWorkspace QLabel, QWidget#buildWorkspace QPushButton,
+QWidget#buildWorkspace QLineEdit, QWidget#buildWorkspace QTextBrowser { font: 9pt; }
+QWidget#buildWorkspace QLabel[look="resultTitle"] { font-weight: bold; }
+QFrame#toolHeading { border-bottom: 1px solid @border@; }
+QFrame#moduleEntry, QFrame#surface { background: @panel@; border: 1px solid @border@; border-radius: 12px; }
+QFrame#actionBar { background: @alternate@; border: 1px solid @border@; border-radius: 10px; }
+QFrame#panel { background: @window@; }
 QLabel[look="muted"] { color: @muted@; }
-QLabel[look="badge"] { background: @badge@; color: @secondary_text@; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="green"] { background: @green_bg@; color: @green_text@; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="pink"] { background: @pink_bg@; color: @pink_text@; border-radius: 10px; padding: 3px 8px; }
-QLabel[look="tag"] { background: @subtle@; color: @muted@; border: 1px solid @border@; border-radius: 8px; padding: 2px 5px; }
-QLabel[look="icon"] { background: @badge@; border: 1px solid @border@; border-radius: 12px; }
+QLabel[look="icon"], QLabel[look="warmIcon"] { background: @hover@; border-radius: 9px; }
+QLabel[look="warmIcon"] { background: @warm_surface@; }
 QPushButton {
-    background: @button@; color: @text@; border: 1px solid @border@;
-    border-radius: 8px; padding: 5px 9px; min-height: 22px;
+    color: @text@; background: @button@; border: 1px solid @border@;
+    border-radius: 7px; padding: 5px 9px; min-height: 20px;
 }
-QPushButton:hover { background: @hover@; border-color: @hover_border@; }
-QPushButton:pressed { background: @pressed@; }
+QPushButton:hover { background: @hover@; border-color: @input_border@; }
+QPushButton:pressed { background: @hover@; border-color: @focus@; }
 QPushButton:focus { border-color: @focus@; }
-QPushButton:disabled { background: @disabled_bg@; color: @disabled_text@; border-color: @disabled_border@; }
-QPushButton[look="primary"], QPushButton[look="iconButton"] { background: @accent@; color: @on_accent@; border-color: @accent@; }
-QPushButton[look="primary"]:hover, QPushButton[look="iconButton"]:hover { background: @accent_hover@; border-color: @accent_hover@; }
-QPushButton[look="primary"]:disabled, QPushButton[look="iconButton"]:disabled { background: @disabled_bg@; color: @disabled_text@; border-color: @disabled_border@; }
-QPushButton[look="hero"] { background: @accent@; color: @on_accent@; border-color: @accent@; border-radius: 12px; padding: 8px 14px; }
-QPushButton[look="hero"]:hover { background: @accent_hover@; }
-QPushButton[look="nav"], QPushButton[look="rail"], QPushButton[look="brand"], QPushButton[look="link"] {
-    background: transparent; border: 1px solid transparent; color: @secondary_text@;
-}
-QPushButton[look="nav"] { border-radius: 15px; padding: 4px 11px; }
-QPushButton[look="rail"] { text-align: left; padding: 7px 9px; }
-QPushButton[look="brand"] { text-align: left; color: @text@; }
-QPushButton[look="nav"]:hover, QPushButton[look="rail"]:hover,
-QPushButton[look="brand"]:hover, QPushButton[look="link"]:hover { background: @badge@; }
-QPushButton[look="nav"]:focus, QPushButton[look="rail"]:focus,
-QPushButton[look="brand"]:focus, QPushButton[look="link"]:focus,
-QPushButton[look="hero"]:focus { border-color: @focus@; }
-QPushButton[look="nav"]:checked { background: @accent@; color: @on_accent@; }
-QPushButton[look="rail"]:checked { background: @rail_selected@; color: @rail_text@; font-weight: bold; }
-QPushButton[look="filter"] { border-radius: 14px; background: @panel@; padding: 3px 9px; }
-QPushButton[look="filter"]:checked { color: @on_accent@; background: @accent@; border-color: @accent@; }
-QPushButton[look="appAction"] { border-radius: 5px; padding: 2px 6px; min-height: 20px; }
-QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
-    background: @panel@; color: @text@; border: 1px solid @input_border@;
-    border-radius: 8px; padding: 4px 7px;
+QPushButton:disabled { color: @disabled_text@; background: @alternate@; border-color: @border@; }
+QPushButton[look="themeSwitch"] { border-radius: 15px; padding: 4px 10px; }
+QPushButton[look="hero"] { color: #3d291c; background: #f4b989; border: 2px solid #f4b989; padding: 6px 13px; font-weight: bold; }
+QPushButton[look="hero"]:hover { background: #ffd0a8; border-color: #ffd0a8; }
+QPushButton[look="hero"]:focus { border-color: #ffffff; }
+QPushButton[look="primary"] { background: @accent@; border-color: @accent@; color: @on_accent@; }
+QPushButton[look="primary"]:hover { background: @accent_hover@; }
+QPushButton[look="primary"]:focus { border-color: @text@; }
+QPushButton[look="primary"]:disabled { color: @disabled_text@; background: @alternate@; border-color: @border@; }
+QPushButton[look="link"] { color: @accent@; background: transparent; border-color: transparent; padding: 3px 7px; font-weight: bold; }
+QPushButton[look="link"]:hover { background: @hover@; }
+QPushButton[look="link"]:focus { border-color: @focus@; }
+QLineEdit, QTextEdit, QTextBrowser, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
+    color: @text@; background: @panel@; border: 1px solid @input_border@;
+    border-radius: 7px; padding: 4px 7px;
 }
 QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus,
 QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { border-color: @focus@; }
-QPushButton#EyeButton:checked {
-    background: @badge@; border-color: @focus@;
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QComboBox:disabled {
+    background: @alternate@; color: @disabled_text@;
 }
-QCheckBox, QRadioButton { color: @text@; }
-ThemedCheckBox { spacing: 7px; }
+QPushButton#EyeButton:checked { background: @hover@; border-color: @focus@; }
+QCheckBox, QRadioButton { color: @text@; spacing: 6px; }
+QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
 ThemedCheckBox::indicator {
     width: 14px; height: 14px; border: 1px solid @input_border@;
-    background: @panel@; border-radius: 4px;
+    background: @panel@; border-radius: 3px;
 }
-ThemedCheckBox::indicator:focus, ThemedCheckBox::indicator:hover {
-    border-color: @focus@;
-}
-ThemedCheckBox::indicator:checked {
-    background: @accent@; border-color: @accent@;
-}
-ThemedCheckBox::indicator:checked:focus, ThemedCheckBox::indicator:checked:hover {
-    background: @accent_hover@; border-color: @focus@;
-}
-QCheckBox:disabled, QRadioButton:disabled { color: @disabled_text@; }
-QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
-QComboBox:disabled { background: @disabled_bg@; color: @disabled_text@; }
-ChevronComboBox { padding-right: 30px; combobox-popup: 0; }
-ChevronComboBox:hover:enabled:!focus { border-color: @hover_border@; }
+ThemedCheckBox::indicator:focus, ThemedCheckBox::indicator:hover { border-color: @focus@; }
+ThemedCheckBox::indicator:checked { background: @accent@; border-color: @accent@; }
+ChevronComboBox { padding-right: 28px; combobox-popup: 0; }
 ChevronComboBox::drop-down {
-    subcontrol-origin: border; subcontrol-position: top right; width: 30px;
-    border: none; background: transparent;
+    subcontrol-origin: border; subcontrol-position: top right; width: 28px; border: none;
 }
 ChevronComboBox::down-arrow { image: none; }
 QComboBox QAbstractItemView { background: @panel@; color: @text@; border: 1px solid @input_border@; }
-QTabWidget::pane { background: @panel@; border: 1px solid @border@; border-radius: 12px; }
-QTabWidget::tab-bar { alignment: left; left: 0; }
+QTabWidget::pane { border: 0; }
 QTabBar::tab {
-    background: @badge@; color: @secondary_text@; border: 1px solid @border@;
-    border-radius: 8px; padding: 7px 9px; margin: 0 4px 5px 0;
+    color: @muted@; background: @panel@; padding: 6px 12px;
+    border: 1px solid @border@; border-radius: 7px; margin: 1px 3px 3px 0;
 }
-QTabBar[fillTabs="true"]::tab { margin-right: 0; }
-QTabBar::tab:selected { background: @accent@; color: @on_accent@; border-color: @accent@; }
-QTabBar::tab:!selected:hover { background: @hover@; }
+QTabBar::tab:selected { background: @hover@; border-color: @input_border@; color: @accent@; font-weight: bold; }
+QTabBar::tab:!selected:hover { background: @alternate@; }
 QTabBar::tab:focus { border-color: @focus@; }
-QGroupBox {
-    background: @subtle@; border: 1px solid @border@; border-radius: 10px;
-    margin-top: 11px; padding-top: 8px;
-}
-QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: @text@; }
-QTableWidget, QTableView, QTreeView { border: 1px solid @border@; gridline-color: @divider@; }
-QHeaderView::section { background: @badge@; color: @text@; padding: 5px; border: 0; }
-QTableWidget#AppList {
-    background-color: @panel@; alternate-background-color: @alternate@; border-color: @divider@;
-}
-QTableWidget#AppList QHeaderView::section:vertical {
-    background: @subtle@; color: @muted@;
-}
-QTableWidget#AppList QTableCornerButton::section { background: @subtle@; border: 0; }
+QGroupBox { border: 1px solid @border@; border-radius: 6px; margin-top: 11px; padding-top: 8px; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
+QTableWidget, QTableView, QTreeView { border: 1px solid @border@; gridline-color: @border@; }
+QHeaderView::section { background: @alternate@; color: @text@; padding: 5px; border: 0; }
 QScrollArea#homeScroll, QScrollArea#toolScroll { background: transparent; border: none; }
-QToolTip { background: @tooltip@; color: @on_accent@; border: 1px solid @secondary_text@; padding: 4px; }
+QScrollArea#homeScroll QScrollBar:vertical, QScrollArea#toolScroll QScrollBar:vertical {
+    width: 11px; background: @alternate@; border: none;
+}
+QScrollArea#homeScroll QScrollBar::handle:vertical, QScrollArea#toolScroll QScrollBar::handle:vertical {
+    min-height: 30px; background: @input_border@; margin: 0 2px; border-radius: 3px;
+}
+QScrollArea#homeScroll QScrollBar::add-line:vertical, QScrollArea#homeScroll QScrollBar::sub-line:vertical,
+QScrollArea#toolScroll QScrollBar::add-line:vertical, QScrollArea#toolScroll QScrollBar::sub-line:vertical {
+    height: 0; background: transparent;
+}
+QScrollArea#homeScroll QScrollBar::add-page:vertical, QScrollArea#homeScroll QScrollBar::sub-page:vertical,
+QScrollArea#toolScroll QScrollBar::add-page:vertical, QScrollArea#toolScroll QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+QDialog#loadingDialog { background: @panel@; border: 1px solid @input_border@; }
+QProgressBar { border: 0; background: @alternate@; }
+QProgressBar::chunk { background: @accent@; }
+QLabel#toolToast { color: @tooltip_text@; background: @tooltip@; border-radius: 5px; padding: 8px 12px; }
+QToolTip { background: @tooltip@; color: @tooltip_text@; border: 1px solid @border@; padding: 4px; }
 """

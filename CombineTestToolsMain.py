@@ -10,7 +10,7 @@ from PyQt5.QtCore import QObject, QSettings, QThread, QTimer, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QTabWidget
 
 from AppIcon import app_icon
-from AppIdentity import APP_NAME, APP_VERSION, set_windows_taskbar_identity
+from AppIdentity import APP_NAME, APP_STORAGE_NAME, APP_VERSION, set_windows_taskbar_identity
 from ToolboxPages import prepare_page
 from ToolboxShell import MODULES, ToolboxShell
 from ToolboxTheme import apply_workbench_theme
@@ -57,7 +57,7 @@ class MainWindow(QMainWindow):
         self.closing = False
 
         prefs = os.path.join(os.environ.get('LOCALAPPDATA', os.path.expanduser('~')),
-                             APP_NAME, 'ui.ini')
+                             APP_STORAGE_NAME, 'ui.ini')
         self.ui_settings = QSettings(prefs, QSettings.IniFormat, self)
         saved_theme = self.ui_settings.value('appearance/theme', 'light')
         self.theme = 'dark' if saved_theme == 'dark' else 'light'

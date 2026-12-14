@@ -11,7 +11,7 @@ class ToastLabel(QLabel):
         """初始化对象的运行状态和依赖项。"""
         super().__init__(parent)
         self.setWindowFlags(Qt.ToolTip | Qt.FramelessWindowHint)
-        self.setStyleSheet("background-color: rgba(0, 0, 0, 160); color: white; border-radius: 5px; padding: 5px; font: 12pt '微软雅黑';")
+        self.setObjectName('toolToast')
         self.setText(message)
         self.adjustSize()
         QTimer.singleShot(duration, self.close)
