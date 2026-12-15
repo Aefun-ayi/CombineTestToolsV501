@@ -10,7 +10,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from ToolboxIllustration import MascotIllustration, MascotMark
+from ToolboxIllustration import MascotBanner, MascotMark
 from AppIdentity import APP_NAME, APP_VERSION
 from ToolboxTheme import theme_color
 
@@ -165,7 +165,7 @@ class ToolboxShell(QWidget):
         return self.home_scroll
 
     def _build_hero(self):
-        hero = frame('hero')
+        hero = MascotBanner()
         composition = box(hero, horizontal=True, spacing=16)
         composition.setContentsMargins(29, 12, 22, 12)
         summary = box(spacing=8)
@@ -177,13 +177,13 @@ class ToolboxShell(QWidget):
         self.device_name = label(look='heroMuted', wrap=True)
         self.device_name.hide()
         self.device_count.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Preferred)
-        connection.addWidget(self.device_count)
+        connection.addWidget(self.device_count, 0, Qt.AlignVCenter)
         connection.addWidget(self.device_name, 1)
-        connection.addStretch(1)
+        connection.addStretch()
         summary.addLayout(connection)
         summary.addWidget(button('打开安卓设备工作台  →', self._route(0), 'hero'), 0, Qt.AlignLeft)
-        composition.addLayout(summary, 1)
-        composition.addWidget(MascotIllustration(386, 216))
+        composition.addLayout(summary, 3)
+        composition.addStretch(2)
         return hero
 
     def _module_entry(self, index, module):

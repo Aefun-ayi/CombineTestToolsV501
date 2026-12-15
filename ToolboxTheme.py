@@ -182,13 +182,15 @@ QPushButton[look="navigation"] {
 QPushButton[look="navigation"]:hover { color: @accent@; background: @alternate@; }
 QPushButton[look="navigation"]:checked { color: @accent@; border-bottom-color: @accent@; }
 QPushButton[look="navigation"]:focus { border-bottom-color: @focus@; background: @alternate@; }
-QFrame#hero, QFrame#loginIntro {
+QFrame#loginIntro {
     background: qlineargradient(x1:0, y1:1, x2:1, y2:0, stop:0 @hero_start@, stop:1 @hero_end@);
-    border-radius: 20px;
+    border-radius: 15px;
 }
-QFrame#loginIntro { border-radius: 15px; }
 QLabel[look="heroText"] { color: @hero_text@; }
 QLabel[look="heroMuted"] { color: @hero_muted@; }
+QFrame#hero QLabel[look="heroText"] { color: #fffcf0; }
+QFrame#hero QLabel[look="heroMuted"] { color: #ebf1e8; }
+QFrame#hero QLabel[look="deviceBadge"] { color: #f4f7ec; background: #304b42; }
 QLabel[look="deviceBadge"] {
     color: @badge_text@; background: @badge@; border-radius: 11px; padding: 4px 9px;
 }
